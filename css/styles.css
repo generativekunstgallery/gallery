@@ -1715,3 +1715,19 @@ html.js body { animation: pageIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
 @media (prefers-reduced-motion: reduce) {
   .page-fade { animation-duration: 0.01s !important; filter: none !important; }
 }
+
+/* ---------- Hero: both CTA buttons identical (glass gradient) ---------- */
+.hero .btn-ghost {
+  background: linear-gradient(135deg, rgba(6, 91, 75, 0.55), rgba(1, 186, 139, 0.50) 60%, rgba(0, 173, 239, 0.45) 130%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: 0 8px 22px rgba(4, 56, 46, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.hero .btn-ghost:hover {
+  background: linear-gradient(135deg, rgba(6, 91, 75, 0.72), rgba(1, 186, 139, 0.68) 60%, rgba(0, 173, 239, 0.62) 130%);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(4, 56, 46, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
