@@ -2630,3 +2630,51 @@ html[data-theme="light"] .quiz-opt.is-active, html[data-theme="light"] .filter-b
     -webkit-backdrop-filter: none;
   }
 }
+
+/* ============================================================
+   BOOKING WIDGET (contact page)
+   ============================================================ */
+.booking {
+  padding: 1.6rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.booking-days { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.booking-day {
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  min-width: 76px; padding: 0.6rem 0.7rem;
+  border-radius: var(--glass-btn-radius);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: inherit; cursor: pointer;
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  transition: background 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+}
+.booking-day:hover { background: var(--glass-bg-hover); transform: translateY(-2px); }
+.booking-day.is-active { background: linear-gradient(135deg, #01ba8b, #065b4b); border-color: rgba(125,227,169,0.5); color: #fff; }
+.booking-day .dow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; }
+.booking-day .dom { font-family: var(--font-head); font-size: 1.15rem; font-weight: 700; }
+.booking-slots { margin-top: 1.4rem; }
+.booking-slots-title { font-weight: 600; margin-bottom: 0.7rem; }
+.booking-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 0.5rem; }
+.booking-slot {
+  padding: 0.55rem 0.4rem; border-radius: 12px;
+  border: 1px solid var(--glass-border); background: var(--glass-bg);
+  color: inherit; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  transition: background 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
+}
+.booking-slot:hover:not(:disabled) { background: var(--glass-bg-hover); }
+.booking-slot.is-active { background: linear-gradient(135deg, #01ba8b, #065b4b); border-color: rgba(125,227,169,0.5); color: #fff; }
+.booking-slot:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+.booking-form { margin-top: 1.4rem; display: grid; gap: 0.9rem; max-width: 420px; }
+.booking-form label { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.92rem; }
+.booking-summary { padding: 0.7rem 1rem; border-radius: var(--glass-btn-radius); background: rgba(0,173,239,0.12); border: 1px solid rgba(0,173,239,0.35); font-weight: 600; }
+.booking-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.booking-done { margin-top: 0.4rem; }
+.booking-done h3 { color: #7de3a9; }
+html[data-theme="light"] .booking-done h3 { color: #1e6b4f; }

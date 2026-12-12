@@ -125,6 +125,37 @@
         </div>
       </div>
     </section>
+
+<!-- ============ BOOKING ============ -->
+    <section class="section" id="booking">
+      <div class="container">
+        <p class="eyebrow reveal">Customer service</p>
+        <h2 class="reveal">Book a free consultation call</h2>
+        <p class="section-lead reveal">Pick a day and a time slot for a 30-minute video call with a sponge city expert (Mon&ndash;Fri, 9:00&ndash;17:00). Demo booking: the appointment is stored only in your browser, no data is sent anywhere.</p>
+        <div class="booking reveal" id="bookingWidget">
+          <div class="booking-days" id="bookingDays" role="group" aria-label="Choose a day"></div>
+          <div class="booking-slots" id="bookingSlots" hidden>
+            <p class="booking-slots-title" id="bookingSlotsTitle"></p>
+            <div class="booking-slot-grid" id="bookingSlotGrid"></div>
+          </div>
+          <div class="booking-form" id="bookingForm" hidden>
+            <p class="booking-summary" id="bookingSummary"></p>
+            <label>Name<input type="text" id="bookingName" placeholder="Your name" autocomplete="name" /></label>
+            <label>Email<input type="email" id="bookingEmail" placeholder="you@company.com" autocomplete="email" /></label>
+            <div class="booking-actions">
+              <button class="btn btn-ghost" id="bookingBack" type="button">&larr; Change slot</button>
+              <button class="btn btn-primary" id="bookingConfirm" type="button">Confirm appointment</button>
+            </div>
+          </div>
+          <div class="booking-done" id="bookingDone" hidden>
+            <h3>Appointment requested</h3>
+            <p id="bookingDoneText"></p>
+            <p class="note">Demo only &mdash; no confirmation email is sent and nothing leaves your browser.</p>
+            <button class="btn btn-ghost" id="bookingAgain" type="button">Book another appointment</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
