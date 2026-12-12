@@ -281,9 +281,67 @@
     { keys: ["thank", "danke", "thanks", "super", "toll", "great"],
       answer: "You're welcome! If you want to take the next step, request your free Climate Check via the contact form below." },
     { keys: ["who", "about", "company", "team", "wer", "firma", "über uns"],
-      answer: "The Urban Sponge is a full-service climate adaptation company: 'Turning cities into sponges.' We plan, implement and maintain sponge city solutions — from one provider, with measurable impact. See the 'About Us' section." }
+      answer: "The Urban Sponge is a full-service climate adaptation company: 'Turning cities into sponges.' We plan, implement and maintain sponge city solutions — from one provider, with measurable impact. See the 'About Us' section." },
+    { keys: ["sponge city", "schwammstadt", "principle", "prinzip", "how does it work", "funktioniert"],
+      answer: "A sponge city works like a sponge: it retains, infiltrates, stores, evaporates and reuses rainwater locally instead of draining it away. The five principles: 1) Retention, 2) Infiltration, 3) Storage, 4) Evaporation, 5) Reuse. See the interactive city illustration on 'The Sponge City' page!" },
+    { keys: ["retention", "retain", "zurückhalten"],
+      answer: "Retention means rainwater is held back temporarily on site — e.g. on green roofs or in swales — instead of running straight into the sewer. This reduces peak loads during heavy rainfall." },
+    { keys: ["infiltration", "versickerung", "seep", "boden"],
+      answer: "Infiltration lets rainwater seep into the ground through permeable surfaces and planted areas, replenishing groundwater. Best where soil is permeable; clay-heavy soil needs storage solutions instead." },
+    { keys: ["storage", "speicher", "cistern", "zisterne", "tank"],
+      answer: "Storage collects rainwater in cisterns/tanks for later use — mainly irrigation. Overflow can infiltrate locally. Our example campus plans a 100 m³ cistern." },
+    { keys: ["evaporation", "verdunstung", "cool", "kühlung", "heat", "hitze"],
+      answer: "Evaporation and plant transpiration return water to the air and cool the microclimate — that's how green roofs, trees and rain gardens fight urban heat islands." },
+    { keys: ["reuse", "wiederverwenden", "use", "nutzen", "bewässerung", "irrigation", "trinkwasser", "drinking water"],
+      answer: "Reuse: collected rainwater is used where drinking-water quality isn't needed — irrigation, plant watering, toilet flushing (where permitted). Cuts drinking water demand and costs." },
+    { keys: ["process", "ablauf", "phase", "phasen", "ablauf", "how do you work", "projektablauf"],
+      answer: "Five phases: 1) Site assessment, 2) Individual planning, 3) Project coordination (budget, schedule, permits), 4) Implementation with our team & partners, 5) Maintenance & monitoring with documented impact. Long-term partnership, not a one-off build." },
+    { keys: ["timeline", "dauer", "how long", "wie lange", "zeit"],
+      answer: "Typical projects run from first assessment to completion in a few months, depending on scope and permits. Your free Climate Check includes a realistic timeline for your property." },
+    { keys: ["funding", "subsid", "förderung", "fördermittel", "grant", "bank", "finanzierung", "loan"],
+      answer: "Financing options: 1) own capital, 2) bank loan, 3) public funding programs where you're eligible. We help identify programs — but our model doesn't depend on subsidies." },
+    { keys: ["legal", "recht", "permit", "genehmigung", "regulation", "rules", "vorgaben"],
+      answer: "Rainwater reuse is legal and safe when planned correctly: only non-potable uses, proper materials, overflow handling and local rules. We handle compliance checks during planning — see FAQ." },
+    { keys: ["safe", "sicher", "trinkwasser", "gesundheit", "health", "hygiene"],
+      answer: "Yes — rainwater is only used for non-potable purposes (irrigation etc.), never mixed into drinking water. Systems include backflow protection and regular inspection." },
+    { keys: ["winter", "frost", "winterfest", "januar"],
+      answer: "Systems are designed frost-proof: cisterns and pipes sit below the frost line, green roofs use hardy sedum. Maintenance contracts include seasonal checks." },
+    { keys: ["monitoring", "monitor", "measure", "messen", "impact", "kpi", "report", "bericht"],
+      answer: "We monitor rainwater retention & reuse (m³), greened/unsealed areas (m²), vegetation and runoff changes — documented in project reports you can use for ESG and sustainability communication. See the KPI table on the Projects page." },
+    { keys: ["competitor", "wettbewerb", "alternative", "vs", "difference", "unterscheid", "unique", "usp"],
+      answer: "Competitors are landscapers, civil engineers, green-roof specialists or consultants — each doing one piece. Our difference: complete project management from one provider, tailor-made concepts, and measurable, documented impact." },
+    { keys: ["risk", "risiken", "greenwashing", "green washing", "lügen", "vertrauen"],
+      answer: "We don't do greenwashing: every environmental claim is backed by measured KPIs and documented in project reports. No vague slogans, no unverified figures." },
+    { keys: ["social", "instagram", "linkedin", "tiktok", "youtube"],
+      answer: "Follow us on Instagram, LinkedIn and TikTok (@theurbansponge) — project photos, before/after comparisons and short explainers about the sponge city principle. Links are in the footer!" },
+    { keys: ["gallery", "projekte", "examples", "beispiele", "referenz", "referenzen"],
+      answer: "See the 'Projects' page: filterable gallery (municipalities / businesses / developers), a before-after slider and the Corporate Sponge Campus example with measures and illustrative costs." },
+    { keys: ["explore", "interactive", "grafik", "illustration", "karte", "map", "plus"],
+      answer: "On 'The Sponge City' page there's an interactive city illustration — click the + markers (green roof, cistern, swale, permeable street, trees, sewer, facade, rain barrel) to see what each measure does!" },
+    { keys: ["video", "film", "watch", "regenrinne", "downspout", "abspielen"],
+      answer: "The video on 'The Sponge City' page shows a downspout draining rainwater straight into the sewer — and explains how sponge measures keep the water in the city. It plays automatically when scrolled into view." },
+    { keys: ["quiz", "fragebogen", "test", "check yourself", "selbsttest"],
+      answer: "Take the interactive 10-question Climate Check quiz — it gives you an instant on-device score and the top 3 recommended measures for your property. Click 'Free Climate Check' in the menu!" },
+    { keys: ["partner", "architekt", "architect", "ingenieur", "subcontractor", "zulieferer"],
+      answer: "We cooperate with architects, engineering offices and qualified construction partners — and coordinate them all for you. One contact, one responsibility." },
+    { keys: ["pilot", "klein", "small", "start small", "anfangen"],
+      answer: "Yes — a good start is a single measure: one rain garden, a roof section or a cistern. Visible impact fast, then expand step by step." },
+    { keys: ["esg", "csrd", "sustainability report", "nachhaltigkeitsbericht", "csr"],
+      answer: "Our documented KPIs (retention m³, reuse m³/yr, unsealed m², greened m², runoff reduction) are exactly what ESG/CSRD reporting needs. We deliver the measured data with the project report." },
+    { keys: ["insurance", "versicherung", "schaden", "damage"],
+      answer: "Sponge measures reduce flood and heat damage risk on your property — insurers increasingly recognize this. We document the risk reduction for your file." },
+    { keys: ["hello", "hi", "hey", "hallo", "guten", "moin", "servus", "yo"],
+      answer: "Hello! I'm the Sponge Assistant. Ask me anything about sponge cities, our services, the free Climate Check, costs, process or contact — in English or German." },
+    { keys: ["bye", "tschüss", "ciao", "bis dann", "pfiat"],
+      answer: "Bye! If you want to take the next step, start the free Climate Check quiz or use the contact form. Turning cities into sponges — one property at a time." },
+    { keys: ["joke", "witz", "lustig", "funny"],
+      answer: "Why did the sponge go to school? To become a little 'absorb-er'! 😄 Now seriously — any real question about sponge cities?" },
+    { keys: ["weather", "regen", "rain today", "wetter heute"],
+      answer: "I can't check live weather — but that's exactly the point of a sponge city: whatever falls, we retain, store and reuse it locally instead of flooding the streets." },
+    { keys: ["berlin", "regenwasseragentur", "vergleich"],
+      answer: "Our site is inspired by the Berlin Rainwater Agency (regenwasseragentur.berlin) for explaining the sponge city principle — same idea: keep rainwater in the city. We're a (fictional) full-service company with our own brand and commercial focus." }
   ];
-  var fallback = "Good question! I can help with: our services, the free Climate Check, costs & funding, maintenance, target groups and contact. Or scroll to the FAQ section for details — and use the contact form to request your free Climate Check.";
+  var fallback = "Good question! I can help with: what a sponge city is, our five services, the free Climate Check, costs & funding, the project process, maintenance & monitoring, legal & safety, target groups, competitors, and contact. Also try the FAQ section on the About page — or ask me in German!";
 
   function addMsg(text, who) {
     var div = document.createElement("div");
@@ -294,18 +352,30 @@
   }
   function botAnswer(question) {
     var q = question.toLowerCase();
+    var best = null, bestScore = 0;
     for (var i = 0; i < botRules.length; i++) {
-      var rule = botRules[i];
+      var rule = botRules[i], score = 0;
       for (var k = 0; k < rule.keys.length; k++) {
-        if (q.indexOf(rule.keys[k]) !== -1) { return rule.answer; }
+        if (q.indexOf(rule.keys[k]) !== -1) { score += rule.keys[k].length; }
       }
+      if (score > bestScore) { bestScore = score; best = rule; }
     }
-    return fallback;
+    return best ? best.answer : fallback;
   }
   function sendChat(text) {
     if (!text.trim()) { return; }
     addMsg(text, "user");
-    setTimeout(function () { addMsg(botAnswer(text), "bot"); }, 350);
+    var thinking = document.createElement("div");
+    thinking.className = "chat-msg bot thinking";
+    thinking.innerHTML = '<span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>';
+    chatMessages.appendChild(thinking);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    var delay = 1000 + Math.random() * 2000; /* 1–3 s "thinking" */
+    setTimeout(function () {
+      thinking.classList.remove("thinking");
+      thinking.textContent = botAnswer(text);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, delay);
   }
   if (chatFab) {
     chatFab.addEventListener("click", function () {
