@@ -173,18 +173,20 @@
     });
   });
 
-  /* Decorative hero rain */
-  var rain = document.getElementById("rain");
-  if (rain && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    for (var i = 0; i < 40; i++) {
-      var drop = document.createElement("span");
-      drop.className = "drop";
-      drop.style.left = Math.random() * 100 + "%";
-      drop.style.animationDuration = 0.9 + Math.random() * 1.6 + "s";
-      drop.style.animationDelay = Math.random() * 2 + "s";
-      drop.style.opacity = 0.25 + Math.random() * 0.5;
-      rain.appendChild(drop);
-    }
+  /* Decorative rain (hero + city photo overlay) */
+  var rainContainers = document.querySelectorAll("#rain, .rain-layer");
+  if (rainContainers.length && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    rainContainers.forEach(function (rain) {
+      for (var i = 0; i < 45; i++) {
+        var drop = document.createElement("span");
+        drop.className = "drop";
+        drop.style.left = Math.random() * 100 + "%";
+        drop.style.animationDuration = 0.8 + Math.random() * 1.4 + "s";
+        drop.style.animationDelay = Math.random() * 2 + "s";
+        drop.style.opacity = 0.25 + Math.random() * 0.5;
+        rain.appendChild(drop);
+      }
+    });
   }
 
   /* Before/after slider */
