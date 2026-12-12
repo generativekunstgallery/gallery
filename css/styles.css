@@ -2309,14 +2309,18 @@ main { counter-reset: sec; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem;
   background: radial-gradient(900px 500px at 50% 30%, #0a352a 0%, #07271f 70%);
   color: #eaf4ee;
-  opacity: 1; transition: opacity 0.6s var(--ease-smooth);
+  opacity: 1;
+  animation: splashAuto 0.7s var(--ease-smooth) 1.5s forwards;
+}
+@keyframes splashAuto {
+  to { opacity: 0; visibility: hidden; }
 }
 .splash.done { opacity: 0; pointer-events: none; }
 .splash-logo { width: 76px; height: 76px; color: #7de3a9; animation: splashPulse 1.4s var(--ease-smooth) infinite; }
 .splash-name { font-family: var(--font-head); font-size: 1.15rem; letter-spacing: 0.02em; }
 .splash-name em { font-style: normal; color: #7fd4f7; }
 @keyframes splashPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
-@media (prefers-reduced-motion: reduce) { .splash-logo { animation: none; } .splash { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .splash-logo { animation: none; } .splash { animation-duration: 0.01s; animation-delay: 0.3s; } }
 
 /* Theme toggle button */
 .theme-toggle {
