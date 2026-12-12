@@ -589,10 +589,12 @@ blockquote::before { content: "“"; display: block; font-size: 3.4rem; color: v
 .ba-layer { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .ba-before {
   background-image: url("../assets/before.jpg"), url("../assets/before.svg");
-  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  z-index: 1;
 }
 .ba-after {
   background-image: url("../assets/after.jpg"), url("../assets/after.svg");
+  z-index: 2;
+  clip-path: inset(0 0 0 var(--pos));
 }
 .ba-divider {
   position: absolute;
