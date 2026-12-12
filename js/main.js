@@ -277,13 +277,13 @@
     { keys: ["video", "watch", "film", "regenrinne", "downspout"],
       answer: "Scroll to the 'From downspout to sponge' section — the video shows a conventional downspout draining rainwater straight into the sewer, and explains how sponge city measures keep the water in the city instead." },
     { keys: ["hello", "hi", "hey", "hallo", "guten", "moin", "servus", "help", "hilfe"],
-      answer: "Hello! 👋 I'm the Sponge Assistant. Ask me about our services, the free Climate Check, costs and funding, maintenance — or pick one of the quick questions below." },
+      answer: "Hello! I'm the Sponge Assistant. Ask me about our services, the free Climate Check, costs and funding, maintenance — or pick one of the quick questions below." },
     { keys: ["thank", "danke", "thanks", "super", "toll", "great"],
-      answer: "You're welcome! 💧 If you want to take the next step, request your free Climate Check via the contact form below." },
+      answer: "You're welcome! If you want to take the next step, request your free Climate Check via the contact form below." },
     { keys: ["who", "about", "company", "team", "wer", "firma", "über uns"],
       answer: "The Urban Sponge is a full-service climate adaptation company: 'Turning cities into sponges.' We plan, implement and maintain sponge city solutions — from one provider, with measurable impact. See the 'About Us' section." }
   ];
-  var fallback = "Good question! I can help with: our services, the free Climate Check, costs & funding, maintenance, target groups and contact. Or scroll to the FAQ section for details — and use the contact form to request your free Climate Check. 💧";
+  var fallback = "Good question! I can help with: our services, the free Climate Check, costs & funding, maintenance, target groups and contact. Or scroll to the FAQ section for details — and use the contact form to request your free Climate Check.";
 
   function addMsg(text, who) {
     var div = document.createElement("div");
@@ -312,7 +312,7 @@
       var opening = !chatPanel.classList.contains("is-open");
       chatPanel.classList.toggle("is-open", opening);
       if (opening && chatMessages.children.length === 0) {
-        addMsg("Hi! 👋 I'm the Sponge Assistant. Ask me anything about The Urban Sponge — services, free Climate Check, costs, projects…", "bot");
+        addMsg("Hi! I'm the Sponge Assistant. Ask me anything about The Urban Sponge — services, free Climate Check, costs, projects…", "bot");
       }
       if (opening) { chatText.focus(); }
     });
