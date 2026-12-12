@@ -410,7 +410,7 @@ blockquote::before { content: "“"; display: block; font-size: 3.4rem; color: v
 .reveal.visible { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .nav-toggle { display: flex; z-index: 110; }
   .nav-links {
     position: fixed;
@@ -802,7 +802,7 @@ blockquote::before { content: "“"; display: block; font-size: 3.4rem; color: v
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .nav-links.open { z-index: 120; }
 }
 
@@ -966,7 +966,7 @@ h2 { font-weight: 800; }
 }
 
 /* glass mobile menu overlay */
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .nav-links {
     background: rgba(8, 42, 32, 0.72);
     backdrop-filter: blur(22px) saturate(170%);
@@ -1050,7 +1050,7 @@ html.js body { animation: pageIn 0.5s var(--ease-smooth) both; }
 .gallery-thumb { transition: transform 0.5s var(--ease-smooth); }
 
 /* mobile menu: silkier slide */
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .nav-links { transition: transform 0.45s var(--ease-smooth); }
 }
 
@@ -1070,7 +1070,7 @@ html.js body { animation: pageIn 0.5s var(--ease-smooth) both; }
 
 /* Back button inside mobile menu (hidden on desktop) */
 .menu-back { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .menu-back { display: block; margin-bottom: 1.2rem; }
   .menu-back button {
     font-family: var(--font-head);
@@ -1117,14 +1117,14 @@ html.js body { animation: pageIn 0.45s var(--ease-smooth) both; }
 }
 
 /* mobile menu sits below the header so the ✕ toggle stays reachable */
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .nav-links { z-index: 90; }
   .nav-links.open { z-index: 90; }
 }
 
 /* back button: glass pill pinned top-left inside the menu overlay */
 .menu-back { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .menu-back {
     display: block;
     position: absolute;
@@ -1593,7 +1593,7 @@ html.js body { animation: pageIn 0.8s var(--ease-smooth) 0.25s both; }
 .hotspot.is-active { background: rgba(6, 91, 75, 0.72); }
 
 .to-top { background: rgba(255, 255, 255, 0.55); }
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .nav-links { background: rgba(4, 56, 46, 0.55); }
   .menu-back button { background: rgba(255, 255, 255, 0.10); }
 }
@@ -1650,7 +1650,7 @@ html.js body { animation: pageIn 1.2s var(--ease-smooth) 0.35s both; }
 .hotspot.is-active { background: rgba(6, 91, 75, 0.6); }
 
 .to-top { background: rgba(255, 255, 255, 0.42); }
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .nav-links { background: rgba(4, 56, 46, 0.42); }
   .menu-back button { background: rgba(255, 255, 255, 0.08); }
 }
@@ -1849,7 +1849,7 @@ blockquote { color: #eaf4ee; -webkit-text-fill-color: #eaf4ee; }
 .to-top:hover { background: rgba(255, 255, 255, 0.2); }
 .faq-list summary { color: #dff3e9; }
 .faq-list summary::after { color: var(--green-light); }
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .nav-links { background: rgba(4, 30, 24, 0.6); }
 }
 
@@ -2062,7 +2062,7 @@ html.js body { animation: pageIn 0.4s ease-out both; }
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(8px);
 }
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .nav-links { background: rgba(4, 30, 24, 0.7); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
   .menu-back button { background: rgba(255, 255, 255, 0.1); }
 }
@@ -2149,7 +2149,7 @@ main { counter-reset: sec; }
 }
 .footer-bottom .copyright { margin: 0; }
 .footer-bottom .fictional-note { margin: 0; }
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 520px) {
@@ -2198,3 +2198,19 @@ main { counter-reset: sec; }
 .section h2::after, .section-alt h2::after { display: none; }
 .section h2, .section-alt h2 { border-bottom: none; padding-bottom: 0; }
 .eyebrow { letter-spacing: 0.18em; }
+
+/* ---------- NAV: one clean line, full-width header, room to breathe ---------- */
+.site-header .nav { width: min(1400px, 96%); }
+.nav-links { flex-wrap: nowrap; gap: 1.6rem; }
+.nav-links a:not(.btn) {
+  white-space: nowrap;
+  padding: 0.35rem 0.15rem;
+  font-size: 0.95rem;
+}
+.nav-links a.active:not(.btn) { padding: 0.3rem 0.75rem; }
+.nav-links .btn-small { white-space: nowrap; }
+.brand { white-space: nowrap; }
+@media (min-width: 1201px) and (max-width: 1450px) {
+  .nav-links { gap: 1.1rem; }
+  .nav-links a:not(.btn) { font-size: 0.88rem; }
+}
