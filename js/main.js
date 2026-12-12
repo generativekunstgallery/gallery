@@ -657,8 +657,9 @@
   if (baRange2 && kpiBefore && kpiAfter) {
     var updateKpi = function () {
       var v = +baRange2.value;
-      kpiBefore.classList.toggle("show", v < 50);
-      kpiAfter.classList.toggle("show", v >= 50);
+      /* before image occupies the left side (0..pos): show its chip when it dominates */
+      kpiBefore.classList.toggle("show", v >= 50);
+      kpiAfter.classList.toggle("show", v < 50);
     };
     baRange2.addEventListener("input", updateKpi);
     updateKpi();
