@@ -1979,3 +1979,90 @@ h2 { font-weight: 700; }
 
 /* to-top flat */
 .to-top { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: none; }
+
+/* ============================================================
+   LIQUID GLASS FINAL — clean, bug-free, consistent
+   (colorful page veil removed; subtle neutral fade instead)
+   ============================================================ */
+
+/* no more colored flash: veil off, clean quick fade-in */
+.page-fade { display: none; }
+html.js body { animation: pageIn 0.4s ease-out both; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* one consistent glass recipe */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-blur: blur(14px) saturate(150%);
+}
+
+/* header glass */
+.site-header::before {
+  background: linear-gradient(180deg, rgba(6, 36, 29, 0.72), rgba(6, 36, 29, 0.6));
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* panels & cards: uniform glass */
+.card, .gallery-card, .timeline li, .mission-grid > div, .faq-list details,
+.contact-card, .quiz-card, .quiz-result, .testi-card, .contact-form,
+.principle-detail, .city-detail, .chat-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.card:hover, .gallery-card:hover, .timeline li:hover, .testi-card:hover, .contact-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(125, 227, 169, 0.4);
+}
+
+/* buttons: uniform subtle glass with solid readable fill */
+.btn, .filter-btn, .principle, .quiz-opt, .chat-chips button, .menu-back button {
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+.btn-primary, .filter-btn.is-active, .principle.is-active {
+  background: rgba(6, 91, 75, 0.78);
+  color: #fff;
+}
+.btn-primary:hover, .filter-btn.is-active:hover, .principle.is-active:hover {
+  background: rgba(4, 56, 46, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.btn-light { background: rgba(255, 255, 255, 0.85); color: var(--green-dark); font-weight: 600; }
+.btn-ghost, .hero .btn-ghost { background: rgba(255, 255, 255, 0.08); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+.filter-btn, .principle, .quiz-opt { background: rgba(255, 255, 255, 0.06); color: var(--ink); }
+.filter-btn:hover, .principle:hover, .quiz-opt:hover { background: rgba(255, 255, 255, 0.12); transform: none; }
+
+/* hotspots: glass but readable */
+.hotspot {
+  background: rgba(0, 173, 239, 0.62);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px) saturate(160%);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.hotspot:hover { background: rgba(55, 81, 114, 0.7); }
+.hotspot.is-active { background: rgba(6, 91, 75, 0.8); }
+.hotspot::after { display: block; animation-duration: 2.6s; }
+
+/* fab, to-top, inputs, mobile menu */
+.chat-fab { background: rgba(6, 91, 75, 0.85); }
+.to-top { background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur); }
+.contact-form input, .contact-form select, .contact-form textarea, .chat-input input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+}
+@media (max-width: 860px) {
+  .nav-links { background: rgba(4, 30, 24, 0.7); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+  .menu-back button { background: rgba(255, 255, 255, 0.1); }
+}
