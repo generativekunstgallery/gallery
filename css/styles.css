@@ -1326,3 +1326,42 @@ blockquote::before { -webkit-text-fill-color: var(--blue); color: var(--blue); }
   color: var(--muted) !important;
 }
 .checkbox-label input { margin-top: 0.2rem; accent-color: var(--green); }
+
+/* ============================================================
+   COLOR SCHEME INSTEAD OF PLAIN WHITE + BUTTON CONTRAST FIXES
+   ============================================================ */
+
+/* page background: soft brand tint instead of plain white */
+:root { --bg: #ecf4ee; }
+body {
+  background:
+    radial-gradient(1200px 500px at 85% -5%, rgba(47, 168, 221, 0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(143, 214, 164, 0.16), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.section-alt { background: linear-gradient(180deg, #ffffff 0%, #e7f2ea 160%); }
+
+/* hero ghost button (right button): readable on dark background */
+.hero .btn-ghost {
+  border-color: rgba(255, 255, 255, 0.75);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.hero .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+/* all buttons: guaranteed readable contrast */
+.btn-primary { color: #ffffff; }
+.btn-light { color: var(--green-dark); font-weight: 700; }
+.btn-ghost { color: var(--green-dark); font-weight: 600; }
+
+/* chat fab + to-top: clear contrast on any background */
+.chat-fab { color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.5); }
+.to-top { color: var(--green-dark); border: 1px solid rgba(13, 59, 46, 0.15); }
+
+/* quiz option buttons: dark text on light bg */
+.quiz-opt { color: var(--ink); }
+
+/* nav CTA button always readable */
+.nav-links .btn-primary { color: #fff; }
