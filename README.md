@@ -11,7 +11,8 @@ companies and property developers.
 - `sponge-city.html` — sponge city principle, interactive + hotspot illustration, demo video
 - `solutions.html` — five service categories, 5-phase process, USPs
 - `projects.html` — project gallery with filter, before/after slider, example project + financials
-- `customers.html` — businesses & municipalities
+- `customers.html` — businesses - `customers.html` — businesses & municipalities developers (focus), municipalities secondary
+- `experiences.html` — customer testimonials - `customers.html` — businesses & municipalities stats
 - `about.html` — mission/vision/values, FAQ
 - `climate-check.html` — Free Climate Check: interactive 10-question quiz with on-device assessment
 - `contact.html` — contact form

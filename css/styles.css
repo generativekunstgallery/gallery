@@ -1654,3 +1654,40 @@ html.js body { animation: pageIn 1.2s var(--ease-smooth) 0.35s both; }
   .nav-links { background: rgba(4, 56, 46, 0.42); }
   .menu-back button { background: rgba(255, 255, 255, 0.08); }
 }
+
+/* ---------- Fix: blockquote must stay readable (no invisible gradient text) ---------- */
+blockquote {
+  color: var(--green-dark);
+  -webkit-text-fill-color: var(--green-dark);
+  background: none;
+}
+blockquote::before { color: var(--green); -webkit-text-fill-color: var(--green); }
+
+/* ---------- Experiences / testimonials ---------- */
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.testi-card {
+  background: linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,.55)) padding-box,
+              linear-gradient(135deg, rgba(125,227,169,.5), rgba(0,173,239,.5)) border-box;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 1.8rem 1.6rem;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex; flex-direction: column; gap: 0.9rem;
+  transition: transform .3s var(--ease-smooth), box-shadow .3s var(--ease-smooth);
+}
+.testi-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.testi-stars { color: #f5b301; font-size: 1.05rem; letter-spacing: 0.15em; }
+.testi-card blockquote { all: unset; font-size: 0.98rem; color: var(--ink); line-height: 1.6; }
+.testi-card blockquote::before { content: none; }
+.testi-person { margin-top: auto; display: flex; align-items: center; gap: 0.8rem; }
+.testi-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-head); font-weight: 700; color: #fff;
+  background: var(--grad-primary);
+}
+.testi-person strong { display: block; font-family: var(--font-head); color: var(--green-dark); font-size: 0.95rem; }
+.testi-person span { color: var(--muted); font-size: 0.84rem; }
+.testi-stats { display: flex; flex-wrap: wrap; gap: 2.2rem; margin-top: 2.5rem; }
