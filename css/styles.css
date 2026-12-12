@@ -1691,3 +1691,27 @@ blockquote::before { color: var(--green); -webkit-text-fill-color: var(--green);
 .testi-person strong { display: block; font-family: var(--font-head); color: var(--green-dark); font-size: 0.95rem; }
 .testi-person span { color: var(--muted); font-size: 0.84rem; }
 .testi-stats { display: flex; flex-wrap: wrap; gap: 2.2rem; margin-top: 2.5rem; }
+
+/* ============================================================
+   ULTRA: maximum-soft gradient page transition
+   ============================================================ */
+.page-fade {
+  animation: veilOut 3.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  background: linear-gradient(130deg,
+    #04382e 0%, #065b4b 22%, #01ba8b 45%, #7de3a9 62%,
+    #00adef 80%, #375172 100%);
+  filter: blur(0px);
+}
+@keyframes veilOut {
+  0%   { opacity: 1; filter: blur(0px); }
+  55%  { opacity: 0.85; filter: blur(10px); }
+  100% { opacity: 0; filter: blur(28px); }
+}
+html.js body { animation: pageIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+@keyframes pageIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-fade { animation-duration: 0.01s !important; filter: none !important; }
+}
