@@ -1365,3 +1365,46 @@ body {
 
 /* nav CTA button always readable */
 .nav-links .btn-primary { color: #fff; }
+
+/* ============================================================
+   COLOR SCHEME V3: hero blends into page bg, richer tint
+   ============================================================ */
+:root { --bg: #e9f3ec; }
+
+body {
+  background:
+    radial-gradient(1100px 480px at 88% -5%, rgba(47, 168, 221, 0.16), transparent 60%),
+    radial-gradient(900px 520px at -12% 28%, rgba(30, 107, 79, 0.14), transparent 60%),
+    radial-gradient(700px 420px at 50% 110%, rgba(143, 214, 164, 0.18), transparent 65%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* hero fades smoothly into the page background at the bottom edge */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 140px;
+  background: linear-gradient(180deg, rgba(233, 243, 236, 0) 0%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+/* richer hero gradient */
+.hero {
+  background: linear-gradient(155deg, #062e22 0%, #0d3b2e 42%, #14506b 100%);
+}
+
+/* section headings get a subtle brand underline */
+.section h2, .section-alt h2 {
+  position: relative;
+  padding-bottom: 0.55rem;
+}
+.section h2::after, .section-alt h2::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 64px; height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--green-light), var(--blue));
+}
