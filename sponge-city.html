@@ -94,106 +94,15 @@
           retained, infiltrated, stored and reused — street by street.
         </p>
         <div class="city-scene reveal">
-          <svg viewBox="0 0 900 440" role="img" aria-label="Illustrated city cross-section with sponge city measures" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#e2f4fb"/>
-                <stop offset="1" stop-color="#f7faf8"/>
-              </linearGradient>
-              <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#8a6f55"/>
-                <stop offset="1" stop-color="#6b543e"/>
-              </linearGradient>
-            </defs>
-            <!-- sky -->
-            <rect x="0" y="0" width="900" height="302" fill="url(#sky)"/>
-            <circle cx="790" cy="58" r="30" fill="#ffd66b"/>
-            <g fill="#ffffff" opacity="0.9">
-              <ellipse cx="150" cy="58" rx="46" ry="18"/>
-              <ellipse cx="185" cy="48" rx="34" ry="15"/>
-              <ellipse cx="118" cy="48" rx="28" ry="13"/>
-            </g>
-            <g class="rain-lines" stroke="#2fa8dd" stroke-width="2.5" stroke-linecap="round" opacity="0.75">
-              <line class="rain-line" x1="120" y1="82" x2="120" y2="96"/>
-              <line class="rain-line" x1="150" y1="88" x2="150" y2="102" style="animation-delay:.2s"/>
-              <line class="rain-line" x1="180" y1="82" x2="180" y2="96" style="animation-delay:.45s"/>
-              <line class="rain-line" x1="210" y1="90" x2="210" y2="104" style="animation-delay:.1s"/>
-              <line class="rain-line" x1="240" y1="84" x2="240" y2="98" style="animation-delay:.6s"/>
-            </g>
-            <!-- ground -->
-            <rect x="0" y="300" width="900" height="140" fill="url(#soil)"/>
-            <rect x="0" y="300" width="900" height="16" fill="#1e6b4f"/>
-            <!-- building A with green roof -->
-            <rect x="60" y="152" width="180" height="148" fill="#d8e6df" stroke="#0d3b2e" stroke-width="2"/>
-            <rect x="60" y="138" width="180" height="16" rx="3" fill="#1e6b4f"/>
-            <g stroke="#8fd6a4" stroke-width="3" stroke-linecap="round">
-              <line x1="80" y1="138" x2="80" y2="128"/><line x1="110" y1="138" x2="110" y2="126"/>
-              <line x1="140" y1="138" x2="140" y2="129"/><line x1="170" y1="138" x2="170" y2="125"/>
-              <line x1="200" y1="138" x2="200" y2="128"/><line x1="225" y1="138" x2="225" y2="126"/>
-            </g>
-            <g fill="#ffffff" stroke="#0d3b2e" stroke-width="1.5">
-              <rect x="80" y="170" width="26" height="30"/><rect x="126" y="170" width="26" height="30"/><rect x="172" y="170" width="26" height="30"/>
-              <rect x="80" y="216" width="26" height="30"/><rect x="126" y="216" width="26" height="30"/><rect x="172" y="216" width="26" height="30"/>
-              <rect x="80" y="262" width="26" height="30"/><rect x="126" y="262" width="26" height="30"/><rect x="172" y="262" width="26" height="30"/>
-            </g>
-            <!-- building B with downpipe to cistern -->
-            <rect x="300" y="112" width="150" height="188" fill="#cfe0ea" stroke="#0d3b2e" stroke-width="2"/>
-            <rect x="300" y="104" width="150" height="10" rx="3" fill="#9aa5ad"/>
-            <g fill="#ffffff" stroke="#0d3b2e" stroke-width="1.5">
-              <rect x="318" y="128" width="26" height="30"/><rect x="364" y="128" width="26" height="30"/><rect x="410" y="128" width="26" height="30"/>
-              <rect x="318" y="176" width="26" height="30"/><rect x="364" y="176" width="26" height="30"/><rect x="410" y="176" width="26" height="30"/>
-              <rect x="318" y="224" width="26" height="30"/><rect x="364" y="224" width="26" height="30"/><rect x="410" y="224" width="26" height="30"/>
-            </g>
-            <path d="M 452 112 L 452 300 L 378 300 L 378 358" fill="none" stroke="#1b7fb0" stroke-width="6" stroke-linecap="round"/>
-            <!-- building C -->
-            <rect x="560" y="162" width="170" height="138" fill="#e8ded2" stroke="#0d3b2e" stroke-width="2"/>
-            <rect x="560" y="154" width="170" height="10" rx="3" fill="#9aa5ad"/>
-            <g fill="#ffffff" stroke="#0d3b2e" stroke-width="1.5">
-              <rect x="578" y="180" width="26" height="30"/><rect x="624" y="180" width="26" height="30"/><rect x="680" y="180" width="26" height="30"/>
-              <rect x="578" y="228" width="26" height="30"/><rect x="624" y="228" width="26" height="30"/><rect x="680" y="228" width="26" height="30"/>
-            </g>
-            <!-- street: asphalt + permeable section -->
-            <rect x="470" y="300" width="270" height="26" fill="#9aa5ad"/>
-            <rect x="480" y="300" width="130" height="26" fill="#b9c6bd" stroke="#1e6b4f" stroke-width="1.5" stroke-dasharray="6 4"/>
-            <!-- runoff arrow from street into swale -->
-            <path d="M 455 306 C 445 312, 440 316, 432 318" fill="none" stroke="#2fa8dd" stroke-width="3" stroke-dasharray="5 4" marker-end="none"/>
-            <!-- rain garden / swale -->
-            <path d="M 380 316 Q 430 336 480 316 L 480 322 Q 430 344 380 322 Z" fill="#4d8f6a"/>
-            <g stroke="#8fd6a4" stroke-width="3" stroke-linecap="round">
-              <line x1="400" y1="318" x2="398" y2="308"/><line x1="418" y1="321" x2="418" y2="310"/>
-              <line x1="436" y1="322" x2="438" y2="311"/><line x1="454" y1="320" x2="456" y2="310"/>
-            </g>
-            <!-- tree with enlarged tree pit -->
-            <rect x="742" y="252" width="12" height="52" fill="#6b543e"/>
-            <circle cx="748" cy="232" r="30" fill="#1e6b4f"/>
-            <circle cx="726" cy="244" r="18" fill="#2e8b62"/>
-            <circle cx="770" cy="246" r="16" fill="#2e8b62"/>
-            <rect x="726" y="298" width="46" height="10" rx="4" fill="#4d8f6a"/>
-            <!-- underground cistern + overflow -->
-            <rect x="330" y="358" width="96" height="52" rx="10" fill="#2fa8dd" opacity="0.9" stroke="#1b7fb0" stroke-width="2"/>
-            <path d="M 426 384 L 452 384 L 452 330" fill="none" stroke="#1b7fb0" stroke-width="5" stroke-dasharray="7 5"/>
-            <path d="M 452 330 C 452 322, 446 318, 436 317" fill="none" stroke="#2fa8dd" stroke-width="3" stroke-dasharray="4 4"/>
-            <!-- sewer pipe -->
-            <rect x="620" y="396" width="260" height="30" rx="15" fill="#6b7f8a"/>
-            <line x1="640" y1="411" x2="860" y2="411" stroke="#9fb3bd" stroke-width="4" stroke-dasharray="14 10"/>
-            <!-- facade greening on building C -->
-            <g fill="#2e8b62" opacity="0.9">
-              <ellipse cx="600" cy="200" rx="7" ry="12"/><ellipse cx="615" cy="235" rx="7" ry="12"/>
-              <ellipse cx="600" cy="268" rx="7" ry="12"/><ellipse cx="700" cy="205" rx="7" ry="12"/>
-              <ellipse cx="712" cy="245" rx="7" ry="12"/><ellipse cx="700" cy="275" rx="7" ry="12"/>
-            </g>
-            <!-- rain barrel next to downpipe -->
-            <rect x="458" y="284" width="20" height="18" rx="4" fill="#8a6f55" stroke="#6b543e" stroke-width="1.5"/>
-            <path d="M 452 288 L 452 300" stroke="#1b7fb0" stroke-width="4" fill="none"/>
-          </svg>
-          <button class="hotspot" data-spot="greenroof" style="left:16%;top:29%" aria-label="Green roof">+</button>
-          <button class="hotspot" data-spot="cistern" style="left:42%;top:87%" aria-label="Cistern and rainwater storage">+</button>
-          <button class="hotspot" data-spot="swale" style="left:48%;top:72%" aria-label="Rain garden and swale">+</button>
-          <button class="hotspot" data-spot="street" style="left:60%;top:70%" aria-label="Permeable pavement">+</button>
-          <button class="hotspot" data-spot="tree" style="left:83%;top:52%" aria-label="Street trees">+</button>
-          <button class="hotspot" data-spot="sewer" style="left:84%;top:92%" aria-label="Conventional sewer system">+</button>
-          <button class="hotspot" data-spot="facade" style="left:71%;top:60%" aria-label="Facade greening">+</button>
-          <button class="hotspot" data-spot="barrel" style="left:51%;top:67%" aria-label="Rain barrel">+</button>
+          <img class="city-img" src="assets/city-aerial.jpg" alt="Aerial view of a city block — click the + markers to explore sponge city measures" />
+          <button class="hotspot" data-spot="greenroof" style="left:14%;top:24%" aria-label="Green roof">+</button>
+          <button class="hotspot" data-spot="cistern" style="left:60%;top:62%" aria-label="Cistern and rainwater storage">+</button>
+          <button class="hotspot" data-spot="swale" style="left:50%;top:50%" aria-label="Rain garden and swale">+</button>
+          <button class="hotspot" data-spot="street" style="left:42%;top:38%" aria-label="Permeable pavement">+</button>
+          <button class="hotspot" data-spot="tree" style="left:30%;top:80%" aria-label="Street trees">+</button>
+          <button class="hotspot" data-spot="sewer" style="left:55%;top:88%" aria-label="Conventional sewer system">+</button>
+          <button class="hotspot" data-spot="facade" style="left:24%;top:60%" aria-label="Facade greening">+</button>
+          <button class="hotspot" data-spot="barrel" style="left:74%;top:66%" aria-label="Rain barrel">+</button>
         </div>
         <div class="city-detail reveal" id="cityDetail">
           <h3 id="cityTitle">Pick a + marker</h3>

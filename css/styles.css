@@ -2168,3 +2168,14 @@ main { counter-reset: sec; }
   transition: top 0.2s ease;
 }
 .skip-link:focus { top: 0.8rem; }
+
+/* ---------- photo city scene ---------- */
+.city-scene { aspect-ratio: 16 / 9; background: #0a2f26; }
+.city-scene .city-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
