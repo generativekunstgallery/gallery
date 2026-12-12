@@ -459,6 +459,36 @@
     renderQuestion();
   }
 
+  /* Experiences: rotate 3 random testimonials on every page load */
+  var testiGrid = document.getElementById("testiGrid");
+  if (testiGrid) {
+    var TESTIMONIALS = [
+      { q: "The Climate Check alone was worth it — and the campus transformation exceeded every expectation. Our parking areas finally cool down in summer, and the impact report made our ESG filing easy.", i: "MK", n: "Martina K.", r: "Head of Facilities, logistics company (Berlin)" },
+      { q: "One provider for everything — planning, construction, maintenance. No contractor chaos, no surprises. The rainwater cistern paid for itself faster than projected.", i: "JB", n: "Jonas B.", r: "Managing Director, property developer" },
+      { q: "Our office roof is now a green retreat, and the measured runoff reduction is documented black on white. Our tenants love it — vacancy is down.", i: "AS", n: "Ayla S.", r: "Asset Manager, office portfolio" },
+      { q: "Professional from the first call to the final report. The 5-phase process was transparent at every step — exactly what we needed for our board presentation.", i: "TW", n: "Thomas W.", r: "COO, manufacturing company" },
+      { q: "They unsealed 2,000 m² of our parking lot and installed a 100 m³ cistern. Measurable, documented, on schedule. Our employees notice the cooler microclimate every summer.", i: "LK", n: "Lena K.", r: "Facility Manager, tech campus" },
+      { q: "The maintenance contract is the best part — they still inspect our green roofs twice a year and send the report automatically. True long-term partnership.", i: "RH", n: "Robert H.", r: "Real estate investor" },
+      { q: "We compared three providers. The Urban Sponge was the only one offering measurable KPIs and a fixed-price proposal. Decision was easy.", i: "SB", n: "Sandra B.", r: "Head of Sustainability, retail group" },
+      { q: "Our new residential district got rain gardens and green corridors — the sales team uses the sponge city story in every viewing. It sells.", i: "DM", n: "David M.", r: "Project Lead, housing developer" }
+    ];
+    var pool = TESTIMONIALS.slice();
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    pool.slice(0, 3).forEach(function (t) {
+      var card = document.createElement("article");
+      card.className = "testi-card reveal visible";
+      card.innerHTML =
+        '<div class="testi-stars">★★★★★</div>' +
+        "<blockquote>“" + t.q + "”</blockquote>" +
+        '<div class="testi-person"><div class="testi-avatar">' + t.i + "</div>" +
+        "<div><strong>" + t.n + "</strong><span>" + t.r + "</span></div></div>";
+      testiGrid.appendChild(card);
+    });
+  }
+
   /* Footer year */
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
