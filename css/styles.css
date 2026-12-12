@@ -2486,8 +2486,13 @@ html[data-theme="light"] .chat-panel { background: rgba(255, 255, 255, 0.85); }
 
 .wl-overlay { pointer-events: none; }
 
-/* Water loop v3: numbered station badges */
-.wl-badge { fill: rgba(6, 42, 32, 0.78); stroke: rgba(125, 227, 169, 0.85); stroke-width: 2; }
-.wl-num { fill: #ffffff; font-family: var(--font-head); font-size: 16px; font-weight: 700; text-anchor: middle; }
-.wl-tag { fill: #eaf4ee; font-family: var(--font-body); font-size: 15px; font-weight: 600; paint-order: stroke; stroke: rgba(4, 30, 24, 0.85); stroke-width: 4px; stroke-linejoin: round; }
-@media (max-width: 700px) { .wl-tag { font-size: 19px; } .wl-num { font-size: 20px; } .wl-badge { stroke-width: 2.5; } }
+/* Water loop v4: clean numbered dots + legend below */
+.wl-badge { fill: rgba(6, 42, 32, 0.72); stroke: rgba(255, 255, 255, 0.9); stroke-width: 1.6; }
+.wl-num { fill: #ffffff; font-family: var(--font-head); font-size: 14px; font-weight: 700; text-anchor: middle; }
+.wl-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0; padding: 0.85rem 1.1rem; border-top: 1px solid rgba(125, 227, 169, 0.18); background: rgba(4, 30, 24, 0.35); }
+.wl-legend li { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 600; color: #dff3e9; }
+.wl-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(6, 42, 32, 0.85); border: 1.4px solid rgba(255, 255, 255, 0.85); color: #fff; font-family: var(--font-head); font-size: 0.72rem; font-weight: 700; }
+html[data-theme="light"] .wl-legend { background: rgba(255, 255, 255, 0.6); border-top-color: rgba(13, 59, 46, 0.12); }
+html[data-theme="light"] .wl-legend li { color: #12211b; }
+html[data-theme="light"] .wl-dot { background: #0d3b2e; }
+@media (max-width: 700px) { .wl-num { font-size: 18px; } .wl-badge { stroke-width: 2; } }
