@@ -5,7 +5,7 @@
   /* Sticky header state */
   var header = document.querySelector(".site-header");
   function onScroll() {
-    header.classList.toggle("scrolled", window.scrollY > 40);
+    if (header) { header.classList.toggle("scrolled", window.scrollY > 40); }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -13,18 +13,27 @@
   /* Mobile navigation */
   var toggle = document.getElementById("navToggle");
   var links = document.getElementById("navLinks");
-  toggle.addEventListener("click", function () {
-    var open = links.classList.toggle("open");
-    toggle.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-  });
   function closeMenu() {
+    if (!links || !toggle) { return; }
     links.classList.remove("open");
     toggle.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
   }
-  links.addEventListener("click", function (e) {
-    if (e.target.tagName === "A" || e.target === links) { closeMenu(); }
+  if (toggle && links) {
+    toggle.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      toggle.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    links.addEventListener("click", function (e) {
+      if (e.target.tagName === "A" || e.target === links) { closeMenu(); }
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeMenu();
+      if (chatPanel) { chatPanel.classList.remove("is-open"); }
+    }
   });
 
   /* Back button inside the mobile menu closes it */
@@ -116,7 +125,7 @@
       buttons.forEach(function (b) { b.classList.remove("is-active"); });
       btn.classList.add("is-active");
       var data = principleData[btn.getAttribute("data-principle")];
-      if (data) {
+      if (data && titleEl && textEl) {
         titleEl.textContent = data.title;
         textEl.textContent = data.text;
       }
@@ -166,7 +175,7 @@
       hotspots.forEach(function (h) { h.classList.remove("is-active"); });
       hs.classList.add("is-active");
       var data = cityData[hs.getAttribute("data-spot")];
-      if (data) {
+      if (data && cityTitle && cityText) {
         cityTitle.textContent = data.title;
         cityText.textContent = data.text;
       }
@@ -379,7 +388,7 @@
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }, delay);
   }
-  if (chatFab) {
+  if (chatFab && chatPanel && chatClose && chatForm && chatText && chatMessages && chatChips) {
     chatFab.addEventListener("click", function () {
       var opening = !chatPanel.classList.contains("is-open");
       chatPanel.classList.toggle("is-open", opening);
@@ -468,7 +477,7 @@
     ];
     var quizIdx = 0;
     var quizTags = {};
-    var quizScore = 0;
+    var quizHistory = [];
     var quizNum = document.getElementById("quizNum");
     var quizQuestion = document.getElementById("quizQuestion");
     var quizOptions = document.getElementById("quizOptions");
@@ -496,7 +505,7 @@
       for (var t in opt.tags) {
         quizTags[t] = (quizTags[t] || 0) + opt.tags[t];
       }
-      quizScore += 10;
+      quizHistory.push(opt.tags);
       quizIdx++;
       if (quizIdx < QUESTIONS.length) { renderQuestion(); } else { showResult(); }
     }
@@ -504,7 +513,9 @@
       quizBar.style.width = "100%";
       quizCard.hidden = true;
       quizResult.hidden = false;
-      document.getElementById("quizScore").textContent = Math.min(100, quizScore);
+      var totalTags = 0;
+      for (var t in quizTags) { totalTags += quizTags[t]; }
+      document.getElementById("quizScore").textContent = Math.min(100, Math.round(totalTags * 100 / 64));
       var ranked = Object.keys(quizTags).sort(function (a, b) { return quizTags[b] - quizTags[a]; }).slice(0, 3);
       var list = document.getElementById("quizMeasures");
       list.innerHTML = "";
@@ -520,10 +531,18 @@
       quizResult.scrollIntoView({ behavior: "smooth", block: "center" });
     }
     quizBackBtn.addEventListener("click", function () {
-      if (quizIdx > 0) { quizIdx--; quizScore = Math.max(0, quizScore - 10); renderQuestion(); }
+      if (quizIdx > 0) {
+        var last = quizHistory.pop();
+        for (var t in last) {
+          quizTags[t] -= last[t];
+          if (quizTags[t] <= 0) { delete quizTags[t]; }
+        }
+        quizIdx--;
+        renderQuestion();
+      }
     });
     document.getElementById("quizRestart").addEventListener("click", function () {
-      quizIdx = 0; quizTags = {}; quizScore = 0;
+      quizIdx = 0; quizTags = {}; quizHistory = [];
       quizResult.hidden = true;
       quizCard.hidden = false;
       renderQuestion();
@@ -562,5 +581,6 @@
   }
 
   /* Footer year */
-  document.getElementById("year").textContent = new Date().getFullYear();
+  var yearEl = document.getElementById("year");
+  if (yearEl) { yearEl.textContent = new Date().getFullYear(); }
 })();

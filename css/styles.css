@@ -2294,3 +2294,6 @@ main { counter-reset: sec; }
 @media (max-width: 1200px) {
   .nav-links { background: rgba(4, 30, 24, 0.66); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-left: 1px solid rgba(255, 255, 255, 0.1); }
 }
+
+/* Global guard: the hidden attribute must always win over display rules */
+[hidden] { display: none !important; }
