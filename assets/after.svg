@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice">
+  <rect width="900" height="400" fill="#8fd6a4"/>
+  <rect width="900" height="180" fill="#e2f4fb"/>
+  <circle cx="790" cy="55" r="30" fill="#ffd66b"/>
+  <rect x="60" y="60" width="220" height="120" fill="#d8e6df" stroke="#0d3b2e" stroke-width="3"/>
+  <rect x="60" y="48" width="220" height="16" rx="4" fill="#1e6b4f"/>
+  <g stroke="#8fd6a4" stroke-width="4" stroke-linecap="round">
+    <line x1="90" y1="48" x2="90" y2="38"/><line x1="130" y1="48" x2="130" y2="36"/>
+    <line x1="170" y1="48" x2="170" y2="39"/><line x1="210" y1="48" x2="210" y2="37"/>
+    <line x1="250" y1="48" x2="250" y2="38"/>
+  </g>
+  <rect x="620" y="70" width="220" height="110" fill="#cfe0ea" stroke="#0d3b2e" stroke-width="3"/>
+  <rect x="330" y="200" width="240" height="120" fill="#b9c6bd"/>
+  <g stroke="#1e6b4f" stroke-width="3" stroke-dasharray="10 8">
+    <line x1="340" y1="230" x2="560" y2="230"/><line x1="340" y1="260" x2="560" y2="260"/>
+    <line x1="340" y1="290" x2="560" y2="290"/>
+  </g>
+  <circle cx="390" cy="245" r="22" fill="#1e6b4f"/><rect x="386" y="260" width="8" height="30" fill="#6b543e"/>
+  <circle cx="500" cy="270" r="26" fill="#2e8b62"/><rect x="496" y="290" width="8" height="30" fill="#6b543e"/>
+  <path d="M 300 320 Q 450 350 600 320 L 600 332 Q 450 362 300 332 Z" fill="#4d8f6a"/>
+  <rect x="700" y="210" width="70" height="34" rx="6" fill="#2fa8dd"/>
+  <circle cx="716" cy="246" r="8" fill="#0d3b2e"/><circle cx="754" cy="246" r="8" fill="#0d3b2e"/>
+  <text x="450" y="385" font-family="sans-serif" font-size="26" font-weight="bold" fill="#0d3b2e" text-anchor="middle">GREEN · PERMEABLE · COOL</text>
+</svg>
