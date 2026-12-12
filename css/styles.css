@@ -1408,3 +1408,44 @@ body {
   border-radius: 4px;
   background: linear-gradient(90deg, var(--green-light), var(--blue));
 }
+
+/* ============================================================
+   PALETTE: oriented on Berliner Regenwasseragentur
+   (#152026 ink, #01ba8b teal-green, #7de3a9 mint, #065b4b deep green,
+    #375172 slate blue, #e0f1e2 pale green, #f9f3f0 warm white)
+   ============================================================ */
+:root {
+  --green-dark: #065b4b;
+  --green-darker: #04382e;
+  --green: #01ba8b;
+  --green-light: #7de3a9;
+  --green-pale: #e0f1e2;
+  --blue: #00adef;
+  --blue-deep: #375172;
+  --blue-pale: #ddeefb;
+  --ink: #152026;
+  --muted: #4d5f5a;
+  --bg: #f7f6f1;
+  --grad-primary: linear-gradient(135deg, #065b4b 0%, #01ba8b 60%, #00adef 130%);
+}
+
+body {
+  background:
+    radial-gradient(1100px 480px at 88% -5%, rgba(0, 173, 239, 0.14), transparent 60%),
+    radial-gradient(900px 520px at -12% 28%, rgba(1, 186, 139, 0.13), transparent 60%),
+    radial-gradient(700px 420px at 50% 110%, rgba(125, 227, 169, 0.20), transparent 65%),
+    var(--bg);
+}
+
+.hero { background: linear-gradient(155deg, #04382e 0%, #065b4b 42%, #375172 100%); }
+.hero::after { background: linear-gradient(180deg, rgba(247, 246, 241, 0) 0%, var(--bg) 100%); }
+
+.section-alt { background: linear-gradient(180deg, #ffffff 0%, var(--green-pale) 160%); }
+
+.page-fade { background: linear-gradient(135deg, var(--green-darker) 0%, var(--green-dark) 45%, var(--blue-deep) 100%); }
+
+.data-table th { background: linear-gradient(90deg, var(--green-dark), var(--green)); }
+.cta-band { background: linear-gradient(120deg, var(--green-dark) 0%, var(--blue-deep) 55%, var(--blue) 80%, var(--green-light) 130%); }
+blockquote { background: linear-gradient(92deg, var(--green-dark), var(--blue-deep)); }
+.eyebrow { background: var(--blue-pale); color: var(--blue-deep); }
+.eyebrow::before { background: var(--green); }
