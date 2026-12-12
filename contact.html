@@ -42,6 +42,7 @@
         <li><a href="projects.html">Projects</a></li>
         <li><a href="customers.html">Customers</a></li>
         <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
         <li><a href="climate-check.html" class="btn btn-primary btn-small">Free Climate Check</a></li>
       </ul>
     </nav>
@@ -62,31 +63,55 @@
 
 <!-- ============ CONTACT ============ -->
     <section class="section section-alt" id="contact">
-      <div class="container contact-grid">
-        <div class="reveal">
-          <p class="eyebrow">Contact</p>
-          <h2>Let's make your city a sponge.</h2>
-          <p>Tell us about your property or project — we'll get back to you with next steps for your free Climate Check.</p>
-          <ul class="contact-list">
-            <li>📧 hello@theurbansponge.example</li>
-            <li>📍 Berlin, Germany</li>
-          </ul>
+      <div class="container">
+        <p class="eyebrow reveal">Contact Us</p>
+        <h2 class="reveal">Let's make your city a sponge.</h2>
+        <p class="section-lead reveal">Tell us about your property or project — or take the interactive <a href="climate-check.html">free Climate Check quiz</a> first. We'll get back to you within one business day.</p>
+
+        <div class="contact-cards reveal">
+          <div class="contact-card"><div class="card-icon">📧</div><h3>Email</h3><p>hello@theurbansponge.example</p></div>
+          <div class="contact-card"><div class="card-icon">📞</div><h3>Phone</h3><p>+49 30 000 000 00<br />Mon–Fri, 9:00–17:00</p></div>
+          <div class="contact-card"><div class="card-icon">📍</div><h3>Office</h3><p>Torstraße 1<br />10119 Berlin, Germany</p></div>
+          <div class="contact-card"><div class="card-icon">⚡</div><h3>Response time</h3><p>Within 1 business day</p></div>
         </div>
-        <form class="contact-form reveal" id="contactForm" novalidate>
-          <label>Name<input type="text" name="name" required placeholder="Your name" /></label>
-          <label>Email<input type="email" name="email" required placeholder="you@company.com" /></label>
-          <label>I am a…
-            <select name="type">
-              <option>Municipality / local government</option>
-              <option>Company / corporation</option>
-              <option>Property developer / real estate</option>
-              <option>Other</option>
-            </select>
-          </label>
-          <label>Message<textarea name="message" rows="4" required placeholder="Tell us about your property or project…"></textarea></label>
-          <button type="submit" class="btn btn-primary">Request Climate Check</button>
-          <p class="form-success" id="formSuccess" hidden>Thank you! We'll be in touch shortly. 💧</p>
-        </form>
+
+        <div class="contact-grid" style="margin-top:3rem">
+          <div class="reveal">
+            <h3>What happens next?</h3>
+            <ol class="next-steps">
+              <li><strong>1 · We review your message</strong><br />A sponge city expert looks at your property details.</li>
+              <li><strong>2 · Free Climate Check</strong><br />Quick quiz or on-site assessment of sealing, drainage and soil.</li>
+              <li><strong>3 · Tailor-made concept</strong><br />Measures, timeline and transparent, itemized costs.</li>
+              <li><strong>4 · Implementation &amp; monitoring</strong><br />We build, maintain and document the measurable impact.</li>
+            </ol>
+          </div>
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <label>Name<input type="text" name="name" required placeholder="Your name" /></label>
+            <label>Email<input type="email" name="email" required placeholder="you@company.com" /></label>
+            <label>Phone (optional)<input type="tel" name="phone" placeholder="+49 …" /></label>
+            <label>I am a…
+              <select name="type">
+                <option>Municipality / local government</option>
+                <option>Company / corporation</option>
+                <option>Property developer / real estate</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Topic
+              <select name="topic">
+                <option>Free Climate Check / site assessment</option>
+                <option>Project inquiry</option>
+                <option>Maintenance &amp; monitoring</option>
+                <option>Partnership</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Message<textarea name="message" rows="4" required placeholder="Tell us about your property or project — size, location, current problems…"></textarea></label>
+            <label class="checkbox-label"><input type="checkbox" name="privacy" required /> I agree that my message may be processed to answer my inquiry.</label>
+            <button type="submit" class="btn btn-primary">Send inquiry</button>
+            <p class="form-success" id="formSuccess" hidden>Thank you! We'll be in touch within one business day. 💧</p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
