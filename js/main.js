@@ -584,3 +584,93 @@
   var yearEl = document.getElementById("year");
   if (yearEl) { yearEl.textContent = new Date().getFullYear(); }
 })();
+
+/* ============================================================
+   FEATURES ROUND: splash, theme toggle, rainwater calculator,
+   BA slider KPIs, print button, reduced-motion for water loop
+   ============================================================ */
+(function () {
+  "use strict";
+
+  /* Splash screen: fade out on load (with fallback timeout) */
+  var splash = document.getElementById("splash");
+  var splashDone = false;
+  function hideSplash() {
+    if (splashDone || !splash) { return; }
+    splashDone = true;
+    splash.classList.add("done");
+    setTimeout(function () { if (splash && splash.parentNode) { splash.parentNode.removeChild(splash); } }, 700);
+  }
+  if (document.readyState === "complete") { hideSplash(); }
+  else { window.addEventListener("load", hideSplash); }
+  setTimeout(hideSplash, 1800);
+
+  /* Light / dark theme toggle (persisted) */
+  var themeBtn = document.getElementById("themeToggle");
+  var rootEl = document.documentElement;
+  function currentTheme() { return rootEl.dataset.theme === "light" ? "light" : "dark"; }
+  function applyTheme(t) {
+    if (t === "light") { rootEl.dataset.theme = "light"; }
+    else { delete rootEl.dataset.theme; }
+    try { localStorage.setItem("us-theme", t); } catch (e) {}
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      applyTheme(currentTheme() === "light" ? "dark" : "light");
+    });
+  }
+
+  /* Rainwater calculator (illustrative, on-device) */
+  var calcRoof = document.getElementById("calcRoof");
+  if (calcRoof) {
+    var calcSeal = document.getElementById("calcSeal");
+    var calcRain = document.getElementById("calcRain");
+    var outRoof = document.getElementById("calcRoofOut");
+    var outSeal = document.getElementById("calcSealOut");
+    var outRain = document.getElementById("calcRainOut");
+    var outFall = document.getElementById("calcFall");
+    var outRetain = document.getElementById("calcRetain");
+    var outSave = document.getElementById("calcSave");
+    function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+    function runCalc() {
+      var roof = +calcRoof.value, seal = +calcSeal.value, rain = +calcRain.value;
+      outRoof.textContent = fmt(roof) + " m\u00b2";
+      outSeal.textContent = fmt(seal) + " m\u00b2";
+      outRain.textContent = rain + " mm";
+      var fall = roof * rain;                                  /* 1 mm on 1 m\u00b2 = 1 L */
+      var retain = (roof * 0.85 + seal * 0.45) * rain;         /* illustrative retention potential */
+      var save = retain * 0.7;                                 /* reused instead of drinking water */
+      outFall.textContent = fmt(fall) + " L";
+      outRetain.textContent = fmt(retain) + " L";
+      outSave.textContent = fmt(save) + " L";
+    }
+    [calcRoof, calcSeal, calcRain].forEach(function (el) {
+      el.addEventListener("input", runCalc);
+    });
+    runCalc();
+  }
+
+  /* Before/after slider KPI chips */
+  var baRange2 = document.getElementById("baRange");
+  var kpiBefore = document.getElementById("baKpiBefore");
+  var kpiAfter = document.getElementById("baKpiAfter");
+  if (baRange2 && kpiBefore && kpiAfter) {
+    var updateKpi = function () {
+      var v = +baRange2.value;
+      kpiBefore.classList.toggle("show", v < 50);
+      kpiAfter.classList.toggle("show", v >= 50);
+    };
+    baRange2.addEventListener("input", updateKpi);
+    updateKpi();
+  }
+
+  /* One-pager print button */
+  var printBtn = document.getElementById("printBtn");
+  if (printBtn) { printBtn.addEventListener("click", function () { window.print(); }); }
+
+  /* Respect reduced motion for the SMIL water loop */
+  var loopSvg = document.querySelector(".water-loop svg");
+  if (loopSvg && window.matchMedia("(prefers-reduced-motion: reduce)").matches && loopSvg.pauseAnimations) {
+    loopSvg.pauseAnimations();
+  }
+})();
