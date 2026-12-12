@@ -129,22 +129,15 @@
         <h2 class="reveal">One drop, four stations</h2>
         <p class="section-lead reveal">Follow a raindrop through a sponge city: it lands on a green roof, runs down the downpipe into the cistern &mdash; and is reused for irrigation instead of disappearing into the sewer.</p>
         <div class="water-loop reveal">
-          <svg viewBox="0 0 800 250" role="img" aria-label="Animation: a raindrop travels from the roof via downpipe and cistern to a tree for irrigation">
-            <path id="dropPath" d="M95 18 L95 66 L255 66 L255 188 L525 188 L525 122 L695 122" fill="none" stroke="rgba(0,173,239,0.25)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
-            <rect x="75" y="66" width="200" height="130" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(125,227,169,0.4)"/>
-            <rect x="75" y="52" width="200" height="14" rx="7" fill="#01ba8b" opacity="0.85"/>
-            <rect x="480" y="164" width="110" height="52" rx="8" fill="rgba(0,173,239,0.18)" stroke="rgba(0,173,239,0.6)"/>
-            <line x1="690" y1="150" x2="690" y2="196" stroke="#7de3a9" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="690" cy="128" r="26" fill="#01ba8b" opacity="0.85"/>
-            <circle cx="672" cy="140" r="14" fill="#01ba8b" opacity="0.7"/>
-            <circle cx="708" cy="142" r="13" fill="#01ba8b" opacity="0.7"/>
-            <text x="175" y="40" class="wl-label">1 &middot; Green roof</text>
-            <text x="268" y="120" class="wl-label">2 &middot; Downpipe</text>
-            <text x="535" y="156" class="wl-label">3 &middot; Cistern</text>
-            <text x="640" y="100" class="wl-label">4 &middot; Irrigation</text>
-            <circle r="7" fill="#00adef"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#dropPath"/></animateMotion></circle>
-            <circle r="5" fill="#00adef" opacity="0.7"><animateMotion dur="7s" begin="3.5s" repeatCount="indefinite"><mpath href="#dropPath"/></animateMotion></circle>
-          </svg>
+          <div class="wl-stage">
+            <img src="assets/water-loop.jpg" alt="Photorealistic cutaway of the sponge city water cycle: rain on a green roof flows through the downpipe into an underground cistern and on to a street tree for irrigation" loading="lazy" />
+            <svg class="wl-overlay" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <path id="dropPath" d="M320 15 L320 245 L245 250 L245 365 L480 385 L1290 385 L1290 305" fill="none" stroke="rgba(0,173,239,0.18)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+              <circle r="17" fill="#00adef" opacity="0.28"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#dropPath"/></animateMotion></circle>
+              <circle r="8" fill="#7fd4f7"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#dropPath"/></animateMotion></circle>
+              <circle r="5" fill="#7fd4f7" opacity="0.75"><animateMotion dur="7s" begin="3.5s" repeatCount="indefinite"><mpath href="#dropPath"/></animateMotion></circle>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
