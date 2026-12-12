@@ -677,7 +677,8 @@
 })();
 
 /* ============================================================
-   BOOKING WIDGET — demo appointment booking (localStorage only)
+   BOOKING WIDGET v2 — full booking mask: day, time slot,
+   consultant, topic, details. Demo: localStorage only.
    ============================================================ */
 (function () {
   "use strict";
@@ -687,14 +688,24 @@
   var slotsEl = document.getElementById("bookingSlots");
   var slotsTitle = document.getElementById("bookingSlotsTitle");
   var slotGrid = document.getElementById("bookingSlotGrid");
+  var staffEl = document.getElementById("bookingStaff");
+  var staffGrid = document.getElementById("bookingStaffGrid");
   var formEl = document.getElementById("bookingForm");
   var summaryEl = document.getElementById("bookingSummary");
   var doneEl = document.getElementById("bookingDone");
   var doneText = document.getElementById("bookingDoneText");
   var nameEl = document.getElementById("bookingName");
   var emailEl = document.getElementById("bookingEmail");
+  var phoneEl = document.getElementById("bookingPhone");
+  var topicEl = document.getElementById("bookingTopic");
+  var msgEl = document.getElementById("bookingMsg");
 
-  var DAYS_AHEAD = 10;
+  var STAFF = [
+    { i: "LK", n: "Lea Krause", r: "Managing Director" },
+    { i: "MT", n: "Markus Tran", r: "Planning & Engineering" },
+    { i: "SB", n: "Sara Braun", r: "Construction & Implementation" },
+    { i: "JD", n: "Jonas Dietrich", r: "Maintenance & Monitoring" }
+  ];
   var SLOT_TIMES = [];
   for (var h = 9; h < 17; h++) {
     SLOT_TIMES.push((h < 10 ? "0" + h : h) + ":00");
@@ -705,22 +716,26 @@
 
   function fmtDay(d) { return DOW[d.getDay()] + ", " + d.getDate() + " " + MON[d.getMonth()]; }
   function isoDay(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
-  /* deterministic pseudo-booked slots so a day looks realistic but stable */
   function isTaken(iso, time) {
-    var h = 0;
-    var str = iso + time;
+    var h = 0, str = iso + time;
     for (var i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) % 997; }
     return h % 4 === 0;
   }
 
   var days = [];
   var d = new Date();
-  while (days.length < DAYS_AHEAD) {
+  while (days.length < 10) {
     d.setDate(d.getDate() + 1);
     if (d.getDay() !== 0 && d.getDay() !== 6) { days.push(new Date(d)); }
   }
 
-  var selDay = null, selTime = null;
+  var selDay = null, selTime = null, selStaff = null;
+
+  function updateSummary() {
+    if (selDay && selTime) {
+      summaryEl.textContent = fmtDay(selDay) + " at " + selTime + " (30 min)" + (selStaff ? " with " + selStaff.n : "");
+    }
+  }
 
   function renderDays() {
     daysEl.innerHTML = "";
@@ -729,16 +744,19 @@
       b.type = "button";
       b.className = "booking-day" + (selDay && isoDay(selDay) === isoDay(day) ? " is-active" : "");
       b.innerHTML = '<span class="dow">' + DOW[day.getDay()] + '</span><span class="dom">' + day.getDate() + '</span><span class="dow">' + MON[day.getMonth()] + '</span>';
-      b.addEventListener("click", function () { selDay = day; selTime = null; renderDays(); renderSlots(); });
+      b.addEventListener("click", function () {
+        selDay = day; selTime = null; selStaff = null;
+        renderDays(); renderSlots(); renderStaff();
+        slotsEl.hidden = false; staffEl.hidden = false; formEl.hidden = true;
+      });
       daysEl.appendChild(b);
     });
   }
 
   function renderSlots() {
-    if (!selDay) { slotsEl.hidden = true; formEl.hidden = true; return; }
-    slotsEl.hidden = false;
-    slotsTitle.textContent = "Available times on " + fmtDay(selDay) + " (30 min, video call):";
     slotGrid.innerHTML = "";
+    if (!selDay) { return; }
+    slotsTitle.textContent = "on " + fmtDay(selDay) + ":";
     var iso = isoDay(selDay);
     SLOT_TIMES.forEach(function (t) {
       var b = document.createElement("button");
@@ -747,42 +765,67 @@
       b.textContent = t;
       if (isTaken(iso, t)) { b.disabled = true; b.title = "Already booked"; }
       b.addEventListener("click", function () {
-        selTime = t;
-        renderSlots();
-        summaryEl.textContent = fmtDay(selDay) + " at " + t + " (30 min video call)";
+        selTime = t; selStaff = null;
+        renderSlots(); renderStaff();
         formEl.hidden = false;
-        nameEl.focus();
+        updateSummary();
       });
       slotGrid.appendChild(b);
     });
   }
 
+  function renderStaff() {
+    staffGrid.innerHTML = "";
+    STAFF.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "booking-staff-card" + (selStaff && selStaff.n === p.n ? " is-active" : "");
+      b.innerHTML = '<span class="testi-avatar">' + p.i + '</span><strong>' + p.n + '</strong><span>' + p.r + '</span>';
+      b.addEventListener("click", function () {
+        selStaff = p;
+        renderStaff();
+        updateSummary();
+        formEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      staffGrid.appendChild(b);
+    });
+  }
+
   document.getElementById("bookingBack").addEventListener("click", function () {
-    formEl.hidden = true; selTime = null; renderSlots();
+    formEl.hidden = true; selTime = null; selStaff = null;
+    renderSlots(); renderStaff();
   });
 
   document.getElementById("bookingConfirm").addEventListener("click", function () {
     var name = nameEl.value.trim();
     var email = emailEl.value.trim();
-    if (!name) { nameEl.focus(); nameEl.reportValidity && nameEl.setAttribute("required", ""); return; }
+    if (!name) { nameEl.focus(); return; }
     if (!email || email.indexOf("@") === -1) { emailEl.focus(); return; }
-    var appt = { day: fmtDay(selDay), iso: isoDay(selDay), time: selTime, name: name, email: email, created: new Date().toISOString() };
+    if (!selDay || !selTime) { return; }
+    var appt = {
+      day: fmtDay(selDay), iso: isoDay(selDay), time: selTime,
+      staff: selStaff ? selStaff.n : "Any available consultant",
+      topic: topicEl.value, message: msgEl.value.trim(),
+      name: name, email: email, phone: phoneEl.value.trim(),
+      created: new Date().toISOString()
+    };
     try {
       var all = JSON.parse(localStorage.getItem("us-bookings") || "[]");
       all.push(appt);
       localStorage.setItem("us-bookings", JSON.stringify(all));
     } catch (e) {}
-    doneText.textContent = "Hello " + name + ", your consultation call is requested for " + fmtDay(selDay) + " at " + selTime + ". A calendar invite would normally be sent to " + email + ".";
-    formEl.hidden = true;
-    slotsEl.hidden = true;
+    doneText.textContent = "Hello " + name + ", your consultation call is requested for " + appt.day + " at " + appt.time +
+      " with " + appt.staff + " (topic: " + appt.topic.toLowerCase() + "). A calendar invite would normally be sent to " + email + ".";
+    formEl.hidden = true; slotsEl.hidden = true; staffEl.hidden = true;
     doneEl.hidden = false;
     doneEl.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
   document.getElementById("bookingAgain").addEventListener("click", function () {
-    selDay = null; selTime = null;
-    nameEl.value = ""; emailEl.value = "";
+    selDay = null; selTime = null; selStaff = null;
+    nameEl.value = ""; emailEl.value = ""; phoneEl.value = ""; msgEl.value = "";
     doneEl.hidden = true;
+    slotsEl.hidden = true; staffEl.hidden = true; formEl.hidden = true;
     renderDays();
   });
 

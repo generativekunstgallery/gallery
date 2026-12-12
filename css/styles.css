@@ -2678,3 +2678,25 @@ html[data-theme="light"] .quiz-opt.is-active, html[data-theme="light"] .filter-b
 .booking-done { margin-top: 0.4rem; }
 .booking-done h3 { color: #7de3a9; }
 html[data-theme="light"] .booking-done h3 { color: #1e6b4f; }
+
+/* Booking widget v2: steps, staff cards, fields */
+.booking-steps { display: grid; gap: 1.4rem; }
+.booking-step-label { font-family: var(--font-head); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.7rem; color: #7fd4f7; }
+html[data-theme="light"] .booking-step-label { color: #1b7fb0; }
+.booking-staff { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; }
+.booking-staff-card {
+  display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+  padding: 0.9rem 0.6rem; border-radius: var(--glass-btn-radius);
+  border: 1px solid var(--glass-border); background: var(--glass-bg);
+  color: inherit; cursor: pointer; text-align: center;
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  transition: background 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth), transform 0.2s var(--ease-smooth);
+}
+.booking-staff-card:hover { background: var(--glass-bg-hover); transform: translateY(-2px); }
+.booking-staff-card.is-active { background: linear-gradient(135deg, #01ba8b, #065b4b); border-color: rgba(125,227,169,0.5); color: #fff; }
+.booking-staff-card .testi-avatar { width: 44px; height: 44px; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.booking-staff-card strong { font-size: 0.9rem; }
+.booking-staff-card span:last-child { font-size: 0.75rem; opacity: 0.8; }
+.booking-field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
+.booking-fields label, .booking-msg { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.92rem; }
+.booking-msg { margin-top: 0.9rem; }
