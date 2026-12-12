@@ -13,7 +13,8 @@ companies and property developers.
 - `projects.html` — project gallery with filter, before/after slider, example project + financials
 - `customers.html` — businesses & municipalities
 - `about.html` — mission/vision/values, FAQ
-- `contact.html` — Climate Check CTA, contact form
+- `climate-check.html` — Free Climate Check: interactive 10-question quiz with on-device assessment
+- `contact.html` — contact form
 
 Shared: `css/styles.css`, `js/main.js`, `assets/` (video, photos, favicon).
 Chat assistant (rule-based) is embedded on every page.

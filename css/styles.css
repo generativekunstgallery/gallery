@@ -1223,3 +1223,71 @@ blockquote::before { -webkit-text-fill-color: var(--blue); color: var(--blue); }
 }
 
 .fictional-note { font-size: 0.78rem; color: rgba(255, 255, 255, 0.5); margin-top: 0.5rem; }
+
+/* ---------- Climate Check quiz ---------- */
+.quiz { max-width: 720px; }
+.quiz-progress {
+  height: 8px;
+  background: rgba(13, 59, 46, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.quiz-progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--grad-primary);
+  border-radius: 999px;
+  transition: width 0.45s var(--ease-smooth);
+}
+.quiz-card, .quiz-result {
+  background: linear-gradient(var(--white), var(--white)) padding-box,
+              linear-gradient(135deg, rgba(143, 214, 164, 0.6), rgba(47, 168, 221, 0.6)) border-box;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 2rem;
+}
+.quiz-qnum {
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-deep);
+  margin-bottom: 0.5rem;
+}
+.quiz-options { display: grid; gap: 0.7rem; margin-top: 1.2rem; }
+.quiz-opt {
+  text-align: left;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid rgba(13, 59, 46, 0.15);
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth), background 0.2s var(--ease-smooth);
+}
+.quiz-opt:hover {
+  border-color: var(--blue);
+  background: var(--blue-pale);
+  transform: translateX(4px);
+}
+.quiz-nav { margin-top: 1.4rem; display: flex; justify-content: flex-start; }
+.quiz-nav .btn[disabled] { opacity: 0.4; cursor: default; }
+.quiz-score {
+  font-family: var(--font-head);
+  font-size: 3rem;
+  font-weight: 800;
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin: 0.5rem 0 1rem;
+}
+.quiz-score-max { font-size: 1.2rem; -webkit-text-fill-color: var(--muted); color: var(--muted); }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }

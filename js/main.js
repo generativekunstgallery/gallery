@@ -338,6 +338,127 @@
     });
   }
 
+  /* Free Climate Check quiz (on-device evaluation, no external API) */
+  var quizCard = document.getElementById("quizCard");
+  if (quizCard) {
+    var MEASURES = {
+      greenroof: "Green Roofs — retain rainwater on the roof and cool the building",
+      swale: "Rain Gardens & Bioswales — collect and infiltrate runoff locally",
+      harvest: "Rainwater Harvesting & Cisterns — store rainwater for irrigation and reuse",
+      depave: "Permeable Surfaces & Depaving — let sealed areas infiltrate again",
+      trees: "Urban Green Infrastructure — trees and greenery against heat islands"
+    };
+    var QUESTIONS = [
+      { q: "What type of property is it?", opts: [
+        { label: "Company campus / commercial site", tags: { harvest: 2, greenroof: 2, depave: 2, trees: 1 } },
+        { label: "Municipal building / public space", tags: { swale: 2, depave: 2, trees: 2 } },
+        { label: "Residential building / district", tags: { greenroof: 2, swale: 1, harvest: 2, trees: 2 } },
+        { label: "Other / mixed use", tags: { swale: 1, depave: 1, trees: 1, harvest: 1 } } ] },
+      { q: "Approximate total area of the property?", opts: [
+        { label: "Under 1,000 m²", tags: { greenroof: 1, harvest: 2 } },
+        { label: "1,000 – 5,000 m²", tags: { depave: 1, swale: 2, greenroof: 1 } },
+        { label: "5,000 – 20,000 m²", tags: { depave: 2, swale: 2, harvest: 2, greenroof: 2, trees: 1 } },
+        { label: "Over 20,000 m²", tags: { depave: 2, swale: 2, harvest: 2, greenroof: 2, trees: 2 } } ] },
+      { q: "How much of the area is sealed (asphalt, concrete, paving)?", opts: [
+        { label: "Almost everything", tags: { depave: 3, swale: 2 } },
+        { label: "Mixed sealed and green", tags: { depave: 2, trees: 2 } },
+        { label: "Mostly green already", tags: { trees: 1, greenroof: 1 } } ] },
+      { q: "Is there a green roof already?", opts: [
+        { label: "No", tags: { greenroof: 3 } },
+        { label: "Planned", tags: { greenroof: 1 } },
+        { label: "Yes, one or more", tags: { greenroof: 0, harvest: 1 } } ] },
+      { q: "Where does rainwater go today?", opts: [
+        { label: "Straight into the sewer", tags: { harvest: 3, swale: 3, greenroof: 2, depave: 2 } },
+        { label: "Partially retained", tags: { harvest: 2, swale: 2 } },
+        { label: "Already harvested and reused", tags: { harvest: 0, swale: 1 } } ] },
+      { q: "Flooding or water damage during heavy rain?", opts: [
+        { label: "Often", tags: { swale: 3, depave: 3, harvest: 2 } },
+        { label: "Sometimes", tags: { swale: 2, depave: 2, harvest: 1 } },
+        { label: "Rarely / never", tags: { trees: 1, greenroof: 1 } } ] },
+      { q: "How strong is the summer heat problem on the property?", opts: [
+        { label: "Very strong", tags: { trees: 3, greenroof: 2, swale: 1 } },
+        { label: "Noticeable", tags: { trees: 2, greenroof: 1 } },
+        { label: "Hardly any", tags: { trees: 1 } } ] },
+      { q: "Do you know the soil / drainage conditions?", opts: [
+        { label: "Unknown", tags: { harvest: 2, swale: 1 } },
+        { label: "Permeable soil", tags: { swale: 3, depave: 2 } },
+        { label: "Clay-heavy / poorly draining", tags: { harvest: 3, greenroof: 1 } } ] },
+      { q: "Rough project budget?", opts: [
+        { label: "Under €100,000", tags: { harvest: 1, depave: 1 } },
+        { label: "€100,000 – €500,000", tags: { swale: 1, depave: 2, greenroof: 1 } },
+        { label: "Over €500,000", tags: { greenroof: 2, depave: 2, harvest: 2, swale: 2, trees: 2 } },
+        { label: "Not sure yet", tags: { harvest: 1, swale: 1 } } ] },
+      { q: "Your main goal?", opts: [
+        { label: "Flood protection", tags: { swale: 3, depave: 2, harvest: 1 } },
+        { label: "Reduce heat", tags: { trees: 3, greenroof: 2 } },
+        { label: "Save water & costs", tags: { harvest: 3, greenroof: 1 } },
+        { label: "ESG / sustainability image", tags: { trees: 2, greenroof: 2, harvest: 1 } } ] }
+    ];
+    var quizIdx = 0;
+    var quizTags = {};
+    var quizScore = 0;
+    var quizNum = document.getElementById("quizNum");
+    var quizQuestion = document.getElementById("quizQuestion");
+    var quizOptions = document.getElementById("quizOptions");
+    var quizBar = document.getElementById("quizBar");
+    var quizBackBtn = document.getElementById("quizBackBtn");
+    var quizResult = document.getElementById("quizResult");
+
+    function renderQuestion() {
+      var item = QUESTIONS[quizIdx];
+      quizNum.textContent = "Question " + (quizIdx + 1) + " of " + QUESTIONS.length;
+      quizQuestion.textContent = item.q;
+      quizBar.style.width = (quizIdx / QUESTIONS.length * 100) + "%";
+      quizBackBtn.disabled = quizIdx === 0;
+      quizOptions.innerHTML = "";
+      item.opts.forEach(function (opt) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiz-opt";
+        b.textContent = opt.label;
+        b.addEventListener("click", function () { answer(opt); });
+        quizOptions.appendChild(b);
+      });
+    }
+    function answer(opt) {
+      for (var t in opt.tags) {
+        quizTags[t] = (quizTags[t] || 0) + opt.tags[t];
+      }
+      quizScore += 10;
+      quizIdx++;
+      if (quizIdx < QUESTIONS.length) { renderQuestion(); } else { showResult(); }
+    }
+    function showResult() {
+      quizBar.style.width = "100%";
+      quizCard.hidden = true;
+      quizResult.hidden = false;
+      document.getElementById("quizScore").textContent = Math.min(100, quizScore);
+      var ranked = Object.keys(quizTags).sort(function (a, b) { return quizTags[b] - quizTags[a]; }).slice(0, 3);
+      var list = document.getElementById("quizMeasures");
+      list.innerHTML = "";
+      ranked.forEach(function (t) {
+        var li = document.createElement("li");
+        li.textContent = MEASURES[t] || t;
+        list.appendChild(li);
+      });
+      document.getElementById("quizSummary").textContent =
+        "Based on your answers, your property has strong potential for sponge city measures. " +
+        "The assessment above ranks the most suitable measures for your situation — " +
+        "a detailed on-site Climate Check would verify soil, drainage and exact figures.";
+      quizResult.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    quizBackBtn.addEventListener("click", function () {
+      if (quizIdx > 0) { quizIdx--; quizScore = Math.max(0, quizScore - 10); renderQuestion(); }
+    });
+    document.getElementById("quizRestart").addEventListener("click", function () {
+      quizIdx = 0; quizTags = {}; quizScore = 0;
+      quizResult.hidden = true;
+      quizCard.hidden = false;
+      renderQuestion();
+    });
+    renderQuestion();
+  }
+
   /* Footer year */
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
