@@ -1597,3 +1597,60 @@ html.js body { animation: pageIn 0.8s var(--ease-smooth) 0.25s both; }
   .nav-links { background: rgba(4, 56, 46, 0.55); }
   .menu-back button { background: rgba(255, 255, 255, 0.10); }
 }
+
+/* ============================================================
+   MAX: extra-long gradient transition + extra-transparent glass
+   ============================================================ */
+
+/* very long, silky gradient veil */
+.page-fade {
+  animation: veilOut 2.4s var(--ease-smooth) both;
+  background: linear-gradient(130deg, #04382e 0%, #065b4b 30%, #01ba8b 55%, #00adef 80%, #375172 100%);
+}
+html.js body { animation: pageIn 1.2s var(--ease-smooth) 0.35s both; }
+
+/* much more transparent glass */
+.site-header::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.24)); }
+.site-header.on-dark:not(.scrolled)::before { background: linear-gradient(180deg, rgba(4, 56, 46, 0.36), rgba(4, 56, 46, 0.20)); }
+
+.btn-primary, .filter-btn.is-active, .principle.is-active {
+  background: linear-gradient(135deg, rgba(6, 91, 75, 0.55), rgba(1, 186, 139, 0.50) 60%, rgba(0, 173, 239, 0.45) 130%);
+}
+.btn-light { background: rgba(255, 255, 255, 0.5); }
+.btn-ghost { background: rgba(255, 255, 255, 0.06); }
+.hero .btn-ghost { background: rgba(255, 255, 255, 0.05); }
+.filter-btn, .principle, .quiz-opt { background: rgba(255, 255, 255, 0.38); }
+.filter-btn:hover, .principle:hover, .quiz-opt:hover { background: rgba(255, 255, 255, 0.65); }
+
+.chat-panel { background: rgba(255, 255, 255, 0.5); }
+.chat-fab { background: linear-gradient(145deg, rgba(1, 186, 139, 0.55), rgba(6, 91, 75, 0.55)); }
+.chat-chips button { background: rgba(221, 238, 251, 0.42); }
+.principle-detail, .city-detail, .faq-list details { background: rgba(255, 255, 255, 0.44); }
+.card, .gallery-card, .timeline li, .mission-grid > div, .contact-card, .quiz-card, .quiz-result {
+  background: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)) padding-box,
+              linear-gradient(135deg, rgba(125, 227, 169, 0.45), rgba(0, 173, 239, 0.45)) border-box;
+}
+.card:hover, .gallery-card:hover, .timeline li:hover, .contact-card:hover {
+  background: linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)) padding-box,
+              linear-gradient(135deg, var(--green-light), var(--blue)) border-box;
+}
+.contact-form, .quiz-card, .quiz-result { backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); }
+.contact-form input, .contact-form select, .contact-form textarea, .chat-input input { background: rgba(255, 255, 255, 0.36); }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { background: rgba(255, 255, 255, 0.78); }
+
+/* + hotspots: very transparent clean glass */
+.hotspot {
+  background: rgba(0, 173, 239, 0.38);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  box-shadow: 0 4px 12px rgba(4, 56, 46, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.hotspot:hover { background: rgba(55, 81, 114, 0.5); }
+.hotspot.is-active { background: rgba(6, 91, 75, 0.6); }
+
+.to-top { background: rgba(255, 255, 255, 0.42); }
+@media (max-width: 860px) {
+  .nav-links { background: rgba(4, 56, 46, 0.42); }
+  .menu-back button { background: rgba(255, 255, 255, 0.08); }
+}
