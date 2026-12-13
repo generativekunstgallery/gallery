@@ -271,86 +271,103 @@
   var chatChips = document.getElementById("chatChips");
 
   var botRules = [
-    { keys: ["climate check", "check", "erstgespräch", "erstberatung", "assessment"],
-      answer: "The Climate Check is our free initial assessment of your property: surface sealing analysis, rainwater potential, green infrastructure suggestions and a preliminary proposal. Scroll to the contact form and request it — detailed planning is charged separately afterwards." },
-    { keys: ["cost", "price", "expensive", "€", "euro", "kosten", "preis", "teuer", "budget"],
-      answer: "Costs depend on the property and measures. Our fictional 10,000 m² reference campus is estimated at €700,000 direct costs (€780,000 contract price) plus an €18,000/year maintenance contract. Financing options: own capital, bank loan, or public funding programs where eligible." },
-    { keys: ["service", "solution", "offer", "green roof", "rain garden", "bioswale", "harvest", "permeable", "depaving", "tree", "leistung", "angebot", "dach", "garten"],
-      answer: "We are a full-service provider with five categories: green roofs, rain gardens & bioswales, rainwater harvesting, permeable surfaces & depaving, and urban green infrastructure. We handle everything from site assessment to maintenance and monitoring." },
-    { keys: ["municipality", "municipalities", "city", "cities", "kommune", "stadt", "staat", "public"],
-      answer: "Municipalities are one of our target groups: flood prevention, stormwater management, sustainable urban planning for parks, schools, streets and public squares. See the 'For Municipalities' section." },
-    { keys: ["compan", "business", "firm", "developer", "real estate", "firma", "unternehmen", "immobilie"],
-      answer: "Our main focus is businesses and property developers: climate-resilient campuses, reduced water consumption, long-term property value and measurable impact data for your ESG and sustainability reports. See 'For Businesses & Developers'." },
-    { keys: ["maintenance", "care", "monitoring", "wartung", "pflege"],
-      answer: "We offer long-term maintenance contracts: green roof care, plant and tree care, rainwater system inspections and documented environmental monitoring — so your project keeps performing for decades." },
-    { keys: ["contact", "email", "phone", "reach", "kontakt", "mail", "telefon", "adresse"],
-      answer: "You can reach us via the contact form at the bottom of this page (request a free Climate Check) or at hello@theurbansponge.example. We are based in Berlin, Germany." },
-    { keys: ["video", "watch", "film", "regenrinne", "downspout"],
-      answer: "Scroll to the 'From downspout to sponge' section — the video shows a conventional downspout draining rainwater straight into the sewer, and explains how sponge city measures keep the water in the city instead." },
-    { keys: ["hello", "hi", "hey", "hallo", "guten", "moin", "servus", "help", "hilfe"],
-      answer: "Hello! I'm the Sponge Assistant. Ask me about our services, the free Climate Check, costs and funding, maintenance — or pick one of the quick questions below." },
-    { keys: ["thank", "danke", "thanks", "super", "toll", "great"],
-      answer: "You're welcome! If you want to take the next step, request your free Climate Check via the contact form below." },
-    { keys: ["who", "about", "company", "team", "wer", "firma", "über uns"],
-      answer: "The Urban Sponge is a full-service climate adaptation company: 'Turning cities into sponges.' We plan, implement and maintain sponge city solutions — from one provider, with measurable impact. See the 'About Us' section." },
-    { keys: ["sponge city", "schwammstadt", "principle", "prinzip", "how does it work", "funktioniert"],
-      answer: "A sponge city works like a sponge: it retains, infiltrates, stores, evaporates and reuses rainwater locally instead of draining it away. The five principles: 1) Retention, 2) Infiltration, 3) Storage, 4) Evaporation, 5) Reuse. See the interactive city illustration on 'The Sponge City' page!" },
-    { keys: ["retention", "retain", "zurückhalten"],
-      answer: "Retention means rainwater is held back temporarily on site — e.g. on green roofs or in swales — instead of running straight into the sewer. This reduces peak loads during heavy rainfall." },
-    { keys: ["infiltration", "versickerung", "seep", "boden"],
-      answer: "Infiltration lets rainwater seep into the ground through permeable surfaces and planted areas, replenishing groundwater. Best where soil is permeable; clay-heavy soil needs storage solutions instead." },
-    { keys: ["storage", "speicher", "cistern", "zisterne", "tank"],
-      answer: "Storage collects rainwater in cisterns/tanks for later use — mainly irrigation. Overflow can infiltrate locally. Our example campus plans a 100 m³ cistern." },
-    { keys: ["evaporation", "verdunstung", "cool", "kühlung", "heat", "hitze"],
-      answer: "Evaporation and plant transpiration return water to the air and cool the microclimate — that's how green roofs, trees and rain gardens fight urban heat islands." },
-    { keys: ["reuse", "wiederverwenden", "use", "nutzen", "bewässerung", "irrigation", "trinkwasser", "drinking water"],
-      answer: "Reuse: collected rainwater is used where drinking-water quality isn't needed — irrigation, plant watering, toilet flushing (where permitted). Cuts drinking water demand and costs." },
-    { keys: ["process", "ablauf", "phase", "phasen", "ablauf", "how do you work", "projektablauf"],
-      answer: "Five phases: 1) Site assessment, 2) Individual planning, 3) Project coordination (budget, schedule, permits), 4) Implementation with our team & partners, 5) Maintenance & monitoring with documented impact. Long-term partnership, not a one-off build." },
-    { keys: ["timeline", "dauer", "how long", "wie lange", "zeit"],
-      answer: "Typical projects run from first assessment to completion in a few months, depending on scope and permits. Your free Climate Check includes a realistic timeline for your property." },
-    { keys: ["funding", "subsid", "förderung", "fördermittel", "grant", "bank", "finanzierung", "loan"],
-      answer: "Financing options: 1) own capital, 2) bank loan, 3) public funding programs where you're eligible. We help identify programs — but our model doesn't depend on subsidies." },
-    { keys: ["legal", "recht", "permit", "genehmigung", "regulation", "rules", "vorgaben"],
-      answer: "Rainwater reuse is legal and safe when planned correctly: only non-potable uses, proper materials, overflow handling and local rules. We handle compliance checks during planning — see FAQ." },
-    { keys: ["safe", "sicher", "trinkwasser", "gesundheit", "health", "hygiene"],
-      answer: "Yes — rainwater is only used for non-potable purposes (irrigation etc.), never mixed into drinking water. Systems include backflow protection and regular inspection." },
-    { keys: ["winter", "frost", "winterfest", "januar"],
-      answer: "Systems are designed frost-proof: cisterns and pipes sit below the frost line, green roofs use hardy sedum. Maintenance contracts include seasonal checks." },
-    { keys: ["monitoring", "monitor", "measure", "messen", "impact", "kpi", "report", "bericht"],
-      answer: "We monitor rainwater retention & reuse (m³), greened/unsealed areas (m²), vegetation and runoff changes — documented in project reports you can use for ESG and sustainability communication. See the KPI table on the Projects page." },
-    { keys: ["competitor", "wettbewerb", "alternative", "vs", "difference", "unterscheid", "unique", "usp"],
-      answer: "Competitors are landscapers, civil engineers, green-roof specialists or consultants — each doing one piece. Our difference: complete project management from one provider, tailor-made concepts, and measurable, documented impact." },
-    { keys: ["risk", "risiken", "greenwashing", "green washing", "lügen", "vertrauen"],
-      answer: "We don't do greenwashing: every environmental claim is backed by measured KPIs and documented in project reports. No vague slogans, no unverified figures." },
-    { keys: ["social", "instagram", "linkedin", "tiktok", "youtube"],
-      answer: "Follow us on Instagram, LinkedIn and TikTok (@theurbansponge) — project photos, before/after comparisons and short explainers about the sponge city principle. Links are in the footer!" },
-    { keys: ["gallery", "projekte", "examples", "beispiele", "referenz", "referenzen"],
-      answer: "See the 'Projects' page: filterable gallery (municipalities / businesses / developers), a before-after slider and the Corporate Sponge Campus example with measures and illustrative costs." },
-    { keys: ["explore", "interactive", "grafik", "illustration", "karte", "map", "plus"],
-      answer: "On 'The Sponge City' page there's an interactive city illustration — click the + markers (green roof, cistern, swale, permeable street, trees, sewer, facade, rain barrel) to see what each measure does!" },
-    { keys: ["video", "film", "watch", "regenrinne", "downspout", "abspielen"],
-      answer: "The video on 'The Sponge City' page shows a downspout draining rainwater straight into the sewer — and explains how sponge measures keep the water in the city. It plays automatically when scrolled into view." },
-    { keys: ["quiz", "fragebogen", "test", "check yourself", "selbsttest"],
-      answer: "Take the interactive 10-question Climate Check quiz — it gives you an instant on-device score and the top 3 recommended measures for your property. Click 'Free Climate Check' in the menu!" },
-    { keys: ["partner", "architekt", "architect", "ingenieur", "subcontractor", "zulieferer"],
-      answer: "We cooperate with architects, engineering offices and qualified construction partners — and coordinate them all for you. One contact, one responsibility." },
-    { keys: ["pilot", "klein", "small", "start small", "anfangen"],
-      answer: "Yes — a good start is a single measure: one rain garden, a roof section or a cistern. Visible impact fast, then expand step by step." },
-    { keys: ["esg", "csrd", "sustainability report", "nachhaltigkeitsbericht", "csr"],
-      answer: "Our documented KPIs (retention m³, reuse m³/yr, unsealed m², greened m², runoff reduction) are exactly what ESG/CSRD reporting needs. We deliver the measured data with the project report." },
-    { keys: ["insurance", "versicherung", "schaden", "damage"],
-      answer: "Sponge measures reduce flood and heat damage risk on your property — insurers increasingly recognize this. We document the risk reduction for your file." },
-    { keys: ["hello", "hi", "hey", "hallo", "guten", "moin", "servus", "yo"],
-      answer: "Hello! I'm the Sponge Assistant. Ask me anything about sponge cities, our services, the free Climate Check, costs, process or contact — in English or German." },
-    { keys: ["bye", "tschüss", "ciao", "bis dann", "pfiat"],
-      answer: "Bye! If you want to take the next step, start the free Climate Check quiz or use the contact form. Turning cities into sponges — one property at a time." },
-    { keys: ["joke", "witz", "lustig", "funny"],
-      answer: "Why did the sponge go to school? To become a little 'absorb-er'! 😄 Now seriously — any real question about sponge cities?" },
-    { keys: ["weather", "regen", "rain today", "wetter heute"],
+    { topic: "Climate Check", keys: ["climate check", "check", "erstgespräch", "erstberatung", "assessment", "termin", "appointment", "book", "buchen", "meeting", "besuch", "visit"],
+      answer: "The Climate Check is our free initial assessment of your property: surface sealing analysis, rainwater potential, green infrastructure suggestions and a preliminary proposal. You can book a free 30-minute consultation call directly in the booking widget on the Contact page (contact.html#booking) — or take the interactive 10-question quiz via 'Free Climate Check' in the menu. Detailed planning is charged separately afterwards.",
+      followup: "The Climate Check covers: 1) sealing analysis, 2) rainwater potential, 3) green infrastructure suggestions, 4) preliminary proposal. After the free check, detailed technical planning is a paid service." },
+    { topic: "costs", keys: ["cost", "price", "expensive", "expensiv", "€", "euro", "kosten", "preis", "teuer", "budget", "per m²", "per square", "quadratmeter", "m2", "costs per", "what does", "was kostet"],
+      answer: "Costs depend on property and measures. Illustrative reference: our fictional 10,000 m² Corporate Sponge Campus ≈ €700,000 direct costs (€780,000 contract price, + €18,000/yr maintenance). Rough orientation per m²: depaving/permeable surfaces ≈ €150/m², green roof ≈ €50/m², rain garden ≈ €160/m², cistern ≈ €1,000/m³ installed. All figures are illustrative planning assumptions, not quotations — the free Climate Check gives you a realistic estimate for your property.",
+      followup: "Cost drivers: area, soil conditions, roof accessibility, storage volume, local labor rates. Savings come from lower drinking water use, reduced stormwater fees (where applicable) and avoided flood damage." },
+    { topic: "services", keys: ["service", "solution", "offer", "green roof", "gründach", "rain garden", "beet", "bioswale", "bioswale", "harvest", "ernten", "permeable", "permeable", "depaving", "entsiegeln", "tree", "baum", "leistung", "angebot", "dach", "garten", "was macht ihr", "what do you do", "was bietet"],
+      answer: "We are a full-service provider with five categories: 1) green roofs, 2) rain gardens & bioswales, 3) rainwater harvesting & cisterns, 4) permeable surfaces & depaving, 5) urban green infrastructure (trees, green corridors, facades). We handle everything from site assessment to construction, maintenance and monitoring — one provider, one responsibility.",
+      followup: "Each category can be combined: e.g. a green roof + cistern + irrigation loop is a classic package for office buildings." },
+    { topic: "municipalities", keys: ["municipality", "municipalities", "city", "cities", "kommune", "stadt", "staat", "public", "öffentlich", "behörde"],
+      answer: "Municipalities are a core target group: flood prevention, stormwater management, sustainable urban planning for parks, schools, streets and public squares. We coordinate permits, funding applications and local stakeholders — see the 'Customers' page.",
+      followup: "Typical municipal projects: schoolyards, public squares, street redesigns with swales and tree pits, and district-level rainwater concepts." },
+    { topic: "businesses", keys: ["compan", "business", "firm", "developer", "real estate", "firma", "unternehmen", "immobilie", "campus", "b2b", "esg", "csrd", "csr", "nachhaltigkeitsbericht"],
+      answer: "Our main focus is companies and property developers: climate-resilient campuses, lower water consumption, long-term property value and documented KPIs for ESG/CSRD reporting. See 'Customers' → For Businesses & Developers.",
+      followup: "For ESG reporting we deliver measured KPIs: rainwater retained (m³/yr), reused (m³/yr), unsealed area (m²), greened area (m²), runoff reduction (%) — included in the project report." },
+    { topic: "maintenance", keys: ["maintenance", "care", "wartung", "pflege", "upkeep", "how long do they last", "lebensdauer", "durability", "garantie", "warranty"],
+      answer: "Green infrastructure needs long-term care — that's why we offer maintenance contracts (e.g. €18,000/yr for the reference campus): green roof care 2×/year, plant and tree care, cistern and pipe inspections, plus documented monitoring. Typical lifespan: green roofs 30+ years with care, cisterns 50+ years.",
+      followup: "Maintenance includes: vegetation checks, drainage inspection, sediment removal from swales, pump/filter checks, and an annual impact report with KPIs." },
+    { topic: "contact", keys: ["contact", "email", "phone", "reach", "kontakt", "mail", "telefon", "adresse", "call", "anrufen", "whatsapp", "where are you", "wo seid ihr", "location", "standort", "response", "antwortzeit", "how fast", "wie schnell", "human", "mensch", "echter mensch"],
+      answer: "You can reach us via the contact form on the Contact page, at hello@theurbansponge.example or +49 30 000 000 00 (Mon–Fri 9–17), Torstraße 1, 10119 Berlin. Response within one business day. Prefer a call? Book a free 30-minute video consultation in the booking widget (Contact page, bottom).",
+      followup: "For urgent flood damage: document photos + water levels, then call us — we prioritize active water ingress cases." },
+    { topic: "video", keys: ["video", "watch", "film", "regenrinne", "downspout", "abspielen", "film", "ansehen"],
+      answer: "On 'The Sponge City' page there's a video of a conventional downspout draining rainwater straight into the sewer — it plays automatically when you scroll to it. Above it you'll also find the animated water-cycle graphic with 4 numbered stations." },
+    { topic: "greetings", keys: ["hello", "hi", "hey", "hallo", "guten", "moin", "servus", "yo", "good morning", "good afternoon", "hii", "hola"],
+      answer: "Hello! I'm the Sponge Assistant. Ask me anything about The Urban Sponge — services, the free Climate Check, booking a call, costs, process, maintenance — in English or German. Quick ideas are in the chips below!" },
+    { topic: "thanks", keys: ["thank", "danke", "thanks", "super", "toll", "great", "hilfreich", "helpful", "nice", "cool", "perfekt", "prima", "vielen dank"],
+      answer: "You're welcome! If you want to take the next step: book a free consultation call on the Contact page or start the free Climate Check quiz." },
+    { topic: "about", keys: ["who", "about", "company", "team", "wer", "firma", "über uns", "who are you", "wer bist du", "bist du eine ki", "bist du echt", "real company", "echtes unternehmen", "ai", "künstliche intelligenz", "bot", "chatbot", "school", "schulprojekt", "fiktiv", "fictional"],
+      answer: "I'm the Sponge Assistant — a rule-based chat running 100% in your browser (no data leaves your device). The Urban Sponge itself is a fictional company concept for a school project: a full-service climate adaptation company, 'Turning cities into sponges.' Our About page shows mission, values, process and team.",
+      followup: "I can't browse or learn — but I know the whole concept: sponge city principle, services, process, costs, risks, marketing. Ask away!" },
+    { topic: "sponge city principle", keys: ["sponge city", "schwammstadt", "principle", "prinzip", "how does it work", "funktioniert", "was ist", "what is", "erklär", "explain"],
+      answer: "A sponge city works like a sponge: it retains, infiltrates, stores, evaporates and reuses rainwater locally instead of draining it away. Five principles: 1) Retention, 2) Infiltration, 3) Storage, 4) Evaporation, 5) Reuse. Try the interactive tabs and the + hotspots on the city photo on 'The Sponge City' page!",
+      followup: "Conventional cities pipe rainwater to the sewer within minutes; a sponge city keeps it on site — reducing floods, recharging groundwater and cooling the streets via evaporation." },
+    { topic: "retention", keys: ["retention", "retain", "zurückhalten", "speichern", "how much water", "wie viel wasser", "liter", "m³"],
+      answer: "Retention = holding rainwater on site temporarily. A green roof retains roughly 50–80% of annual rainfall (depending on substrate depth); swales and cisterns add storage. Use the rainwater calculator on the Climate Check page to estimate liters for your roof area!",
+      followup: "1 mm of rain on 1 m² = 1 liter. A 500 m² roof at 600 mm annual rainfall = 300,000 L/year — a green roof can retain about half of that." },
+    { topic: "infiltration", keys: ["infiltration", "versickerung", "seep", "boden", "soil", "versickern", "grundwasser"],
+      answer: "Infiltration lets rainwater seep into the ground through permeable surfaces and planted swales, recharging groundwater. Best in sandy/gravelly soil; clay-heavy soil needs storage (cistern) + controlled overflow instead. We test soil during the site assessment.",
+      followup: "Permeable pavers typically infiltrate 100–500 L/m² per hour depending on sub-base and clogging — maintenance (vacuum sweeping) keeps them effective." },
+    { topic: "storage", keys: ["storage", "speicher", "cistern", "zisterne", "tank", "fass", "tonne", "rain barrel", "reg barrel"],
+      answer: "Storage collects rainwater in cisterns/tanks for later reuse — mainly irrigation. Our example campus plans a 100 m³ underground cistern; a simple rain barrel at the downspout is the small starter version. Overflow can infiltrate locally.",
+      followup: "Sizing rule of thumb: storage ≈ 5% of annual roof runoff for irrigation use; larger volumes for toilet flushing (where permitted)." },
+    { topic: "evaporation & cooling", keys: ["evaporation", "verdunstung", "cool", "kühlung", "heat", "hitze", "heat island", "wärmeinsel", "temperature", "temperatur", "co2", "co₂"],
+      answer: "Evaporation and plant transpiration return water to the air and cool the microclimate — green roofs, trees and rain gardens can lower surface temperatures by several degrees vs. asphalt and reduce heat islands. Trees additionally shade and filter air.",
+      followup: "Measured effect: green roofs can be 20–30 °C cooler on the surface than bitumen roofs in summer — and cut cooling energy demand inside the building." },
+    { topic: "reuse", keys: ["reuse", "wiederverwenden", "use", "nutzen", "bewässerung", "irrigation", "bewässern", "trinkwasser", "drinking water", "gießen", "toilet", "toilette", "spülen"],
+      answer: "Reuse: collected rainwater is used where drinking-water quality isn't needed — irrigation, plant watering, cleaning, toilet flushing (where locally permitted). It never enters the drinking water system: separate pipes, backflow protection, regular inspections.",
+      followup: "Savings potential: irrigation alone can cut a property's drinking water demand by 30–50% in summer." },
+    { topic: "process", keys: ["process", "ablauf", "phase", "phasen", "projektablauf", "how do you work", "wie arbeitet ihr", "schritt", "steps", "next steps"],
+      answer: "Five phases: 1) Site assessment, 2) Individual planning, 3) Project coordination (budget, schedule, permits, partners), 4) Implementation by our team + specialist partners, 5) Maintenance & monitoring with documented KPIs. See the timeline on the About page.",
+      followup: "Timeline: typically a few months from assessment to completion, depending on scope and permits. Milestone-based billing keeps you in control." },
+    { topic: "timeline", keys: ["timeline", "dauer", "how long", "wie lange", "zeit", "zeitsparen", "schnell", "fast", "quick"],
+      answer: "A small measure (rain barrel, one swale) can be done in days; a full campus transformation typically takes a few months including permits. Your free Climate Check includes a realistic schedule for your property." },
+    { topic: "funding", keys: ["funding", "subsid", "förderung", "fördermittel", "grant", "bank", "finanzierung", "loan", "kredit", "zuschuss", "kfw"],
+      answer: "Financing options: 1) own capital, 2) bank loan (e.g. KfW programs for climate adaptation where eligible), 3) public funding/grants for municipalities and companies. We help identify eligible programs — but our model doesn't depend on subsidies.",
+      followup: "Tip: municipalities often have stormwater fee reductions for unsealed/infiltrating areas — that alone can refinance part of the project." },
+    { topic: "legal & safety", keys: ["legal", "recht", "permit", "genehmigung", "regulation", "rules", "vorgaben", "safe", "sicher", "gesundheit", "health", "hygiene", "trinkwasser", "keim", "bacteria", "mücken", "mosquito", "pests", "geruch", "smell"],
+      answer: "Rainwater reuse is legal and safe when planned correctly: only non-potable uses, drinking water never mixed in, backflow protection, covered cisterns (no mosquitoes — and swales are designed to drain within 24–48 h so no standing water), regular inspection. We handle all compliance checks in planning.",
+      followup: "Standing water is the mosquito risk — that's why swales must drain quickly and cisterns are sealed. We check this in maintenance." },
+    { topic: "winter", keys: ["winter", "frost", "winterfest", "januar", "schnee", "snow", "eis"],
+      answer: "Systems are designed frost-proof: cisterns and pipes sit below the frost line, green roofs use hardy sedum, swales drain. Maintenance contracts include seasonal checks — and sponge measures actually help in winter by reducing icy runoff from sealed surfaces." },
+    { topic: "monitoring & KPIs", keys: ["monitoring", "monitor", "measure", "messen", "impact", "kpi", "report", "bericht", "dokumentation", "nachweis", "proof", "evidence", "beweis"],
+      answer: "We monitor and document: rainwater retention & reuse (m³), greened/unsealed areas (m²), vegetation development, runoff reduction. Delivered as an annual project report — ready for ESG/CSRD and sustainability communication. See the KPI table on the Projects page.",
+      followup: "Example reference campus: 2,000 m² unsealed, 1,500 m² green roof, 100 m³ storage — all measurable and reported." },
+    { topic: "competitors & USP", keys: ["competitor", "wettbewerb", "alternative", "vs", "difference", "unterscheid", "unique", "usp", "warum ihr", "why you", "best", "beste"],
+      answer: "Competitors are landscapers, civil engineers, green-roof specialists or consultants — each doing one piece. Our difference: complete project management from one provider, tailor-made concepts per property, and measurable, documented impact. No greenwashing — every claim is backed by KPIs.",
+      followup: "Our 3 central arguments: 1) climate resilience, 2) economic value, 3) sustainable reputation — with evidence." },
+    { topic: "greenwashing", keys: ["greenwashing", "green washing", "lügen", "vertrauen", "trust", "credible", "glaubwürdig", "nachhaltig wirklich"],
+      answer: "We don't do greenwashing: every environmental claim is backed by measured KPIs and documented in project reports — no vague slogans, no unverified figures. That protects your reputation as much as ours." },
+    { topic: "social media", keys: ["social", "instagram", "linkedin", "tiktok", "youtube", "follow", "folgen"],
+      answer: "Follow us on Instagram, LinkedIn and TikTok (@theurbansponge) — project photos, before/after sliders, short explainers of the sponge city principle. Links are in the footer of every page!" },
+    { topic: "projects & gallery", keys: ["gallery", "projekte", "examples", "beispiele", "referenz", "referenzen", "portfolio", "reference", "case", "case study", "before after", "vorher nachher"],
+      answer: "See the 'Projects' page: filterable gallery (municipalities / businesses / developers), an interactive before-after slider with KPI chips, and the Corporate Sponge Campus example with measures, illustrative costs and expected benefits.",
+      followup: "The slider shows the campus transformation: sealed parking → green roofs, swales, cistern, trees." },
+    { topic: "interactive map", keys: ["explore", "interactive", "grafik", "illustration", "karte", "map", "plus", "hotspot", "klick", "click", "stadtbild", "city image"],
+      answer: "On 'The Sponge City' page: click the + hotspots on the city photo (green roof, downpipe/cistern, rain garden, permeable street, trees, facade, rain barrel) to see what each measure does — plus the animated water-cycle graphic and the rain overlay!" },
+    { topic: "quiz", keys: ["quiz", "fragebogen", "test", "check yourself", "selbsttest", "10 fragen", "questions"],
+      answer: "Take the interactive 10-question Climate Check quiz ('Free Climate Check' in the menu): instant on-device score (0–100) and your top 3 recommended measures — green roofs, swales, harvesting, depaving or trees, based on your answers. No data is sent anywhere.",
+      followup: "Below the quiz you'll also find the rainwater calculator: slide roof area, sealed area and rainfall to see liters per year." },
+    { topic: "partners", keys: ["partner", "architekt", "architect", "ingenieur", "subcontractor", "zulieferer", "kooperation", "cooperation"],
+      answer: "We cooperate with architects, engineering offices and qualified construction partners — and coordinate them all for you. One contact, one responsibility, milestone-based billing." },
+    { topic: "start small", keys: ["pilot", "klein", "small", "start small", "anfangen", "beginnen", "cheap", "günstig", "affordable", "wenig budget", "low budget", "first step", "erster schritt"],
+      answer: "A good start is a single measure: one rain garden, a roof section or a cistern — visible impact fast, then expand step by step. Even a rain barrel at the downspout visibly cuts drinking water use for your garden." },
+    { topic: "insurance & risk", keys: ["insurance", "versicherung", "schaden", "damage", "flood", "überschwemmung", "hochwasser", "risiko", "risk", "haftung", "liability"],
+      answer: "Sponge measures reduce flood and heat damage risk on your property — swales and cisterns absorb heavy-rain peaks that would otherwise overflow the sewer. We document the risk reduction for your insurer. (Fictional concept: no real policies.)" },
+    { topic: "biodiversity", keys: ["biodiversity", "biodiversität", "tiere", "insekten", "bienen", "vögel", "natur", "animals", "pollinators"],
+      answer: "Green roofs, rain gardens and urban trees create habitat for insects, bees and birds — native planting maximizes biodiversity. We include planting plans with regional species in every concept." },
+    { topic: "property value", keys: ["property value", "wert", "immobilienwert", "value", "wertsteigerung", "rent", "miete", "attractive", "attraktiv", "mieter"],
+      answer: "Climate-adapted properties are more attractive: cooler courtyards, lower ancillary costs, documented sustainability — tenants and buyers increasingly pay attention to that. Green spaces raise perceived property value." },
+    { topic: "weather", keys: ["weather", "regen", "rain today", "wetter heute", "regnet", "forecast", "wettervorhersage"],
       answer: "I can't check live weather — but that's exactly the point of a sponge city: whatever falls, we retain, store and reuse it locally instead of flooding the streets." },
-    { keys: ["berlin", "regenwasseragentur", "vergleich"],
-      answer: "Our site is inspired by the Berlin Rainwater Agency (regenwasseragentur.berlin) for explaining the sponge city principle — same idea: keep rainwater in the city. We're a (fictional) full-service company with our own brand and commercial focus." }
+    { topic: "inspiration", keys: ["berlin", "regenwasseragentur", "vergleich", "inspiration", "inspiriert", "rwa"],
+      answer: "Our site is inspired by the Berlin Rainwater Agency (regenwasseragentur.berlin/schwammstadt) for explaining the sponge city principle — same idea: keep rainwater in the city. The Urban Sponge is a fictional full-service company with its own brand and commercial focus." },
+    { topic: "bye", keys: ["bye", "tschüss", "ciao", "bis dann", "pfiat", "see you", "byebye", "good night", "gute nacht"],
+      answer: "Bye! Take the next step: book a free consultation call on the Contact page or start the free Climate Check. Turning cities into sponges — one property at a time." },
+    { topic: "joke", keys: ["joke", "witz", "lustig", "funny", "lach", "smile", "smile"],
+      answer: "Why did the sponge go to school? To become a little 'absorb-er'! Now seriously — any real question about sponge cities?" }
   ];
   var fallback = "Good question! I can help with: what a sponge city is, our five services, the free Climate Check, costs & funding, the project process, maintenance & monitoring, legal & safety, target groups, competitors, and contact. Also try the FAQ section on the About page — or ask me in German!";
 
@@ -361,17 +378,38 @@
     chatMessages.appendChild(div);
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
+  var lastRule = null;
+  function normStr(t) {
+    return t.toLowerCase().replace(/[?!. ,:;"'\u2019()\u2013\u2014-]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function stem(w) {
+    if (w.length > 4 && /[^s]s$/.test(w)) { return w.slice(0, -1); }
+    if (w.length > 5 && /(ches|shes|xes)$/.test(w)) { return w.slice(0, -2); }
+    if (w.length > 6 && /en$/.test(w) && !/men$/.test(w)) { return w.slice(0, -2); }
+    return w;
+  }
   function botAnswer(question) {
-    var q = question.toLowerCase();
+    var q = normStr(question);
+    var qStem = q.split(" ").map(stem).join(" ");
     var best = null, bestScore = 0;
     for (var i = 0; i < botRules.length; i++) {
       var rule = botRules[i], score = 0;
       for (var k = 0; k < rule.keys.length; k++) {
-        if (q.indexOf(rule.keys[k]) !== -1) { score += rule.keys[k].length; }
+        var key = normStr(rule.keys[k]);
+        var keyStem = key.split(" ").map(stem).join(" ");
+        if (keyStem && qStem.indexOf(keyStem) !== -1) {
+          score += rule.keys[k].length * (key.indexOf(" ") !== -1 ? 1.6 : 1);
+        }
       }
       if (score > bestScore) { bestScore = score; best = rule; }
     }
-    return best ? best.answer : fallback;
+    /* continuation questions ("and what about ...?", "warum?", "noch was?") reuse the last topic */
+    if (!best && lastRule && /(^| )(and|also|what about|why|how|more|else|other|warum|wie|noch|weitere|andere|außerdem|außerdem|außerdem|mais|and what| tell me more)/.test(q + " ")) {
+      return lastRule.followup || ("More on " + lastRule.topic + ": " + lastRule.answer);
+    }
+    if (best) { lastRule = best; return best.answer; }
+    lastRule = null;
+    return fallback;
   }
   function sendChat(text) {
     if (!text.trim()) { return; }
