@@ -2702,3 +2702,6 @@ html[data-theme="light"] .booking-step-label { color: #1b7fb0; }
 .booking-field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
 .booking-fields label, .booking-msg { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.92rem; }
 .booking-msg { margin-top: 0.9rem; }
+
+/* anchor targets not hidden under the fixed header */
+section[id], [id="booking"] { scroll-margin-top: 96px; }
