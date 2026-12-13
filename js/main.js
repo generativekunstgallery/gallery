@@ -642,6 +642,10 @@
   if (document.readyState === "complete") { hideSplash(); }
   else { window.addEventListener("load", hideSplash); }
   setTimeout(hideSplash, 1800);
+  /* back/forward cache: make sure no overlay state survives */
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) { hideSplash(); }
+  });
 
   /* Light / dark theme toggle (persisted) */
   var themeBtn = document.getElementById("themeToggle");
@@ -865,6 +869,7 @@
     doneEl.hidden = true;
     slotsEl.hidden = true; staffEl.hidden = true; formEl.hidden = true;
     renderDays();
+    widget.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   renderDays();
