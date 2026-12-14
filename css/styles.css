@@ -2754,3 +2754,19 @@ html[data-theme="light"] .section-alt { background: linear-gradient(180deg, var(
 }
 /* hero bottom: fully solid in page color (invisible seam) */
 .hero::after { height: 380px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, var(--bg) 78%, var(--bg) 100%); }
+
+/* ============================================================
+   SOFT EDGE ROUND 2 — header bottom line becomes a soft gradient,
+   hero bottom is one pure smooth gradient (no plateau, longer)
+   ============================================================ */
+.site-header::before { border-bottom-color: transparent; }
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, var(--glass-border) 22%, var(--glass-border) 78%, transparent 100%);
+  opacity: 0.9;
+}
+.site-header.scrolled::after { opacity: 1; }
+.hero::after {
+  height: 460px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--bg) 100%);
+}
