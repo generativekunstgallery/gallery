@@ -874,3 +874,27 @@
 
   renderDays();
 })();
+
+/* ============================================================
+   SEAMLESS PAGE TRANSITIONS — View Transitions API (progressive
+   enhancement; falls back to the normal pageIn fade)
+   ============================================================ */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || reduced) { return; }
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.target === "_blank") { return; }
+    var url;
+    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    if (url.origin !== location.origin) { return; }
+    if (url.pathname === location.pathname && url.hash) { return; } /* same-page anchor */
+    if (url.pathname === location.pathname) { return; }
+    e.preventDefault();
+    document.startViewTransition(function () {
+      window.location.href = a.href;
+    });
+  });
+})();

@@ -2705,3 +2705,21 @@ html[data-theme="light"] .booking-step-label { color: #1b7fb0; }
 
 /* anchor targets not hidden under the fixed header */
 section[id], [id="booking"] { scroll-margin-top: 96px; }
+
+/* ============================================================
+   SEAMLESS TRANSITIONS — cross-page crossfade + smooth anchors
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+::view-transition-old(root) {
+  animation: vt-out 0.28s var(--ease-smooth) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.38s var(--ease-smooth) 0.05s both;
+}
+@keyframes vt-out { to { opacity: 0; transform: scale(0.995); } }
+@keyframes vt-in { from { opacity: 0; transform: scale(1.005); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
