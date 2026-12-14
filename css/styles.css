@@ -2723,3 +2723,14 @@ section[id], [id="booking"] { scroll-margin-top: 96px; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* ============================================================
+   HERO SEAM FIX — hero bottom must end 100% in page background,
+   no hard line where the 100vh hero meets the next section
+   ============================================================ */
+.hero::after {
+  height: 340px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--bg) 80%, var(--bg) 100%);
+}
+.hero { padding-bottom: 8rem; }
+section[id], .section, .section-alt { scroll-margin-top: 96px; }
