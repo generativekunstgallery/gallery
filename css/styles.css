@@ -3205,3 +3205,10 @@ img { content-visibility: auto; }
 
 /* HERO RAIN: back to plain CSS drops (splash effect removed) */
 .drop.jdrop, .splash { display: none; }
+
+/* ============================================================
+   BA SLIDER FIX — the range input must be the topmost hit
+   target; layers/labels/KPI chips must not swallow clicks
+   ============================================================ */
+.ba-layer, .ba-kpi, .ba-divider, .ba-label { pointer-events: none; }
+.ba-slider input[type="range"] { z-index: 5; touch-action: pan-y; }
