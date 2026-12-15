@@ -3099,3 +3099,6 @@ html[data-theme="light"] .booking-done h3 { color: #0e7a4f !important; }
 .principle-detail, .city-detail, .team-card, .calc, .water-loop, .chat-panel, .booking {
   background: var(--glass-bg) !important;
 }
+
+/* BUGFIX: header must stay fixed (futuristic block had overridden it with relative) */
+.site-header { position: fixed !important; }
