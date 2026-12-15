@@ -2770,3 +2770,90 @@ html[data-theme="light"] .section-alt { background: linear-gradient(180deg, var(
   height: 460px;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--bg) 100%);
 }
+
+/* ============================================================
+   DESIGN REFRESH v6 — typography, rhythm, buttons, cards, hero
+   ============================================================ */
+:root {
+  --glass-radius: 20px;
+  --glass-btn-radius: 15px;
+  --section-pad: clamp(4.5rem, 9vw, 7rem);
+}
+
+/* --- typography hierarchy --- */
+h1, h2, h3, h4 { letter-spacing: -0.025em; }
+h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 1.04; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.12; }
+h3 { font-size: 1.22rem; }
+.section-lead { font-size: 1.08rem; line-height: 1.7; max-width: 62ch; }
+.section { padding: var(--section-pad) 0; }
+.section h2 { margin-bottom: 0.9rem; }
+.eyebrow {
+  display: inline-block; padding: 0.32rem 0.85rem; margin-bottom: 1rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+/* --- hero --- */
+.hero h1 .highlight {
+  background: linear-gradient(100deg, #7de3a9 10%, #00adef 90%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.hero .lead { font-size: 1.28rem; line-height: 1.65; max-width: 56ch; }
+.hero-cta { gap: 0.9rem; }
+.stat-num {
+  background: linear-gradient(120deg, #7de3a9, #00adef);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+html[data-theme="light"] .hero h1 .highlight,
+html[data-theme="light"] .stat-num {
+  background: linear-gradient(100deg, #01ba8b 10%, #1b7fb0 90%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* --- buttons --- */
+.btn {
+  padding: 0.85rem 1.6rem; font-weight: 650; letter-spacing: 0.01em; font-size: 0.98rem;
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), background 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary {
+  background: linear-gradient(135deg, #01ba8b 0%, #065b4b 70%, #0a4a3e 100%);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(1, 186, 139, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-primary:hover { box-shadow: 0 18px 40px rgba(1, 186, 139, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.btn-ghost:hover, .btn-light:hover { transform: translateY(-2px); }
+
+/* --- cards --- */
+.card, .gallery-card, .timeline li, .mission-grid > div, .faq-list details,
+.contact-card, .quiz-card, .quiz-result, .testi-card, .team-card, .calc, .booking {
+  padding: 1.9rem;
+  transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), background 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth);
+}
+.card:hover, .gallery-card:hover, .timeline li:hover, .testi-card:hover, .contact-card:hover, .team-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 173, 239, 0.45) !important;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(0, 173, 239, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.card-icon { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; }
+.card-icon svg { width: 23px; height: 23px; }
+
+/* --- header --- */
+.site-header .nav { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+.brand-mark { width: 37px; height: 37px; }
+.brand-name { font-size: 1.18rem; letter-spacing: -0.01em; }
+
+/* --- reveal animation: a touch more elegant --- */
+html.js .reveal { transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth); }
+html.js .reveal:not(.visible) { transform: translateY(16px); }
+
+/* --- footer polish --- */
+.site-footer { padding: 4.5rem 0 2.8rem; }
+.footer-grid { gap: 2.2rem; }
+
+/* --- chat fab glow --- */
+.chat-fab { box-shadow: 0 12px 32px rgba(1, 186, 139, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.chat-fab:hover { transform: translateY(-2px) scale(1.04); }
