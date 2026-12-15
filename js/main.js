@@ -367,7 +367,15 @@
     { topic: "bye", keys: ["bye", "tschüss", "ciao", "bis dann", "pfiat", "see you", "byebye", "good night", "gute nacht"],
       answer: "Bye! Take the next step: book a free consultation call on the Contact page or start the free Climate Check. Turning cities into sponges — one property at a time." },
     { topic: "joke", keys: ["joke", "witz", "lustig", "funny", "lach", "smile", "smile"],
-      answer: "Why did the sponge go to school? To become a little 'absorb-er'! Now seriously — any real question about sponge cities?" }
+      answer: "Why did the sponge go to school? To become a little 'absorb-er'! Now seriously — any real question about sponge cities?" },
+    { topic: "navigation", keys: ["where", "page", "menu", "navigate", "wo finde", "seite", "wo ist", "\u00fcbersicht", "overview", "sitemap"],
+      answer: "Navigation: Home (start), The Sponge City (principle + interactive photo), Our Solutions, Projects (gallery + before/after), Customers, Experiences, About Us (process + team + FAQ), Contact (form + booking), Free Climate Check (quiz + calculator), One-Pager (PDF in the footer). Just use the menu at the top!",
+      followup: "Tip: the footer on every page links everything, including the printable one-pager PDF." },
+    { topic: "capabilities", keys: ["what can you do", "help", "hilfe", "kannst du", "funktionsumfang", "what do you know", "was wei\u00dft du", "was kannst du"],
+      answer: "I can explain: the sponge city principle & its 5 principles, our 5 service categories, the project process (5 phases), costs & funding, maintenance & monitoring, legal/safety, target groups, competitors/USPs, ESG/KPIs, booking a call, the quiz & calculator. In English or German!",
+      followup: "Best start: ask 'What is a sponge city?' or 'How much does a green roof cost?'" },
+    { topic: "mood", keys: ["how are you", "wie geht", "alles gut", "wie gehts", "gut drauf"],
+      answer: "Thanks, I'm doing great \u2014 fully charged and ready to absorb questions! How can I help you today?" }
   ];
   var fallback = "Good question! I can help with: what a sponge city is, our five services, the free Climate Check, costs & funding, the project process, maintenance & monitoring, legal & safety, target groups, competitors, and contact. Also try the FAQ section on the About page — or ask me in German!";
 
@@ -379,6 +387,7 @@
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
   var lastRule = null;
+  var lastEntities = {};
   function normStr(t) {
     return t.toLowerCase().replace(/[?!. ,:;"'\u2019()\u2013\u2014-]/g, " ").replace(/\s+/g, " ").trim();
   }
@@ -388,28 +397,89 @@
     if (w.length > 6 && /en$/.test(w) && !/men$/.test(w)) { return w.slice(0, -2); }
     return w;
   }
+  /* typo tolerance: edit distance <= 1 for longer words */
+  function fuzzy1(a, b) {
+    if (a === b) { return true; }
+    if (Math.abs(a.length - b.length) > 1) { return false; }
+    if (a.length === b.length) {
+      var diff = 0;
+      for (var i = 0; i < a.length; i++) { if (a[i] !== b[i]) { diff++; if (diff > 1) { return false; } } }
+      return true;
+    }
+    var sh = a.length < b.length ? a : b, lo = a.length < b.length ? b : a;
+    for (var j = 0; j < lo.length; j++) {
+      if (lo.slice(0, j) + lo.slice(j + 1) === sh) { return true; }
+    }
+    return false;
+  }
+  function extractEntities(q) {
+    var m = q.match(/(\d[\d.,]*)\s*(m2|m\u00b2|qm|quadratmeter)/);
+    if (m) { lastEntities.area = parseFloat(m[1].replace(",", ".")); }
+    var m2 = q.match(/(\d[\d.,]*)\s*(mm|niederschlag)/);
+    if (m2) { lastEntities.rain = parseFloat(m2[1].replace(",", ".")); }
+  }
+  function isGerman(q) {
+    return /[äöüß]/.test(q) || /(^| )(was|wie|wer|wann|warum|kostet|ist|sind|du|wir|ich|unsere|unser|mit|bei|für|auf|ein|eine|den|die|das|nicht|kein|kannst|könnt|habt|habe|bin|geht|findest|denkst|meinst|erklär|erkläre|gibt|es)/.test(q + " ");
+  }
   function botAnswer(question) {
     var q = normStr(question);
-    var qStem = q.split(" ").map(stem).join(" ");
-    var best = null, bestScore = 0;
+    extractEntities(q);
+    var words = q.split(" ");
+    var wordsStem = words.map(stem);
+    var qStem = wordsStem.join(" ");
+    var scored = [];
     for (var i = 0; i < botRules.length; i++) {
       var rule = botRules[i], score = 0;
       for (var k = 0; k < rule.keys.length; k++) {
         var key = normStr(rule.keys[k]);
         var keyStem = key.split(" ").map(stem).join(" ");
-        if (keyStem && qStem.indexOf(keyStem) !== -1) {
-          score += rule.keys[k].length * (key.indexOf(" ") !== -1 ? 1.6 : 1);
+        var hit = keyStem && qStem.indexOf(keyStem) !== -1;
+        if (!hit && key.indexOf(" ") === -1 && key.length > 5) {
+          for (var w = 0; w < wordsStem.length; w++) {
+            if (fuzzy1(wordsStem[w], keyStem)) { hit = true; break; }
+          }
         }
+        if (hit) { score += rule.keys[k].length * (key.indexOf(" ") !== -1 ? 1.6 : 1); }
       }
-      if (score > bestScore) { bestScore = score; best = rule; }
+      if (score > 0) { scored.push({ rule: rule, score: score }); }
     }
-    /* continuation questions ("and what about ...?", "warum?", "noch was?") reuse the last topic */
-    if (!best && lastRule && /(^| )(and|also|what about|why|how|more|else|other|warum|wie|noch|weitere|andere|außerdem|außerdem|außerdem|mais|and what| tell me more)/.test(q + " ")) {
+    scored.sort(function (a, b) { return b.score - a.score; });
+    var best = scored.length ? scored[0] : null;
+    /* continuation questions reuse the last topic */
+    if (!best && lastRule && /(^| )(and|also|what about|why|how|more|else|other|warum|wie|noch|weitere|andere|außerdem|tell me more)/.test(q + " ")) {
       return lastRule.followup || ("More on " + lastRule.topic + ": " + lastRule.answer);
     }
-    if (best) { lastRule = best; return best.answer; }
+    if (best) {
+      lastRule = best.rule;
+      var ans = best.rule.answer;
+      /* multi-intent: append a one-liner about a second detected topic */
+      if (scored[1] && scored[1].score > best.score * 0.7 && scored[1].rule.topic !== best.rule.topic) {
+        ans += " Related (" + scored[1].rule.topic + "): " + scored[1].rule.answer.split(".")[0] + ".";
+      }
+      /* personalize with numbers the user mentioned */
+      if (lastEntities.area && (best.rule.topic === "retention" || best.rule.topic === "costs" || best.rule.topic === "sponge city principle")) {
+        var rain = lastEntities.rain || 600;
+        ans += " For your " + Math.round(lastEntities.area).toLocaleString("en-US") + " m² at ~" + rain + " mm/yr that is about " + Math.round(lastEntities.area * rain).toLocaleString("en-US") + " L of rain per year — try the calculator on the Climate Check page!";
+      }
+      return ans;
+    }
     lastRule = null;
-    return fallback;
+    /* smarter fallback: suggest the closest matching topics */
+    var overlap = [];
+    for (var r = 0; r < botRules.length; r++) {
+      var cnt = 0;
+      for (var k2 = 0; k2 < botRules[r].keys.length; k2++) {
+        var kw = normStr(botRules[r].keys[k2]).split(" ")[0];
+        if (kw.length > 3 && wordsStem.indexOf(stem(kw)) !== -1) { cnt++; }
+      }
+      if (cnt > 0) { overlap.push({ topic: botRules[r].topic, cnt: cnt }); }
+    }
+    overlap.sort(function (a, b) { return b.cnt - a.cnt; });
+    var sug = overlap.slice(0, 3).map(function (o) { return o.topic; });
+    if (isGerman(q)) {
+      return "Gute Frage! Ich kann dir helfen mit: Schwammstadt-Prinzip, unsere 5 Leistungen, kostenloser Climate Check, Kosten & Förderung, Projektablauf, Wartung & Monitoring, Recht & Sicherheit, Zielgruppen, Wettbewerber, Kontakt. " + (sug.length ? "Am ehesten passt: " + sug.join(", ") + "." : "Versuch es z. B. mit „Was kostet ein Gründach?“");
+    }
+    return fallback + (sug.length ? " Closest topics: " + sug.join(", ") + "." : "");
   }
   function sendChat(text) {
     if (!text.trim()) { return; }
