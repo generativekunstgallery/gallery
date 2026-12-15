@@ -3120,3 +3120,19 @@ main { position: relative; z-index: 0; }
   outline: 2px solid #fff; outline-offset: 3px;
 }
 img { content-visibility: auto; }
+
+/* ============================================================
+   HERO SKYLINE — silhouette layers at the hero bottom (logo echo),
+   rain falls in front of them
+   ============================================================ */
+.hero-bg { overflow: hidden; }
+.hero-skyline {
+  position: absolute; left: 0; bottom: -1px; width: 100%;
+  pointer-events: none;
+}
+.hero-skyline-back { height: min(44vh, 380px); fill: #053a2d; opacity: 0.85; }
+.hero-skyline-front { height: min(34vh, 300px); fill: #032019; }
+.hero-inner { position: relative; z-index: 2; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-skyline { animation: none; }
+}
