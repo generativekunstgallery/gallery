@@ -3202,3 +3202,29 @@ img { content-visibility: auto; }
   .hero-skyline-back { height: min(95vh, 800px); }
   .hero-skyline-front { height: min(76vh, 640px); }
 }
+
+/* ============================================================
+   HERO RAIN v2 — JS-driven drops (jdrop) + splash rings where drops
+   hit the skyline roofline
+   ============================================================ */
+.drop.jdrop { animation: none; top: 0; will-change: transform; }
+.splash {
+  position: absolute;
+  width: var(--s, 10px);
+  height: calc(var(--s, 10px) * 0.45);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.4), transparent 70%);
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: splashPop 0.5s ease-out forwards;
+  pointer-events: none;
+  z-index: 3;
+}
+@keyframes splashPop {
+  0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+  70%  { opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.7); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash { display: none; }
+}
