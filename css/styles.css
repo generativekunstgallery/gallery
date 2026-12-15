@@ -3102,3 +3102,7 @@ html[data-theme="light"] .booking-done h3 { color: #0e7a4f !important; }
 
 /* BUGFIX: header must stay fixed (futuristic block had overridden it with relative) */
 .site-header { position: fixed !important; }
+
+/* BUGFIX 2: restore header z-index (futuristic block lowered it to 1, so main painted over the header) */
+.site-header { position: fixed !important; z-index: 100 !important; }
+main { position: relative; z-index: 0; }
