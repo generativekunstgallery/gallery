@@ -3036,3 +3036,66 @@ html[data-theme="light"] .chat-fab { color: #fff !important; }
 /* light theme text accents solid */
 html[data-theme="light"] .hero h1 .highlight { color: #01ba8b !important; }
 html[data-theme="light"] .stat-num { color: #1e6b4f !important; }
+
+/* ============================================================
+   READABILITY v9 — clear, high-contrast text colors everywhere
+   (dark & light theme), flat surfaces stay, edges stay crisp
+   ============================================================ */
+:root {
+  --text: #dff0e6;          /* body text on dark */
+  --text-strong: #f4fbf7;   /* headings on dark */
+  --text-muted: #a9c8b9;    /* secondary text on dark (>= 4.5:1 on bg) */
+  --link: #4cc9f0;          /* readable blue on dark */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+}
+html[data-theme="light"] {
+  --text: #17281f;
+  --text-strong: #0b2e24;
+  --text-muted: #43584d;
+  --link: #0f7fb8;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+}
+
+body { color: var(--text) !important; }
+h1, h2, h3, h4 { color: var(--text-strong) !important; }
+html[data-theme="light"] .hero h1, html[data-theme="light"] .hero h2, html[data-theme="light"] .hero h3 { color: #f4fbf7 !important; }
+
+.section-lead, .card p, .card ul li, .split-text > p, .benefit-cols p, .gallery-card p,
+.mission-grid p, .timeline p, .faq-list details p, .note, .contact-list, .next-steps li,
+.team-role, .calc-label, .wl-legend li, .booking-step-label,
+.quiz-result p, .booking-done p, .testi-card blockquote, .contact-card p {
+  color: var(--text-muted) !important;
+}
+.next-steps li strong, .testi-person strong, .card h3, .timeline h3 { color: var(--text-strong) !important; }
+blockquote { color: #f4fbf7 !important; -webkit-text-fill-color: #f4fbf7 !important; }
+.hero .lead, .hero p { color: rgba(244, 251, 247, 0.92) !important; }
+.stat-label { color: rgba(244, 251, 247, 0.85) !important; }
+a { color: var(--link); }
+.text-link, .nav-links a:not(.btn):hover { color: var(--link) !important; }
+.eyebrow, .phase { color: var(--link) !important; }
+.principle-detail h3, .city-detail h3, .quiz-qnum { color: var(--link) !important; }
+.form-success { color: var(--mint) !important; }
+html[data-theme="light"] .form-success { color: #0e7a4f !important; }
+::placeholder { color: var(--text-muted) !important; opacity: 0.7; }
+.booking-slots-title, .booking-step { color: var(--text) !important; }
+.wl-tag { fill: #eaf4ee !important; }
+.booking-done h3 { color: var(--mint) !important; }
+html[data-theme="light"] .booking-done h3 { color: #0e7a4f !important; }
+.site-footer, .site-footer .copyright { color: rgba(223, 240, 230, 0.8) !important; }
+.site-footer h4, .site-footer a, .site-footer .brand { color: #f4fbf7 !important; }
+.site-footer .brand-name em { color: var(--mint) !important; }
+.site-footer .slogan { color: var(--mint) !important; }
+.chat-msg.bot { color: var(--text) !important; }
+.calc-num { color: var(--link) !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+.calc-field output { color: var(--link) !important; }
+.booking-summary { color: var(--text) !important; }
+.ba-kpi { color: #fff !important; }
+.ba-kpi-after { color: #04241c !important; }
+.to-top { color: #fff !important; }
+
+/* glass panels slightly more opaque so text sits on a calmer field */
+.card, .gallery-card, .timeline li, .mission-grid > div, .faq-list details,
+.contact-card, .quiz-card, .quiz-result, .testi-card, .contact-form,
+.principle-detail, .city-detail, .team-card, .calc, .water-loop, .chat-panel, .booking {
+  background: var(--glass-bg) !important;
+}
