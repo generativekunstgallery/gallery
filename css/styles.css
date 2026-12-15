@@ -589,10 +589,12 @@ blockquote::before { content: "“"; display: block; font-size: 3.4rem; color: v
 .ba-layer { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .ba-before {
   background-image: url("../assets/before.jpg"), url("../assets/before.svg");
-  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  z-index: 1;
 }
 .ba-after {
   background-image: url("../assets/after.jpg"), url("../assets/after.svg");
+  z-index: 2;
+  clip-path: inset(0 0 0 var(--pos));
 }
 .ba-divider {
   position: absolute;
@@ -1776,7 +1778,7 @@ blockquote { color: #eaf4ee; -webkit-text-fill-color: #eaf4ee; }
 ::placeholder { color: rgba(230, 242, 234, 0.4); }
 
 /* surfaces: dark glass cards */
-.section-alt { background: linear-gradient(180deg, #0a2f26 0%, var(--bg) 160%); }
+.section-alt { background: linear-gradient(180deg, var(--bg) 0%, #0a2f26 38%, var(--bg) 145%); }
 .card, .gallery-card, .timeline li, .mission-grid > div, .faq-list details,
 .contact-card, .quiz-card, .quiz-result, .testi-card, .contact-form {
   background: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)) padding-box,
@@ -2213,4 +2215,990 @@ main { counter-reset: sec; }
 @media (min-width: 1201px) and (max-width: 1450px) {
   .nav-links { gap: 1.1rem; }
   .nav-links a:not(.btn) { font-size: 0.88rem; }
+}
+
+/* ============================================================
+   LIQUID GLASS EDGES v2 — softer contours everywhere
+   ============================================================ */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-blur: blur(22px) saturate(160%);
+  --glass-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* panels & cards: soft edges, no hard border line */
+.card, .gallery-card, .timeline li, .mission-grid > div, .faq-list details,
+.contact-card, .quiz-card, .quiz-result, .testi-card, .contact-form,
+.principle-detail, .city-detail, .chat-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  background-clip: padding-box;
+}
+.card:hover, .gallery-card:hover, .timeline li:hover, .testi-card:hover, .contact-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(125, 227, 169, 0.35);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* header: softer edge */
+.site-header::before {
+  background: linear-gradient(180deg, rgba(6, 36, 29, 0.78), rgba(6, 36, 29, 0.62));
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* buttons: soft pill edges */
+.btn, .filter-btn, .principle, .quiz-opt, .chat-chips button, .menu-back button {
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  background-clip: padding-box;
+}
+.btn-primary, .filter-btn.is-active, .principle.is-active {
+  background: rgba(6, 91, 75, 0.72);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* hotspots: soft glowing glass dots */
+.hotspot {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 173, 239, 0.5);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: 0 6px 18px rgba(0, 173, 239, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 6px rgba(255, 255, 255, 0.15);
+}
+.hotspot:hover { background: rgba(55, 81, 114, 0.6); }
+.hotspot.is-active { background: rgba(6, 91, 75, 0.75); }
+
+/* inputs + fab + to-top */
+.contact-form input, .contact-form select, .contact-form textarea, .chat-input input {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.chat-fab { border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); backdrop-filter: blur(10px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.to-top { border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
+@media (max-width: 1200px) {
+  .nav-links { background: rgba(4, 30, 24, 0.66); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-left: 1px solid rgba(255, 255, 255, 0.1); }
+}
+
+/* Global guard: the hidden attribute must always win over display rules */
+[hidden] { display: none !important; }
+
+/* ============================================================
+   ==== FEATURES ROUND ==== splash, theme toggle, calculator,
+   water loop, BA KPIs, timeline, team, one-pager, print
+   ============================================================ */
+
+/* Splash screen */
+.splash {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem;
+  background: radial-gradient(900px 500px at 50% 30%, #0a352a 0%, #07271f 70%);
+  color: #eaf4ee;
+  opacity: 1;
+  animation: splashAuto 0.7s var(--ease-smooth) 1.5s forwards;
+}
+@keyframes splashAuto {
+  to { opacity: 0; visibility: hidden; }
+}
+.splash.done { opacity: 0; pointer-events: none; }
+.splash-logo { width: 76px; height: 76px; color: #7de3a9; animation: splashPulse 1.4s var(--ease-smooth) infinite; }
+.splash-name { font-family: var(--font-head); font-size: 1.15rem; letter-spacing: 0.02em; }
+.splash-name em { font-style: normal; color: #7fd4f7; }
+@keyframes splashPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .splash-logo { animation: none; } .splash { animation-duration: 0.01s; animation-delay: 0.3s; } }
+
+/* Theme toggle button */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(125, 227, 169, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #eaf4ee; cursor: pointer;
+  transition: background 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+}
+.theme-toggle:hover { background: rgba(125, 227, 169, 0.18); transform: rotate(18deg); }
+.theme-toggle svg { width: 19px; height: 19px; }
+.theme-toggle { margin-left: auto; }
+.nav .theme-toggle + .nav-toggle { margin-left: 0.4rem; }
+
+/* Light theme overrides */
+html[data-theme="light"] { --bg: #eef5f0; --ink: #12211b; --muted: #54685e; }
+html[data-theme="light"] body {
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 480px at 88% -5%, rgba(47, 168, 221, 0.12), transparent 60%),
+    radial-gradient(900px 520px at -12% 28%, rgba(30, 107, 79, 0.10), transparent 60%),
+    radial-gradient(700px 420px at 50% 110%, rgba(143, 214, 164, 0.16), transparent 65%),
+    var(--bg);
+}
+html[data-theme="light"] h1, html[data-theme="light"] h2, html[data-theme="light"] h3, html[data-theme="light"] h4 { color: #0d3b2e; }
+html[data-theme="light"] .section-lead, html[data-theme="light"] .card p, html[data-theme="light"] .card ul li,
+html[data-theme="light"] .split-text > p, html[data-theme="light"] .benefit-cols p, html[data-theme="light"] .gallery-card p,
+html[data-theme="light"] .mission-grid p, html[data-theme="light"] .timeline p, html[data-theme="light"] .faq-list details p,
+html[data-theme="light"] .note, html[data-theme="light"] .contact-list, html[data-theme="light"] .next-steps li, html[data-theme="light"] .team-role { color: var(--muted); }
+html[data-theme="light"] .next-steps li strong, html[data-theme="light"] .testi-person strong { color: #0d3b2e; }
+html[data-theme="light"] blockquote { color: #0d3b2e; -webkit-text-fill-color: #0d3b2e; }
+html[data-theme="light"] .eyebrow { background: rgba(47, 168, 221, 0.12); color: #1b7fb0; }
+html[data-theme="light"] .phase { background: rgba(47, 168, 221, 0.12); color: #1b7fb0; }
+html[data-theme="light"] .principle-detail h3, html[data-theme="light"] .city-detail h3,
+html[data-theme="light"] .quiz-qnum { color: #1b7fb0; }
+html[data-theme="light"] .section-alt { background: linear-gradient(180deg, var(--bg) 0%, #e2efe6 38%, var(--bg) 145%); }
+html[data-theme="light"] .card, html[data-theme="light"] .gallery-card, html[data-theme="light"] .timeline li,
+html[data-theme="light"] .mission-grid > div, html[data-theme="light"] .faq-list details, html[data-theme="light"] .contact-card,
+html[data-theme="light"] .quiz-card, html[data-theme="light"] .quiz-result, html[data-theme="light"] .testi-card,
+html[data-theme="light"] .contact-form, html[data-theme="light"] .team-card, html[data-theme="light"] .calc {
+  background: linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)) padding-box,
+              linear-gradient(135deg, rgba(125, 227, 169, 0.55), rgba(0, 173, 239, 0.45)) border-box;
+  color: var(--ink);
+}
+html[data-theme="light"] .principle-detail, html[data-theme="light"] .city-detail { background: rgba(255, 255, 255, 0.6); }
+html[data-theme="light"] .card-icon { background: rgba(30, 107, 79, 0.12); color: #1e6b4f; }
+html[data-theme="light"] .site-header .brand { color: #0d3b2e; }
+html[data-theme="light"] .site-header .brand-name em { color: #1b7fb0; }
+html[data-theme="light"] .site-header .nav-links a:not(.btn) { color: rgba(18, 33, 27, 0.8); }
+html[data-theme="light"] .site-header .nav-toggle span { background: #0d3b2e; }
+html[data-theme="light"] .theme-toggle { color: #0d3b2e; border-color: rgba(13, 59, 46, 0.3); background: rgba(13, 59, 46, 0.06); }
+html[data-theme="light"] .nav-links a.active:not(.btn) { background: rgba(30, 107, 79, 0.14); color: #0d3b2e !important; }
+html[data-theme="light"] .site-header.scrolled .nav-links a:not(.btn) { color: var(--ink); }
+html[data-theme="light"] .site-footer { color: var(--muted); }
+html[data-theme="light"] .site-footer h4, html[data-theme="light"] .site-footer a { color: #0d3b2e; }
+html[data-theme="light"] .contact-form input, html[data-theme="light"] .contact-form select,
+html[data-theme="light"] .contact-form textarea, html[data-theme="light"] .chat-input input,
+html[data-theme="light"] .calc input[type="range"] { accent-color: #1e6b4f; }
+html[data-theme="light"] ::placeholder { color: rgba(18, 33, 27, 0.4); }
+html[data-theme="light"] .form-success { color: #1e6b4f; }
+html[data-theme="light"] .water-loop { border-color: rgba(13,59,46,0.15); }
+html[data-theme="light"] .splash { background: radial-gradient(900px 500px at 50% 30%, #dcefe4 0%, #eef5f0 70%); color: #0d3b2e; }
+html[data-theme="light"] .splash-name em { color: #1b7fb0; }
+
+/* Rainwater calculator */
+.calc { padding: 1.8rem; }
+.calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.6rem; }
+.calc-field { display: flex; flex-direction: column; gap: 0.5rem; font-weight: 600; font-size: 0.95rem; }
+.calc-field output { color: #7fd4f7; font-family: var(--font-head); }
+html[data-theme="light"] .calc-field output { color: #1b7fb0; }
+.calc-field input[type="range"] { width: 100%; accent-color: #01ba8b; }
+.calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.calc-result { text-align: center; padding: 1.1rem 0.8rem; border-radius: 14px; background: rgba(0, 173, 239, 0.08); border: 1px solid rgba(0, 173, 239, 0.25); }
+.calc-num { display: block; font-family: var(--font-head); font-size: 1.7rem; font-weight: 700; color: #7fd4f7; }
+html[data-theme="light"] .calc-num { color: #1b7fb0; }
+.calc-label { font-size: 0.82rem; color: var(--muted); }
+
+/* Animated water loop */
+.water-loop { border-radius: var(--radius); border: 1px solid rgba(125, 227, 169, 0.25); overflow: hidden; }
+.wl-stage { position: relative; }
+.wl-stage img { display: block; width: 100%; height: auto; }
+.wl-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) { .water-loop svg { display: block; } }
+
+/* Before/after KPI chips */
+.ba-kpi {
+  position: absolute; top: 14px; z-index: 3;
+  padding: 0.35rem 0.8rem; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600;
+  backdrop-filter: blur(10px) saturate(160%); -webkit-backdrop-filter: blur(10px) saturate(160%);
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+  pointer-events: none;
+}
+.ba-kpi.show { opacity: 1; transform: none; }
+.ba-kpi-before { left: 14px; background: rgba(55, 81, 114, 0.75); color: #e8eef5; border: 1px solid rgba(255,255,255,0.25); }
+.ba-kpi-after { right: 14px; background: rgba(1, 186, 139, 0.75); color: #04241c; border: 1px solid rgba(255,255,255,0.35); }
+
+/* Process timeline */
+.timeline { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; counter-reset: phase; position: relative; }
+.timeline::before { content: ""; position: absolute; top: 0.9rem; left: 2%; right: 2%; height: 2px; background: linear-gradient(90deg, rgba(125,227,169,0.5), rgba(0,173,239,0.5)); }
+.timeline li { position: relative; padding-top: 2.2rem; }
+.timeline li::before { content: ""; position: absolute; top: 0.32rem; left: 0; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--bg); border: 3px solid #01ba8b; box-shadow: 0 0 0 4px rgba(1,186,139,0.15); }
+.timeline .phase { display: inline-block; margin-bottom: 0.4rem; }
+@media (max-width: 1000px) { .timeline { grid-template-columns: 1fr; } .timeline::before { display: none; } .timeline li { padding-top: 0; padding-left: 1.8rem; } .timeline li::before { top: 0.3rem; } }
+
+/* Team */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; margin-top: 1.8rem; }
+.team-card { text-align: center; padding: 1.6rem 1.2rem; border-radius: var(--radius); }
+.team-card .testi-avatar { margin: 0 auto 0.8rem; width: 56px; height: 56px; font-size: 1.05rem; }
+.team-card h3 { margin-bottom: 0.25rem; }
+.team-role { font-size: 0.85rem; color: var(--muted); }
+
+/* One-pager */
+.expose h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 0.2rem; }
+.slogan-big { font-family: var(--font-head); font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: #7fd4f7; margin-bottom: 1.4rem; }
+html[data-theme="light"] .slogan-big { color: #1b7fb0; }
+.expose-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 1.2rem 0 2rem; }
+.expose-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; margin-bottom: 2rem; }
+.expose-cols h2 { font-size: 1.15rem; margin-bottom: 0.7rem; }
+
+/* Print stylesheet */
+@media print {
+  .site-header, .site-footer, .chat-fab, .chat-panel, .to-top, .splash, .theme-toggle,
+  .btn, .ba-slider input, .skip-link, .page-fade, .no-print, .expose-actions { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  h1, h2, h3, h4, .section-lead, p, li, blockquote { color: #000 !important; -webkit-text-fill-color: #000 !important; }
+  .section { padding: 1rem 0 !important; }
+  .card, .gallery-card, .timeline li, .quiz-card, .team-card, .calc, .water-loop, .mission-grid > div, .faq-list details, .testi-card {
+    background: #fff !important; border: 1px solid #bbb !important; box-shadow: none !important; color: #000 !important;
+  }
+  a { color: #000 !important; text-decoration: none; }
+  .section, .card, .timeline li { page-break-inside: avoid; }
+  .hero { background: #fff !important; }
+  .hero h1, .hero p { color: #000 !important; }
+}
+
+/* ============================================================
+   BUGFIX ROUND 2: light-theme contrast on dark surfaces
+   (hero + footer keep dark backgrounds -> keep light text)
+   ============================================================ */
+html[data-theme="light"] .hero h1,
+html[data-theme="light"] .hero h2,
+html[data-theme="light"] .hero h3 { color: #eaf4ee; }
+html[data-theme="light"] .hero h1 .highlight { color: #7de3a9; }
+html[data-theme="light"] .hero .eyebrow { background: rgba(0, 173, 239, 0.18); color: #7fd4f7; }
+html[data-theme="light"] .hero .lead,
+html[data-theme="light"] .hero p { color: rgba(234, 244, 238, 0.85); }
+
+html[data-theme="light"] .site-footer,
+html[data-theme="light"] .site-footer .copyright { color: rgba(255, 255, 255, 0.75); }
+html[data-theme="light"] .site-footer h4,
+html[data-theme="light"] .site-footer a,
+html[data-theme="light"] .site-footer .brand { color: #eaf4ee; }
+html[data-theme="light"] .site-footer .brand-name em { color: #7de3a9; }
+html[data-theme="light"] .site-footer .slogan { color: #7de3a9; }
+
+html[data-theme="light"] .chat-chips button { background: rgba(47, 168, 221, 0.12); color: #1b7fb0; border-color: rgba(13, 59, 46, 0.15); }
+html[data-theme="light"] .chat-msg.bot { background: #e3f4e9; color: #12211b; }
+html[data-theme="light"] .chat-msg.user { background: #2fa8dd; color: #fff; }
+html[data-theme="light"] .chat-panel { background: rgba(255, 255, 255, 0.85); }
+
+.wl-overlay { pointer-events: none; }
+
+/* Water loop v4: clean numbered dots + legend below */
+.wl-badge { fill: rgba(6, 42, 32, 0.72); stroke: rgba(255, 255, 255, 0.9); stroke-width: 1.6; }
+.wl-num { fill: #ffffff; font-family: var(--font-head); font-size: 14px; font-weight: 700; text-anchor: middle; }
+.wl-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0; padding: 0.85rem 1.1rem; border-top: 1px solid rgba(125, 227, 169, 0.18); background: rgba(4, 30, 24, 0.35); }
+.wl-legend li { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 600; color: #dff3e9; }
+.wl-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(6, 42, 32, 0.85); border: 1.4px solid rgba(255, 255, 255, 0.85); color: #fff; font-family: var(--font-head); font-size: 0.72rem; font-weight: 700; }
+html[data-theme="light"] .wl-legend { background: rgba(255, 255, 255, 0.6); border-top-color: rgba(13, 59, 46, 0.12); }
+html[data-theme="light"] .wl-legend li { color: #12211b; }
+html[data-theme="light"] .wl-dot { background: #0d3b2e; }
+@media (max-width: 700px) { .wl-num { font-size: 18px; } .wl-badge { stroke-width: 2; } }
+
+/* ============================================================
+   GLASS UNIFIED v3 — one liquid-glass recipe with clean edges
+   applied consistently to every surface, button and control
+   ============================================================ */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bg-hover: rgba(255, 255, 255, 0.13);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-blur: blur(22px) saturate(160%);
+  --glass-radius: 18px;
+  --glass-btn-radius: 14px;
+  --glass-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+html[data-theme="light"] {
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-hover: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(13, 59, 46, 0.14);
+  --glass-shadow:
+    0 16px 38px rgba(13, 59, 46, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+/* --- panels & cards --- */
+.card, .gallery-card, .timeline li, .mission-grid > div, .faq-list details,
+.contact-card, .quiz-card, .quiz-result, .testi-card, .contact-form,
+.principle-detail, .city-detail, .team-card, .calc, .water-loop, .chat-panel {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--glass-radius) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  background-clip: padding-box;
+}
+.card:hover, .gallery-card:hover, .timeline li:hover, .testi-card:hover, .contact-card:hover, .team-card:hover {
+  background: var(--glass-bg-hover) !important;
+  border-color: rgba(125, 227, 169, 0.4) !important;
+}
+
+/* --- buttons & pills --- */
+.btn, .btn-ghost, .btn-light, .quiz-opt, .filter-btn, .principle,
+.theme-toggle, .chat-fab, .to-top, .ba-kpi, #menuBack, .wl-dot {
+  border-radius: var(--glass-btn-radius);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  background-clip: padding-box;
+}
+.btn-ghost, .btn-light, .quiz-opt, .filter-btn, .principle, #menuBack {
+  background: var(--glass-bg);
+  color: inherit;
+}
+.btn-ghost:hover, .btn-light:hover, .quiz-opt:hover, .filter-btn:hover, .principle:hover, #menuBack:hover {
+  background: var(--glass-bg-hover);
+}
+.quiz-opt.is-active, .filter-btn.is-active, .principle.is-active {
+  background: linear-gradient(135deg, #01ba8b, #065b4b);
+  border-color: rgba(125, 227, 169, 0.5);
+  color: #fff;
+}
+.btn-primary { border-radius: var(--glass-btn-radius); }
+.theme-toggle, .chat-fab, .to-top { border-radius: 50%; background: var(--glass-bg); }
+
+/* --- inputs --- */
+.contact-form input, .contact-form select, .contact-form textarea, .chat-input input {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-btn-radius);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus, .chat-input input:focus {
+  border-color: rgba(0, 173, 239, 0.65);
+  background: var(--glass-bg-hover);
+  outline: none;
+}
+
+/* --- city hotspots: clean glass rings --- */
+.hotspot {
+  background: rgba(0, 173, 239, 0.28);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  box-shadow: 0 0 0 4px rgba(0, 173, 239, 0.18), 0 6px 18px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.hotspot.is-active { background: rgba(1, 186, 139, 0.55); box-shadow: 0 0 0 6px rgba(1, 186, 139, 0.25), 0 6px 18px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+
+/* --- mobile nav panel + header edge --- */
+.nav-links {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.site-header::before {
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* --- misc glass chips --- */
+.eyebrow, .phase, .ba-kpi, .calc-result, .wl-legend {
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 999px;
+}
+.wl-legend { border-radius: 0 0 var(--glass-radius) var(--glass-radius); border-top: 1px solid var(--glass-border); }
+.calc-result { background: rgba(0, 173, 239, 0.10); }
+html[data-theme="light"] .calc-result { background: rgba(47, 168, 221, 0.08); }
+html[data-theme="light"] .quiz-opt.is-active, html[data-theme="light"] .filter-btn.is-active, html[data-theme="light"] .principle.is-active { color: #fff; }
+
+/* desktop: nav links stay inline, no glass box */
+@media (min-width: 1201px) {
+  .nav-links {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ============================================================
+   BOOKING WIDGET (contact page)
+   ============================================================ */
+.booking {
+  padding: 1.6rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.booking-days { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.booking-day {
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  min-width: 76px; padding: 0.6rem 0.7rem;
+  border-radius: var(--glass-btn-radius);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: inherit; cursor: pointer;
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  transition: background 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+}
+.booking-day:hover { background: var(--glass-bg-hover); transform: translateY(-2px); }
+.booking-day.is-active { background: linear-gradient(135deg, #01ba8b, #065b4b); border-color: rgba(125,227,169,0.5); color: #fff; }
+.booking-day .dow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; }
+.booking-day .dom { font-family: var(--font-head); font-size: 1.15rem; font-weight: 700; }
+.booking-slots { margin-top: 1.4rem; }
+.booking-slots-title { font-weight: 600; margin-bottom: 0.7rem; }
+.booking-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 0.5rem; }
+.booking-slot {
+  padding: 0.55rem 0.4rem; border-radius: 12px;
+  border: 1px solid var(--glass-border); background: var(--glass-bg);
+  color: inherit; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  transition: background 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
+}
+.booking-slot:hover:not(:disabled) { background: var(--glass-bg-hover); }
+.booking-slot.is-active { background: linear-gradient(135deg, #01ba8b, #065b4b); border-color: rgba(125,227,169,0.5); color: #fff; }
+.booking-slot:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+.booking-form { margin-top: 1.4rem; display: grid; gap: 0.9rem; max-width: 420px; }
+.booking-form label { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.92rem; }
+.booking-summary { padding: 0.7rem 1rem; border-radius: var(--glass-btn-radius); background: rgba(0,173,239,0.12); border: 1px solid rgba(0,173,239,0.35); font-weight: 600; }
+.booking-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.booking-done { margin-top: 0.4rem; }
+.booking-done h3 { color: #7de3a9; }
+html[data-theme="light"] .booking-done h3 { color: #1e6b4f; }
+
+/* Booking widget v2: steps, staff cards, fields */
+.booking-steps { display: grid; gap: 1.4rem; }
+.booking-step-label { font-family: var(--font-head); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.7rem; color: #7fd4f7; }
+html[data-theme="light"] .booking-step-label { color: #1b7fb0; }
+.booking-staff { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; }
+.booking-staff-card {
+  display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+  padding: 0.9rem 0.6rem; border-radius: var(--glass-btn-radius);
+  border: 1px solid var(--glass-border); background: var(--glass-bg);
+  color: inherit; cursor: pointer; text-align: center;
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  transition: background 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth), transform 0.2s var(--ease-smooth);
+}
+.booking-staff-card:hover { background: var(--glass-bg-hover); transform: translateY(-2px); }
+.booking-staff-card.is-active { background: linear-gradient(135deg, #01ba8b, #065b4b); border-color: rgba(125,227,169,0.5); color: #fff; }
+.booking-staff-card .testi-avatar { width: 44px; height: 44px; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.booking-staff-card strong { font-size: 0.9rem; }
+.booking-staff-card span:last-child { font-size: 0.75rem; opacity: 0.8; }
+.booking-field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
+.booking-fields label, .booking-msg { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.92rem; }
+.booking-msg { margin-top: 0.9rem; }
+
+/* anchor targets not hidden under the fixed header */
+section[id], [id="booking"] { scroll-margin-top: 96px; }
+
+/* ============================================================
+   SEAMLESS TRANSITIONS — cross-page crossfade + smooth anchors
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+::view-transition-old(root) {
+  animation: vt-out 0.28s var(--ease-smooth) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.38s var(--ease-smooth) 0.05s both;
+}
+@keyframes vt-out { to { opacity: 0; transform: scale(0.995); } }
+@keyframes vt-in { from { opacity: 0; transform: scale(1.005); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* ============================================================
+   HERO SEAM FIX — hero bottom must end 100% in page background,
+   no hard line where the 100vh hero meets the next section
+   ============================================================ */
+.hero::after {
+  height: 340px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--bg) 80%, var(--bg) 100%);
+}
+.hero { padding-bottom: 8rem; }
+section[id], .section, .section-alt { scroll-margin-top: 96px; }
+
+/* ============================================================
+   SEAMLESS SECTION EDGES — every section fades from/to the page
+   background so no hard horizontal line is ever visible
+   ============================================================ */
+.section-alt { background: linear-gradient(180deg, var(--bg) 0%, rgba(10, 47, 38, 0.55) 38%, var(--bg) 145%); }
+html[data-theme="light"] .section-alt { background: linear-gradient(180deg, var(--bg) 0%, rgba(226, 239, 230, 0.7) 38%, var(--bg) 145%); }
+.cta-band { position: relative; }
+.cta-band::before, .cta-band::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 90px; pointer-events: none;
+}
+.cta-band::before { top: -1px; background: linear-gradient(180deg, var(--bg), rgba(0,0,0,0)); }
+.cta-band::after { bottom: -1px; background: linear-gradient(0deg, var(--bg), rgba(0,0,0,0)); }
+.site-footer { position: relative; }
+.site-footer::before {
+  content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 110px; pointer-events: none;
+  background: linear-gradient(180deg, var(--bg), rgba(0,0,0,0));
+}
+/* hero bottom: fully solid in page color (invisible seam) */
+.hero::after { height: 380px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, var(--bg) 78%, var(--bg) 100%); }
+
+/* ============================================================
+   SOFT EDGE ROUND 2 — header bottom line becomes a soft gradient,
+   hero bottom is one pure smooth gradient (no plateau, longer)
+   ============================================================ */
+.site-header::before { border-bottom-color: transparent; }
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, var(--glass-border) 22%, var(--glass-border) 78%, transparent 100%);
+  opacity: 0.9;
+}
+.site-header.scrolled::after { opacity: 1; }
+.hero::after {
+  height: 460px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--bg) 100%);
+}
+
+/* ============================================================
+   DESIGN REFRESH v6 — typography, rhythm, buttons, cards, hero
+   ============================================================ */
+:root {
+  --glass-radius: 20px;
+  --glass-btn-radius: 15px;
+  --section-pad: clamp(4.5rem, 9vw, 7rem);
+}
+
+/* --- typography hierarchy --- */
+h1, h2, h3, h4 { letter-spacing: -0.025em; }
+h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 1.04; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.12; }
+h3 { font-size: 1.22rem; }
+.section-lead { font-size: 1.08rem; line-height: 1.7; max-width: 62ch; }
+.section { padding: var(--section-pad) 0; }
+.section h2 { margin-bottom: 0.9rem; }
+.eyebrow {
+  display: inline-block; padding: 0.32rem 0.85rem; margin-bottom: 1rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+/* --- hero --- */
+.hero h1 .highlight {
+  background: linear-gradient(100deg, #7de3a9 10%, #00adef 90%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.hero .lead { font-size: 1.28rem; line-height: 1.65; max-width: 56ch; }
+.hero-cta { gap: 0.9rem; }
+.stat-num {
+  background: linear-gradient(120deg, #7de3a9, #00adef);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+html[data-theme="light"] .hero h1 .highlight,
+html[data-theme="light"] .stat-num {
+  background: linear-gradient(100deg, #01ba8b 10%, #1b7fb0 90%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* --- buttons --- */
+.btn {
+  padding: 0.85rem 1.6rem; font-weight: 650; letter-spacing: 0.01em; font-size: 0.98rem;
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), background 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary {
+  background: linear-gradient(135deg, #01ba8b 0%, #065b4b 70%, #0a4a3e 100%);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(1, 186, 139, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-primary:hover { box-shadow: 0 18px 40px rgba(1, 186, 139, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.btn-ghost:hover, .btn-light:hover { transform: translateY(-2px); }
+
+/* --- cards --- */
+.card, .gallery-card, .timeline li, .mission-grid > div, .faq-list details,
+.contact-card, .quiz-card, .quiz-result, .testi-card, .team-card, .calc, .booking {
+  padding: 1.9rem;
+  transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), background 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth);
+}
+.card:hover, .gallery-card:hover, .timeline li:hover, .testi-card:hover, .contact-card:hover, .team-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 173, 239, 0.45) !important;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(0, 173, 239, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.card-icon { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; }
+.card-icon svg { width: 23px; height: 23px; }
+
+/* --- header --- */
+.site-header .nav { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+.brand-mark { width: 37px; height: 37px; }
+.brand-name { font-size: 1.18rem; letter-spacing: -0.01em; }
+
+/* --- reveal animation: a touch more elegant --- */
+html.js .reveal { transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth); }
+html.js .reveal:not(.visible) { transform: translateY(16px); }
+
+/* --- footer polish --- */
+.site-footer { padding: 4.5rem 0 2.8rem; }
+.footer-grid { gap: 2.2rem; }
+
+/* --- chat fab glow --- */
+.chat-fab { box-shadow: 0 12px 32px rgba(1, 186, 139, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.chat-fab:hover { transform: translateY(-2px) scale(1.04); }
+
+/* ============================================================
+   FUTURISTIC v7 — subtle tech grid, neon glows, animated sheen
+   ============================================================ */
+:root {
+  --glass-border: rgba(125, 227, 169, 0.22);
+  --neon: #00adef;
+  --neon-soft: rgba(0, 173, 239, 0.35);
+}
+
+/* faint blueprint grid over the whole page */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(125, 227, 169, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 227, 169, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(1200px 800px at 50% 0%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(1200px 800px at 50% 0%, #000 0%, transparent 75%);
+}
+main, .site-header, .site-footer { position: relative; z-index: 1; }
+
+/* neon glow on brand + hero highlight */
+.brand-mark { filter: drop-shadow(0 0 6px rgba(125, 227, 169, 0.45)); }
+.hero h1 .highlight {
+  filter: drop-shadow(0 0 18px rgba(0, 173, 239, 0.45));
+}
+.stat-num { filter: drop-shadow(0 0 14px rgba(0, 173, 239, 0.35)); }
+
+/* futuristic primary button: animated gradient + sheen */
+.btn-primary {
+  background: linear-gradient(120deg, #01ba8b 0%, #00adef 45%, #065b4b 100%);
+  background-size: 220% 220%;
+  transition: background-position 0.6s var(--ease-smooth), transform 0.25s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+}
+.btn-primary:hover {
+  background-position: 90% 50%;
+  box-shadow: 0 16px 44px rgba(0, 173, 239, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 40%;
+  left: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg); transition: left 0.6s var(--ease-smooth);
+}
+.btn-primary:hover::after { left: 130%; }
+
+/* neon accents */
+.eyebrow { box-shadow: 0 0 18px rgba(0, 173, 239, 0.12); }
+.hotspot { box-shadow: 0 0 0 4px rgba(0, 173, 239, 0.22), 0 0 22px rgba(0, 173, 239, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.hotspot.is-active { box-shadow: 0 0 0 6px rgba(1, 186, 139, 0.3), 0 0 28px rgba(1, 186, 139, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.quiz-opt.is-active, .filter-btn.is-active, .principle.is-active, .booking-day.is-active, .booking-slot.is-active, .booking-staff-card.is-active {
+  box-shadow: 0 0 24px rgba(0, 173, 239, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.chat-fab { box-shadow: 0 0 26px rgba(0, 173, 239, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+
+/* section headings get a neon underline */
+.section h2 { position: relative; }
+.section h2::after {
+  background: linear-gradient(90deg, var(--neon), transparent 80%);
+  box-shadow: 0 0 12px var(--neon-soft);
+}
+
+/* glass edges a bit brighter for the futuristic feel */
+:root { --glass-bg: rgba(255, 255, 255, 0.07); }
+html[data-theme="light"] {
+  --glass-border: rgba(13, 59, 46, 0.2);
+  body::before { background-image:
+    linear-gradient(rgba(13, 59, 46, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 59, 46, 0.05) 1px, transparent 1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after { display: none; }
+  .btn-primary, .btn-primary:hover { background-position: 0% 50%; }
+}
+
+/* ============================================================
+   FLAT CLASSIC v8 — no gradients anywhere: solid color fields,
+   crisp 1px edges, Apple-style liquid glass (blur+translucency)
+   Palette: green #01ba8b, light green #7de3a9, blue #00adef,
+   dark blue #14506b, deep green #065b4b, ink bg #07271f
+   ============================================================ */
+:root {
+  --green-flat: #01ba8b;
+  --mint: #7de3a9;
+  --blue-flat: #00adef;
+  --navy: #14506b;
+  --deep: #065b4b;
+  --glass-border: rgba(125, 227, 169, 0.28);
+  --glass-bg: rgba(255, 255, 255, 0.06);
+}
+html[data-theme="light"] {
+  --glass-border: rgba(6, 91, 75, 0.22);
+  --glass-bg: rgba(255, 255, 255, 0.6);
+}
+
+/* page: solid background (grid overlay stays — it is lines, not a gradient) */
+body { background: var(--bg) !important; }
+html[data-theme="light"] body { background: var(--bg) !important; }
+
+/* hero: solid deep green, crisp edge to page */
+.hero { background: #065b4b !important; }
+.hero::after { display: none !important; }
+.hero h1 .highlight {
+  background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--mint) !important;
+  filter: none !important;
+}
+.stat-num { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--mint) !important; filter: none !important; }
+.brand-mark { filter: none !important; }
+
+/* sections: solid alternating fields with crisp borders */
+.section-alt {
+  background: #0a2f26 !important;
+  border-top: 1px solid rgba(125, 227, 169, 0.18);
+  border-bottom: 1px solid rgba(125, 227, 169, 0.18);
+}
+html[data-theme="light"] .section-alt { background: #e2efe6 !important; border-top: 1px solid rgba(6,91,75,0.15); border-bottom: 1px solid rgba(6,91,75,0.15); }
+.section h2::after { background: var(--blue-flat) !important; box-shadow: none !important; }
+
+/* CTA band + footer: solid blocks with crisp edges */
+.cta-band { background: var(--navy) !important; }
+.cta-band::before, .cta-band::after { display: none !important; }
+.site-footer { background: #051d15 !important; }
+.site-footer::before { display: none !important; }
+.site-footer { border-top: 1px solid rgba(125, 227, 169, 0.25); }
+
+/* buttons: flat solid colors, hard edges, no sheen/glow */
+.btn-primary {
+  background: var(--green-flat) !important; background-image: none !important; background-size: auto !important;
+  color: #04241c !important; font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.btn-primary::after { display: none !important; }
+.btn-primary:hover { background: #00c99a !important; background-position: 0 0 !important; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+.btn-ghost, .btn-light { background: var(--glass-bg) !important; background-image: none !important; }
+html[data-theme="light"] .btn-primary { color: #fff !important; }
+
+/* active states: solid, crisp */
+.quiz-opt.is-active, .filter-btn.is-active, .principle.is-active,
+.booking-day.is-active, .booking-slot.is-active, .booking-staff-card.is-active {
+  background: var(--green-flat) !important; background-image: none !important;
+  color: #04241c !important; border-color: var(--mint) !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .quiz-opt.is-active, html[data-theme="light"] .filter-btn.is-active,
+html[data-theme="light"] .principle.is-active, html[data-theme="light"] .booking-day.is-active,
+html[data-theme="light"] .booking-slot.is-active, html[data-theme="light"] .booking-staff-card.is-active { color: #fff !important; }
+
+/* chips & badges: solid translucent, crisp border, no glow */
+.eyebrow, .phase { background: rgba(0, 173, 239, 0.14) !important; color: #7fd4f7 !important; box-shadow: none !important; border: 1px solid rgba(0, 173, 239, 0.4) !important; }
+html[data-theme="light"] .eyebrow, html[data-theme="light"] .phase { background: rgba(47, 168, 221, 0.12) !important; color: #1b7fb0 !important; }
+.ba-kpi-before { background: #375172 !important; }
+.ba-kpi-after { background: var(--green-flat) !important; color: #04241c !important; }
+.calc-result { background: rgba(0, 173, 239, 0.1) !important; }
+.wl-legend { background: #051d15 !important; }
+.booking-summary { background: rgba(0, 173, 239, 0.12) !important; }
+
+/* hotspots: solid glass dots with crisp white ring */
+.hotspot { background: rgba(0, 173, 239, 0.35) !important; box-shadow: none !important; }
+.hotspot.is-active { background: var(--green-flat) !important; box-shadow: none !important; }
+
+/* cards: flat glass, crisp border, plain shadow (no glow) */
+.card:hover, .gallery-card:hover, .timeline li:hover, .testi-card:hover, .contact-card:hover, .team-card:hover {
+  border-color: var(--blue-flat) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* misc flat surfaces */
+blockquote { background: var(--navy) !important; background-image: none !important; }
+.data-table th { background: var(--deep) !important; background-image: none !important; }
+.page-fade { background: #065b4b !important; animation: veilOut 0.6s var(--ease-smooth) both; }
+.splash { background: #07271f !important; }
+.chat-fab { background: var(--green-flat) !important; color: #04241c !important; box-shadow: 0 8px 22px rgba(0,0,0,0.35) !important; }
+html[data-theme="light"] .chat-fab { color: #fff !important; }
+.to-top { background: var(--deep) !important; }
+
+/* light theme text accents solid */
+html[data-theme="light"] .hero h1 .highlight { color: #01ba8b !important; }
+html[data-theme="light"] .stat-num { color: #1e6b4f !important; }
+
+/* ============================================================
+   READABILITY v9 — clear, high-contrast text colors everywhere
+   (dark & light theme), flat surfaces stay, edges stay crisp
+   ============================================================ */
+:root {
+  --text: #dff0e6;          /* body text on dark */
+  --text-strong: #f4fbf7;   /* headings on dark */
+  --text-muted: #a9c8b9;    /* secondary text on dark (>= 4.5:1 on bg) */
+  --link: #4cc9f0;          /* readable blue on dark */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+}
+html[data-theme="light"] {
+  --text: #17281f;
+  --text-strong: #0b2e24;
+  --text-muted: #43584d;
+  --link: #0f7fb8;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+}
+
+body { color: var(--text) !important; }
+h1, h2, h3, h4 { color: var(--text-strong) !important; }
+html[data-theme="light"] .hero h1, html[data-theme="light"] .hero h2, html[data-theme="light"] .hero h3 { color: #f4fbf7 !important; }
+
+.section-lead, .card p, .card ul li, .split-text > p, .benefit-cols p, .gallery-card p,
+.mission-grid p, .timeline p, .faq-list details p, .note, .contact-list, .next-steps li,
+.team-role, .calc-label, .wl-legend li, .booking-step-label,
+.quiz-result p, .booking-done p, .testi-card blockquote, .contact-card p {
+  color: var(--text-muted) !important;
+}
+.next-steps li strong, .testi-person strong, .card h3, .timeline h3 { color: var(--text-strong) !important; }
+blockquote { color: #f4fbf7 !important; -webkit-text-fill-color: #f4fbf7 !important; }
+.hero .lead, .hero p { color: rgba(244, 251, 247, 0.92) !important; }
+.stat-label { color: rgba(244, 251, 247, 0.85) !important; }
+a { color: var(--link); }
+.text-link, .nav-links a:not(.btn):hover { color: var(--link) !important; }
+.eyebrow, .phase { color: var(--link) !important; }
+.principle-detail h3, .city-detail h3, .quiz-qnum { color: var(--link) !important; }
+.form-success { color: var(--mint) !important; }
+html[data-theme="light"] .form-success { color: #0e7a4f !important; }
+::placeholder { color: var(--text-muted) !important; opacity: 0.7; }
+.booking-slots-title, .booking-step { color: var(--text) !important; }
+.wl-tag { fill: #eaf4ee !important; }
+.booking-done h3 { color: var(--mint) !important; }
+html[data-theme="light"] .booking-done h3 { color: #0e7a4f !important; }
+.site-footer, .site-footer .copyright { color: rgba(223, 240, 230, 0.8) !important; }
+.site-footer h4, .site-footer a, .site-footer .brand { color: #f4fbf7 !important; }
+.site-footer .brand-name em { color: var(--mint) !important; }
+.site-footer .slogan { color: var(--mint) !important; }
+.chat-msg.bot { color: var(--text) !important; }
+.calc-num { color: var(--link) !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+.calc-field output { color: var(--link) !important; }
+.booking-summary { color: var(--text) !important; }
+.ba-kpi { color: #fff !important; }
+.ba-kpi-after { color: #04241c !important; }
+.to-top { color: #fff !important; }
+
+/* glass panels slightly more opaque so text sits on a calmer field */
+.card, .gallery-card, .timeline li, .mission-grid > div, .faq-list details,
+.contact-card, .quiz-card, .quiz-result, .testi-card, .contact-form,
+.principle-detail, .city-detail, .team-card, .calc, .water-loop, .chat-panel, .booking {
+  background: var(--glass-bg) !important;
+}
+
+/* BUGFIX: header must stay fixed (futuristic block had overridden it with relative) */
+.site-header { position: fixed !important; }
+
+/* BUGFIX 2: restore header z-index (futuristic block lowered it to 1, so main painted over the header) */
+.site-header { position: fixed !important; z-index: 100 !important; }
+main { position: relative; z-index: 0; }
+
+/* ============================================================
+   A11Y POLISH v10 — visible keyboard focus, lazy media hints
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--blue-flat, #00adef);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.btn:focus-visible, .booking-day:focus-visible, .booking-slot:focus-visible,
+.booking-staff-card:focus-visible, .hotspot:focus-visible, .theme-toggle:focus-visible {
+  outline: 2px solid #fff; outline-offset: 3px;
+}
+img { content-visibility: auto; }
+
+/* ============================================================
+   HERO SKYLINE — silhouette layers at the hero bottom (logo echo),
+   rain falls in front of them
+   ============================================================ */
+.hero-bg { overflow: hidden; }
+.hero-skyline {
+  position: absolute; left: 0; bottom: -1px; width: 100%;
+  pointer-events: none;
+}
+.hero-skyline-back { height: min(54vh, 460px); fill: #053a2d; opacity: 0.85; }
+.hero-skyline-front { height: min(44vh, 370px); fill: #032019; }
+.hero-inner { position: relative; z-index: 2; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-skyline { animation: none; }
+}
+
+/* ============================================================
+   HERO SKYLINE v3 — real skyline silhouette PNGs (img elements),
+   stretched full-width like the previous preserveAspectRatio="none"
+   ============================================================ */
+.hero-skyline {
+  object-fit: fill;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hero-skyline-back { height: min(58vh, 500px); opacity: 0.9; }
+.hero-skyline-front { height: min(48vh, 400px); }
+@media (max-width: 700px) {
+  .hero-skyline-back { height: min(40vh, 320px); }
+  .hero-skyline-front { height: min(33vh, 260px); }
+}
+
+/* ============================================================
+   HERO SKYLINE v4 — keep native aspect ratio (cover, anchored
+   bottom) so buildings are not stretched; subtle night windows
+   baked into the PNGs
+   ============================================================ */
+.hero-skyline {
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.hero-skyline-back { height: min(56vh, 520px); opacity: 0.82; }
+.hero-skyline-front { height: min(44vh, 410px); }
+@media (max-width: 700px) {
+  .hero-skyline-back { height: min(38vh, 340px); }
+  .hero-skyline-front { height: min(30vh, 270px); }
+}
+
+/* ============================================================
+   HERO v6 — clouds fade out softly (bigger blur, further
+   offscreen, lower opacity) so nothing ends abruptly;
+   skyline layers pulled much taller so buildings fill the
+   whole hero incl. upper area
+   ============================================================ */
+.blob { filter: blur(130px); opacity: 0.30; }
+.blob-1 { width: 560px; height: 560px; top: -260px; right: -220px; }
+.blob-2 { width: 520px; height: 520px; bottom: -260px; left: -220px; }
+.hero-skyline-back { height: min(94vh, 940px); opacity: 0.85; }
+.hero-skyline-front { height: min(76vh, 760px); }
+@media (max-width: 700px) {
+  .blob { filter: blur(90px); }
+  .hero-skyline-back { height: min(72vh, 620px); }
+  .hero-skyline-front { height: min(58vh, 500px); }
+}
+
+/* HERO v6b — skyline reaches the very top of the hero */
+.hero-skyline-back { height: min(100vh, 1000px); }
+.hero-skyline-front { height: min(82vh, 820px); }
+@media (max-width: 700px) {
+  .hero-skyline-back { height: min(80vh, 680px); }
+  .hero-skyline-front { height: min(64vh, 540px); }
+}
+
+/* HERO v6c — skyline layers extend beyond the top edge so the
+   visible hero is filled with buildings edge to edge */
+.hero-skyline-back { height: min(115vh, 1150px); }
+.hero-skyline-front { height: min(95vh, 950px); }
+@media (max-width: 700px) {
+  .hero-skyline-back { height: min(95vh, 800px); }
+  .hero-skyline-front { height: min(76vh, 640px); }
 }

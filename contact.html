@@ -16,22 +16,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=27" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <script>document.documentElement.classList.add("js")</script>
+  <link rel="icon" type="image/png" href="assets/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://urbansponges.github.io/-urban-sponge-website/contact.html" />
+  <link rel="manifest" href="assets/manifest.webmanifest" />
+  <meta name="theme-color" content="#065b4b" />
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("us-theme");if(t==="light"){document.documentElement.dataset.theme="light";}}catch(e){}</script>
 </head>
 <body>
+  <div class="splash" id="splash" aria-hidden="true"><svg class="splash-logo" viewBox="0 0 48 48" aria-hidden="true" fill="none"><path fill="currentColor" fill-rule="evenodd" d="M24 4 C24 4 10 20 10 30 A14 14 0 0 0 38 30 C38 20 24 4 24 4 Z M14 31 h3 v7 h-3 Z M19 27 h5 v11 h-5 Z M26 33 h3 v5 h-3 Z M31 29 h3 v9 h-3 Z"/></svg><span class="splash-name">The Urban <em>Sponge</em></span></div>
+
   <div class="page-fade" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Main navigation">
       <a href="index.html" class="brand">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 4C24 4 8 22 8 32a16 16 0 0 0 32 0C40 22 24 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M16 32a8 8 0 0 0 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" d="M24 4 C24 4 10 20 10 30 A14 14 0 0 0 38 30 C38 20 24 4 24 4 Z M14 31 h3 v7 h-3 Z M19 27 h5 v11 h-5 Z M26 33 h3 v5 h-3 Z M31 29 h3 v9 h-3 Z"/>
         </svg>
         <span class="brand-name">The Urban <em>Sponge</em></span>
       </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg></button>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -116,14 +123,67 @@
         </div>
       </div>
     </section>
+
+<!-- ============ BOOKING ============ -->
+    <section class="section" id="booking">
+      <div class="container">
+        <p class="eyebrow reveal">Customer service</p>
+        <h2 class="reveal">Book a free consultation call</h2>
+        <p class="section-lead reveal">30-minute video call with a sponge city expert (Mon&ndash;Fri, 9:00&ndash;17:00). Choose day, time, consultant and topic. Demo booking: the appointment is stored only in your browser, no data is sent anywhere.</p>
+        <div class="booking reveal" id="bookingWidget">
+          <div class="booking-steps">
+            <div class="booking-step">
+              <p class="booking-step-label">1 &middot; Day</p>
+              <div class="booking-days" id="bookingDays" role="group" aria-label="Choose a day"></div>
+            </div>
+            <div class="booking-step" id="bookingSlots" hidden>
+              <p class="booking-step-label">2 &middot; Time <span id="bookingSlotsTitle"></span></p>
+              <div class="booking-slot-grid" id="bookingSlotGrid"></div>
+            </div>
+            <div class="booking-step" id="bookingStaff" hidden>
+              <p class="booking-step-label">3 &middot; Consultant</p>
+              <div class="booking-staff" id="bookingStaffGrid"></div>
+            </div>
+            <div class="booking-step booking-fields" id="bookingForm" hidden>
+              <p class="booking-step-label">4 &middot; Your details &amp; Anliegen</p>
+              <p class="booking-summary" id="bookingSummary"></p>
+              <div class="booking-field-grid">
+                <label>Name<input type="text" id="bookingName" placeholder="Your name" autocomplete="name" /></label>
+                <label>Email<input type="email" id="bookingEmail" placeholder="you@company.com" autocomplete="email" /></label>
+                <label>Phone (optional)<input type="tel" id="bookingPhone" placeholder="+49 &hellip;" autocomplete="tel" /></label>
+                <label>Topic
+                  <select id="bookingTopic">
+                    <option>Free Climate Check / site assessment</option>
+                    <option>Project inquiry</option>
+                    <option>Maintenance &amp; monitoring</option>
+                    <option>Partnership</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+              </div>
+              <label class="booking-msg">What is it about?<textarea id="bookingMsg" rows="3" placeholder="Short description of your property, project or question&hellip;"></textarea></label>
+              <div class="booking-actions">
+                <button class="btn btn-ghost" id="bookingBack" type="button">&larr; Change slot</button>
+                <button class="btn btn-primary" id="bookingConfirm" type="button">Confirm appointment</button>
+              </div>
+            </div>
+          </div>
+          <div class="booking-done" id="bookingDone" hidden>
+            <h3>Appointment requested</h3>
+            <p id="bookingDoneText"></p>
+            <p class="note">Demo only &mdash; no confirmation email is sent and nothing leaves your browser.</p>
+            <button class="btn btn-ghost" id="bookingAgain" type="button">Book another appointment</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 4C24 4 8 22 8 32a16 16 0 0 0 32 0C40 22 24 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M16 32a8 8 0 0 0 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <a href="index.html" class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" d="M24 4 C24 4 10 20 10 30 A14 14 0 0 0 38 30 C38 20 24 4 24 4 Z M14 31 h3 v7 h-3 Z M19 27 h5 v11 h-5 Z M26 33 h3 v5 h-3 Z M31 29 h3 v9 h-3 Z"/>
         </svg><span class="brand-name">The Urban <em>Sponge</em></span></a>
         <p class="slogan">Turning cities into sponges.</p>
         <p class="tagline">Don't just adapt to climate change. Shape the future.</p>
@@ -136,7 +196,7 @@
         <h4>Get started</h4>
         <a href="climate-check.html">Free Climate Check</a>
         <a href="contact.html">Contact form</a>
-        <a href="projects.html">Example projects</a>
+        <a href="projects.html">Example projects</a><a href="expose.html">One-Pager (PDF)</a>
         <span>hello@theurbansponge.example</span>
       </div>
       <div class="footer-col">
@@ -185,6 +245,6 @@
     <button class="chat-fab" id="chatFab" aria-label="Open chat assistant">💬</button>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=27"></script>
 </body>
 </html>

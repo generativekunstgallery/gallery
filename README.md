@@ -1,32 +1,33 @@
 # The Urban Sponge — Website
 
 Modern multi-page website for **The Urban Sponge** — "Turning cities into sponges."
+Fictional full-service climate adaptation company (school project concept) for
+municipalities, companies and property developers.
 
-Full-service climate adaptation company: sponge city solutions for municipalities,
-companies and property developers.
+Live: https://urbansponges.github.io/-urban-sponge-website/ (GitHub Pages, branch `vibe/urban-sponge-website-f8c0b7`)
 
-## Pages (main menu)
+## Pages
 
-- `index.html` — Home (hero, problem)
-- `sponge-city.html` — sponge city principle, interactive + hotspot illustration, demo video
-- `solutions.html` — five service categories, 5-phase process, USPs
-- `projects.html` — project gallery with filter, before/after slider, example project + financials
-- `customers.html` — businesses - `customers.html` — businesses & municipalities developers (focus), municipalities secondary
-- `experiences.html` — customer testimonials - `customers.html` — businesses & municipalities stats
-- `about.html` — mission/vision/values, FAQ
-- `climate-check.html` — Free Climate Check: interactive 10-question quiz with on-device assessment
-- `contact.html` — contact form
+- `index.html` — Home: hero, problem, solution
+- `sponge-city.html` — principle tabs, interactive city photo with + hotspots, animated water cycle, video
+- `solutions.html` — five service categories, USPs
+- `projects.html` — filterable gallery, before/after slider with KPI chips, example project + KPI table
+- `customers.html` — target groups: businesses & municipalities
+- `experiences.html` — rotating testimonials
+- `about.html` — mission/values, 5-phase process timeline, team, FAQ
+- `contact.html` — contact form + **booking widget** (day/time/consultant/topic, localStorage demo)
+- `climate-check.html` — 10-question quiz (on-device scoring) + rainwater calculator
+- `expose.html` — one-pager with print/PDF button (handout)
 
-Shared: `css/styles.css`, `js/main.js`, `assets/` (video, photos, favicon).
-Chat assistant (rule-based) is embedded on every page.
+## Features
 
-## Run locally
+- Liquid-glass design system (flat colors, crisp edges, blur+translucency), dark/light toggle
+- Seamless page transitions (View Transitions API, progressive enhancement), splash screen
+- Sponge Assistant chat (rule-based, 100% on-device, EN/DE), quiz, calculator, booking — no API keys, no external calls
+- SEO: sitemap.xml, robots.txt, canonical URLs, JSON-LD; print stylesheet; Apple touch icon + manifest
+- All example figures marked as fictional/illustrative
 
-Open `index.html` directly in a browser, or serve the folder:
+## Tech
 
-```bash
-python3 -m http.server 8000
-# → http://localhost:8000
-```
-
-No build step, no dependencies (only Google Fonts via CDN).
+Pure static HTML/CSS/JS — no build step, no dependencies except Google Fonts (Sora/Inter).
+Shared: `css/styles.css`, `js/main.js`, `assets/`.

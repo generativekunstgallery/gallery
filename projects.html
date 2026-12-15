@@ -16,22 +16,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=27" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <script>document.documentElement.classList.add("js")</script>
+  <link rel="icon" type="image/png" href="assets/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://urbansponges.github.io/-urban-sponge-website/projects.html" />
+  <link rel="manifest" href="assets/manifest.webmanifest" />
+  <meta name="theme-color" content="#065b4b" />
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("us-theme");if(t==="light"){document.documentElement.dataset.theme="light";}}catch(e){}</script>
 </head>
 <body>
+  <div class="splash" id="splash" aria-hidden="true"><svg class="splash-logo" viewBox="0 0 48 48" aria-hidden="true" fill="none"><path fill="currentColor" fill-rule="evenodd" d="M24 4 C24 4 10 20 10 30 A14 14 0 0 0 38 30 C38 20 24 4 24 4 Z M14 31 h3 v7 h-3 Z M19 27 h5 v11 h-5 Z M26 33 h3 v5 h-3 Z M31 29 h3 v9 h-3 Z"/></svg><span class="splash-name">The Urban <em>Sponge</em></span></div>
+
   <div class="page-fade" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Main navigation">
       <a href="index.html" class="brand">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 4C24 4 8 22 8 32a16 16 0 0 0 32 0C40 22 24 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M16 32a8 8 0 0 0 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" d="M24 4 C24 4 10 20 10 30 A14 14 0 0 0 38 30 C38 20 24 4 24 4 Z M14 31 h3 v7 h-3 Z M19 27 h5 v11 h-5 Z M26 33 h3 v5 h-3 Z M31 29 h3 v9 h-3 Z"/>
         </svg>
         <span class="brand-name">The Urban <em>Sponge</em></span>
       </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg></button>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -102,6 +109,8 @@
           <div class="ba-layer ba-after"><span class="ba-label">After · sponge campus</span></div>
           <div class="ba-layer ba-before"><span class="ba-label">Before · sealed parking</span></div>
           <div class="ba-divider"></div>
+          <span class="ba-kpi ba-kpi-before show" id="baKpiBefore">Runoff &uarr; &middot; heat &uarr; &middot; flooding risk &uarr;</span>
+          <span class="ba-kpi ba-kpi-after" id="baKpiAfter">Retention &uarr; &middot; cooler microclimate &middot; drinking water saved</span>
           <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Compare before and after" />
         </div>
         <div class="project-grid">
@@ -164,9 +173,8 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 4C24 4 8 22 8 32a16 16 0 0 0 32 0C40 22 24 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M16 32a8 8 0 0 0 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <a href="index.html" class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" d="M24 4 C24 4 10 20 10 30 A14 14 0 0 0 38 30 C38 20 24 4 24 4 Z M14 31 h3 v7 h-3 Z M19 27 h5 v11 h-5 Z M26 33 h3 v5 h-3 Z M31 29 h3 v9 h-3 Z"/>
         </svg><span class="brand-name">The Urban <em>Sponge</em></span></a>
         <p class="slogan">Turning cities into sponges.</p>
         <p class="tagline">Don't just adapt to climate change. Shape the future.</p>
@@ -179,7 +187,7 @@
         <h4>Get started</h4>
         <a href="climate-check.html">Free Climate Check</a>
         <a href="contact.html">Contact form</a>
-        <a href="projects.html">Example projects</a>
+        <a href="projects.html">Example projects</a><a href="expose.html">One-Pager (PDF)</a>
         <span>hello@theurbansponge.example</span>
       </div>
       <div class="footer-col">
@@ -228,6 +236,6 @@
     <button class="chat-fab" id="chatFab" aria-label="Open chat assistant">💬</button>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=27"></script>
 </body>
 </html>

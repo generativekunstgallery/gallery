@@ -16,23 +16,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=27" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <script>document.documentElement.classList.add("js")</script>
+  <link rel="icon" type="image/png" href="assets/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://urbansponges.github.io/-urban-sponge-website/climate-check.html" />
+  <link rel="manifest" href="assets/manifest.webmanifest" />
+  <meta name="theme-color" content="#065b4b" />
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("us-theme");if(t==="light"){document.documentElement.dataset.theme="light";}}catch(e){}</script>
 </head>
 <body>
+  <div class="splash" id="splash" aria-hidden="true"><svg class="splash-logo" viewBox="0 0 48 48" aria-hidden="true" fill="none"><path fill="currentColor" fill-rule="evenodd" d="M24 4 C24 4 10 20 10 30 A14 14 0 0 0 38 30 C38 20 24 4 24 4 Z M14 31 h3 v7 h-3 Z M19 27 h5 v11 h-5 Z M26 33 h3 v5 h-3 Z M31 29 h3 v9 h-3 Z"/></svg><span class="splash-name">The Urban <em>Sponge</em></span></div>
+
   <div class="page-fade" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Main navigation">
       <a href="index.html" class="brand">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 4C24 4 8 22 8 32a16 16 0 0 0 32 0C40 22 24 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M16 32a8 8 0 0 0 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" d="M24 4 C24 4 10 20 10 30 A14 14 0 0 0 38 30 C38 20 24 4 24 4 Z M14 31 h3 v7 h-3 Z M19 27 h5 v11 h-5 Z M26 33 h3 v5 h-3 Z M31 29 h3 v9 h-3 Z"/>
         </svg>
         <span class="brand-name">The Urban <em>Sponge</em></span>
       </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg></button>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -87,14 +94,38 @@
         </div>
       </div>
     </section>
+    <section class="section section-alt" id="rain-calc">
+      <div class="container">
+        <p class="eyebrow reveal">Interactive</p>
+        <h2 class="reveal">Rainwater calculator</h2>
+        <p class="section-lead reveal">Estimate how much rainwater your property could retain and reuse per year. Illustrative orientation only &mdash; the free Climate Check verifies the real figures on site.</p>
+        <div class="calc glass-panel reveal">
+          <div class="calc-inputs">
+            <label class="calc-field">Roof area <output id="calcRoofOut" for="calcRoof">500 m&sup2;</output>
+              <input type="range" id="calcRoof" min="50" max="5000" step="50" value="500" />
+            </label>
+            <label class="calc-field">Sealed area (parking, paths) <output id="calcSealOut" for="calcSeal">800 m&sup2;</output>
+              <input type="range" id="calcSeal" min="0" max="5000" step="50" value="800" />
+            </label>
+            <label class="calc-field">Annual rainfall <output id="calcRainOut" for="calcRain">600 mm</output>
+              <input type="range" id="calcRain" min="400" max="1000" step="10" value="600" />
+            </label>
+          </div>
+          <div class="calc-results">
+            <div class="calc-result"><span class="calc-num" id="calcFall">0</span><span class="calc-label">liters of rain fall on your roof each year</span></div>
+            <div class="calc-result"><span class="calc-num" id="calcRetain">0</span><span class="calc-label">liters could be retained on site (illustrative)</span></div>
+            <div class="calc-result"><span class="calc-num" id="calcSave">0</span><span class="calc-label">liters of drinking water saved through reuse (illustrative)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 4C24 4 8 22 8 32a16 16 0 0 0 32 0C40 22 24 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M16 32a8 8 0 0 0 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <a href="index.html" class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" d="M24 4 C24 4 10 20 10 30 A14 14 0 0 0 38 30 C38 20 24 4 24 4 Z M14 31 h3 v7 h-3 Z M19 27 h5 v11 h-5 Z M26 33 h3 v5 h-3 Z M31 29 h3 v9 h-3 Z"/>
         </svg><span class="brand-name">The Urban <em>Sponge</em></span></a>
         <p class="slogan">Turning cities into sponges.</p>
         <p class="tagline">Don't just adapt to climate change. Shape the future.</p>
@@ -107,7 +138,7 @@
         <h4>Get started</h4>
         <a href="climate-check.html">Free Climate Check</a>
         <a href="contact.html">Contact form</a>
-        <a href="projects.html">Example projects</a>
+        <a href="projects.html">Example projects</a><a href="expose.html">One-Pager (PDF)</a>
         <span>hello@theurbansponge.example</span>
       </div>
       <div class="footer-col">
@@ -156,6 +187,6 @@
     <button class="chat-fab" id="chatFab" aria-label="Open chat assistant">💬</button>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=27"></script>
 </body>
 </html>
