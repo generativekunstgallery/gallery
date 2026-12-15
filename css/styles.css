@@ -2857,3 +2857,78 @@ html.js .reveal:not(.visible) { transform: translateY(16px); }
 /* --- chat fab glow --- */
 .chat-fab { box-shadow: 0 12px 32px rgba(1, 186, 139, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
 .chat-fab:hover { transform: translateY(-2px) scale(1.04); }
+
+/* ============================================================
+   FUTURISTIC v7 — subtle tech grid, neon glows, animated sheen
+   ============================================================ */
+:root {
+  --glass-border: rgba(125, 227, 169, 0.22);
+  --neon: #00adef;
+  --neon-soft: rgba(0, 173, 239, 0.35);
+}
+
+/* faint blueprint grid over the whole page */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(125, 227, 169, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 227, 169, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(1200px 800px at 50% 0%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(1200px 800px at 50% 0%, #000 0%, transparent 75%);
+}
+main, .site-header, .site-footer { position: relative; z-index: 1; }
+
+/* neon glow on brand + hero highlight */
+.brand-mark { filter: drop-shadow(0 0 6px rgba(125, 227, 169, 0.45)); }
+.hero h1 .highlight {
+  filter: drop-shadow(0 0 18px rgba(0, 173, 239, 0.45));
+}
+.stat-num { filter: drop-shadow(0 0 14px rgba(0, 173, 239, 0.35)); }
+
+/* futuristic primary button: animated gradient + sheen */
+.btn-primary {
+  background: linear-gradient(120deg, #01ba8b 0%, #00adef 45%, #065b4b 100%);
+  background-size: 220% 220%;
+  transition: background-position 0.6s var(--ease-smooth), transform 0.25s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+}
+.btn-primary:hover {
+  background-position: 90% 50%;
+  box-shadow: 0 16px 44px rgba(0, 173, 239, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 40%;
+  left: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg); transition: left 0.6s var(--ease-smooth);
+}
+.btn-primary:hover::after { left: 130%; }
+
+/* neon accents */
+.eyebrow { box-shadow: 0 0 18px rgba(0, 173, 239, 0.12); }
+.hotspot { box-shadow: 0 0 0 4px rgba(0, 173, 239, 0.22), 0 0 22px rgba(0, 173, 239, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.hotspot.is-active { box-shadow: 0 0 0 6px rgba(1, 186, 139, 0.3), 0 0 28px rgba(1, 186, 139, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.quiz-opt.is-active, .filter-btn.is-active, .principle.is-active, .booking-day.is-active, .booking-slot.is-active, .booking-staff-card.is-active {
+  box-shadow: 0 0 24px rgba(0, 173, 239, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.chat-fab { box-shadow: 0 0 26px rgba(0, 173, 239, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+
+/* section headings get a neon underline */
+.section h2 { position: relative; }
+.section h2::after {
+  background: linear-gradient(90deg, var(--neon), transparent 80%);
+  box-shadow: 0 0 12px var(--neon-soft);
+}
+
+/* glass edges a bit brighter for the futuristic feel */
+:root { --glass-bg: rgba(255, 255, 255, 0.07); }
+html[data-theme="light"] {
+  --glass-border: rgba(13, 59, 46, 0.2);
+  body::before { background-image:
+    linear-gradient(rgba(13, 59, 46, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 59, 46, 0.05) 1px, transparent 1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after { display: none; }
+  .btn-primary, .btn-primary:hover { background-position: 0% 50%; }
+}
