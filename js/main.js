@@ -182,12 +182,10 @@
     });
   });
 
-  /* Decorative rain: city photo overlay uses CSS drops; the hero rain is
-     physics-based (rAF) so drops visibly splash on the skyline roofline */
+  /* Decorative rain (hero + city photo overlay) — simple CSS drops */
   var rainContainers = document.querySelectorAll("#rain, .rain-layer");
   if (rainContainers.length && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
     rainContainers.forEach(function (rain) {
-      if (rain.id === "rain") { initHeroRain(rain); return; }
       for (var i = 0; i < 45; i++) {
         var drop = document.createElement("span");
         drop.className = "drop";
@@ -198,119 +196,6 @@
         rain.appendChild(drop);
       }
     });
-  }
-
-  /* Hero rain: drops fall with rAF and splash where they hit the roofline
-     (roofline sampled from the skyline PNGs via canvas) */
-  function initHeroRain(rain) {
-    var frontImg = document.querySelector(".hero-skyline-front");
-    var backImg = document.querySelector(".hero-skyline-back");
-    if (!frontImg) { return; }
-    var COLS = 400, SRC_W = 1600, SRC_H = 512;
-    var metrics = null, drops = [], raf = null, last = 0;
-
-    function sampleRoof(img) {
-      try {
-        var c = document.createElement("canvas");
-        c.width = SRC_W; c.height = SRC_H;
-        var ctx = c.getContext("2d");
-        ctx.drawImage(img, 0, 0, SRC_W, SRC_H);
-        var data = ctx.getImageData(0, 0, SRC_W, SRC_H).data;
-        var roof = new Array(COLS).fill(-1);
-        for (var s = 0; s < COLS; s++) {
-          var x = Math.min(SRC_W - 1, Math.floor(s * SRC_W / COLS));
-          for (var y = 0; y < SRC_H; y++) {
-            if (data[(y * SRC_W + x) * 4 + 3] > 40) { roof[s] = y; break; }
-          }
-        }
-        return roof;
-      } catch (e) { return null; }
-    }
-
-    function computeMetrics() {
-      var rr = rain.getBoundingClientRect();
-      metrics = { W: rain.clientWidth, H: rain.clientHeight, layers: [] };
-      [backImg, frontImg].forEach(function (img) {
-        if (!img || !img.roof) { return; }
-        var r = img.getBoundingClientRect();
-        var boxW = r.width, boxH = r.height;
-        var scale = Math.max(boxW / SRC_W, boxH / SRC_H);
-        var cropTop = Math.max(0, SRC_H - boxH / scale);
-        metrics.layers.push({ roof: img.roof, scale: scale, cropTop: cropTop, left: r.left - rr.left, top: r.top - rr.top, w: boxW, h: boxH });
-      });
-    }
-
-    function hitY(sx) {
-      if (!metrics) { return Infinity; }
-      var best = Infinity;
-      metrics.layers.forEach(function (L) {
-        var pngX = (sx - L.left) / L.scale + (SRC_W - L.w / L.scale) / 2;
-        if (pngX < 0 || pngX >= SRC_W) { return; }
-        var row = L.roof[Math.min(COLS - 1, Math.floor(pngX * COLS / SRC_W))];
-        if (row >= 0) { best = Math.min(best, L.top + (row - L.cropTop) * L.scale); }
-      });
-      return best;
-    }
-
-    function spawnSplash(xFrac, y) {
-      var s = document.createElement("span");
-      s.className = "splash";
-      s.style.left = xFrac * 100 + "%";
-      s.style.top = y + "px";
-      s.style.setProperty("--s", 6 + Math.random() * 9 + "px");
-      s.addEventListener("animationend", function () { if (s.parentNode) { s.parentNode.removeChild(s); } });
-      rain.appendChild(s);
-    }
-
-    function frame(t) {
-      if (!last) { last = t; }
-      var dt = Math.min(0.05, (t - last) / 1000);
-      last = t;
-      var W = metrics ? metrics.W : rain.clientWidth;
-      var H = metrics ? metrics.H : rain.clientHeight;
-      for (var i = 0; i < drops.length; i++) {
-        var d = drops[i];
-        d.y += d.speed * dt;
-        var hy = hitY(d.x * W);
-        if (d.y >= hy || d.y > H + 40) {
-          if (hy < H) { spawnSplash(d.x, hy); }
-          d.y = -20 - Math.random() * 120;
-          d.x = Math.random();
-          d.speed = 650 + Math.random() * 500;
-        }
-        d.el.style.transform = "translateY(" + d.y + "px)";
-      }
-      raf = requestAnimationFrame(frame);
-    }
-
-    function start() {
-      if (raf) { return; }
-      computeMetrics();
-      for (var i = 0; i < 85; i++) {
-        var el = document.createElement("span");
-        el.className = "drop jdrop";
-        var xf = Math.random();
-        el.style.left = xf * 100 + "%";
-        el.style.height = 18 + Math.random() * 18 + "px";
-        el.style.opacity = 0.25 + Math.random() * 0.5;
-        rain.appendChild(el);
-        drops.push({ el: el, x: xf, y: -Math.random() * rain.clientHeight, speed: 650 + Math.random() * 500 });
-      }
-      window.addEventListener("resize", computeMetrics);
-      raf = requestAnimationFrame(frame);
-    }
-
-    var pending = 2;
-    function loaded(img) { img.roof = sampleRoof(img); if (--pending <= 0) { start(); } }
-    [backImg, frontImg].forEach(function (img) {
-      if (!img) { if (--pending <= 0) { start(); } return; }
-      if (img.complete && img.naturalWidth) { loaded(img); }
-      else {
-        img.addEventListener("load", function () { loaded(img); }, { once: true });
-        img.addEventListener("error", function () { if (--pending <= 0) { start(); } }, { once: true });
-      }
-    });
-    setTimeout(function () { if (!raf) { pending = 0; start(); } }, 2500);
   }
 
   /* Before/after slider */
