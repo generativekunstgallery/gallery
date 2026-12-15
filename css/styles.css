@@ -3106,3 +3106,17 @@ html[data-theme="light"] .booking-done h3 { color: #0e7a4f !important; }
 /* BUGFIX 2: restore header z-index (futuristic block lowered it to 1, so main painted over the header) */
 .site-header { position: fixed !important; z-index: 100 !important; }
 main { position: relative; z-index: 0; }
+
+/* ============================================================
+   A11Y POLISH v10 — visible keyboard focus, lazy media hints
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--blue-flat, #00adef);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.btn:focus-visible, .booking-day:focus-visible, .booking-slot:focus-visible,
+.booking-staff-card:focus-visible, .hotspot:focus-visible, .theme-toggle:focus-visible {
+  outline: 2px solid #fff; outline-offset: 3px;
+}
+img { content-visibility: auto; }
