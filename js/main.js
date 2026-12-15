@@ -876,8 +876,8 @@
 })();
 
 /* ============================================================
-   SEAMLESS PAGE TRANSITIONS — View Transitions API (progressive
-   enhancement; falls back to the normal pageIn fade)
+   SEAMLESS PAGE TRANSITIONS — View Transitions API with a hard
+   fallback timer, so navigation can never hang
    ============================================================ */
 (function () {
   "use strict";
@@ -890,11 +890,20 @@
     var url;
     try { url = new URL(a.href, location.href); } catch (err) { return; }
     if (url.origin !== location.origin) { return; }
-    if (url.pathname === location.pathname && url.hash) { return; } /* same-page anchor */
-    if (url.pathname === location.pathname) { return; }
+    if (url.pathname === location.pathname) { return; } /* same page or anchor */
     e.preventDefault();
-    document.startViewTransition(function () {
+    var done = false;
+    function go() {
+      if (done) { return; }
+      done = true;
       window.location.href = a.href;
-    });
+    }
+    /* hard fallback: never let the transition hang the click */
+    setTimeout(go, 1200);
+    try {
+      var vt = document.startViewTransition(function () { go(); });
+      if (vt && vt.finished && vt.finished.catch) { vt.finished.catch(function () {}); }
+      if (vt && vt.ready && vt.ready.catch) { vt.ready.catch(function () {}); }
+    } catch (err) { go(); }
   });
 })();
