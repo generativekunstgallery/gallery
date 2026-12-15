@@ -3136,3 +3136,19 @@ img { content-visibility: auto; }
 @media (prefers-reduced-motion: reduce) {
   .hero-skyline { animation: none; }
 }
+
+/* ============================================================
+   HERO SKYLINE v3 — real skyline silhouette PNGs (img elements),
+   stretched full-width like the previous preserveAspectRatio="none"
+   ============================================================ */
+.hero-skyline {
+  object-fit: fill;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hero-skyline-back { height: min(58vh, 500px); opacity: 0.9; }
+.hero-skyline-front { height: min(48vh, 400px); }
+@media (max-width: 700px) {
+  .hero-skyline-back { height: min(40vh, 320px); }
+  .hero-skyline-front { height: min(33vh, 260px); }
+}
