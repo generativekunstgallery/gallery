@@ -669,7 +669,8 @@
       { q: "They unsealed 2,000 m² of our parking lot and installed a 100 m³ cistern. Measurable, documented, on schedule. Our employees notice the cooler microclimate every summer.", i: "LK", n: "Lena K.", r: "Facility Manager, tech campus" },
       { q: "The maintenance contract is the best part — they still inspect our green roofs twice a year and send the report automatically. True long-term partnership.", i: "RH", n: "Robert H.", r: "Real estate investor" },
       { q: "We compared three providers. The Urban Sponge was the only one offering measurable KPIs and a fixed-price proposal. Decision was easy.", i: "SB", n: "Sandra B.", r: "Head of Sustainability, retail group" },
-      { q: "Our new residential district got rain gardens and green corridors — the sales team uses the sponge city story in every viewing. It sells.", i: "DM", n: "David M.", r: "Project Lead, housing developer" }
+      { q: "Our new residential district got rain gardens and green corridors — the sales team uses the sponge city story in every viewing. It sells.", i: "DM", n: "David M.", r: "Project Lead, housing developer" },
+      { q: "When it rains, I drive Porsche.", i: "AS", n: "Arda S.", r: "Founder, classic car dealership" }
     ];
     var pool = TESTIMONIALS.slice();
     for (var i = pool.length - 1; i > 0; i--) {
