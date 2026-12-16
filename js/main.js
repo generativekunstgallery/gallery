@@ -670,7 +670,7 @@
       { q: "The maintenance contract is the best part — they still inspect our green roofs twice a year and send the report automatically. True long-term partnership.", i: "RH", n: "Robert H.", r: "Real estate investor" },
       { q: "We compared three providers. The Urban Sponge was the only one offering measurable KPIs and a fixed-price proposal. Decision was easy.", i: "SB", n: "Sandra B.", r: "Head of Sustainability, retail group" },
       { q: "Our new residential district got rain gardens and green corridors — the sales team uses the sponge city story in every viewing. It sells.", i: "DM", n: "David M.", r: "Project Lead, housing developer" },
-      { q: "When it rains, I drive Porsche.", i: "AS", n: "Arda S.", r: "Founder, classic car dealership" }
+      { q: "When it rains, I drive Porsche.", i: "AS", n: "Arda S.", r: "Cyborg" }
     ];
     var pool = TESTIMONIALS.slice();
     for (var i = pool.length - 1; i > 0; i--) {
