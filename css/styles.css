@@ -2810,3 +2810,10 @@ html:not([data-theme="light"]) .testi-card {
   border-color: rgba(125, 227, 169, 0.28) !important;
 }
 html:not([data-theme="light"]) .testi-card:hover { background: #0d352a !important; }
+
+/* ============================================================
+   FOOTER FIX — keep footer content clear of the fixed chat FAB
+   (bottom-right, z 200) and to-top button so links stay clickable
+   ============================================================ */
+.site-footer { padding-bottom: 9.5rem !important; }
+.site-footer .footer-col:last-child, .site-footer .footer-grid { position: relative; z-index: 1; }
