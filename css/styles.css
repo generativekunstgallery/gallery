@@ -2838,3 +2838,24 @@ html:not([data-theme="light"]) .testi-card:hover { background: #0d352a !importan
   border-color: #043f33 !important;
   transform: translateY(-2px);
 }
+
+/* ============================================================
+   HERO SKYLINE — restored (was lost in a web-UI edit):
+   two real-silhouette PNG layers, bottom-anchored, cover,
+   extending beyond the top edge so buildings fill the hero
+   ============================================================ */
+.hero-bg { overflow: hidden; }
+.hero-skyline {
+  position: absolute; left: 0; bottom: -1px; width: 100%;
+  pointer-events: none;
+  object-fit: cover;
+  object-position: 50% 100%;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hero-skyline-back { height: min(115vh, 1150px); opacity: 0.85; }
+.hero-skyline-front { height: min(95vh, 950px); }
+@media (max-width: 700px) {
+  .hero-skyline-back { height: min(95vh, 800px); }
+  .hero-skyline-front { height: min(76vh, 640px); }
+}
