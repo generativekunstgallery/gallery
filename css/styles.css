@@ -2817,3 +2817,24 @@ html:not([data-theme="light"]) .testi-card:hover { background: #0d352a !importan
    ============================================================ */
 .site-footer { padding-bottom: 9.5rem !important; }
 .site-footer .footer-col:last-child, .site-footer .footer-grid { position: relative; z-index: 1; }
+
+/* ============================================================
+   CHAT FAB v2 — flat classic: solid green, crisp 1px edge,
+   rounded square + SVG icon (no gradient, no emoji)
+   ============================================================ */
+.chat-fab {
+  background: #01ba8b !important;
+  border: 1px solid #04795e !important;
+  border-radius: 18px !important;
+  color: #ffffff;
+  font-size: 0;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(1, 186, 139, 0.35);
+}
+.chat-fab svg { width: 26px; height: 26px; }
+.chat-fab:hover {
+  background: #065b4b !important;
+  border-color: #043f33 !important;
+  transform: translateY(-2px);
+}
