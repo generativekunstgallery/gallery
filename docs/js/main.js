@@ -178,6 +178,8 @@
     styleGrid.querySelectorAll(".chip").forEach(function (c) {
       c.classList.toggle("is-disabled", selStyles.indexOf(c.dataset.id) < 0 && selStyles.length >= STYLE_COUNT);
     });
+    var sc = document.getElementById("styleCounter");
+    if (sc) sc.textContent = selStyles.length + " / " + STYLE_COUNT;
   }
   COLORS.forEach(function (c) {
     var b = document.createElement("button");
@@ -186,8 +188,8 @@
     b.setAttribute("aria-label", c.label);
     b.addEventListener("click", function () {
       var i = selColors.indexOf(c.id);
-      if (i >= 0) { selColors.splice(i, 1); b.classList.remove("is-active"); }
-      else { if (selColors.length >= COLOR_COUNT) return; selColors.push(c.id); b.classList.add("is-active"); }
+      if (i >= 0) { selColors.splice(i, 1); b.classList.remove("is-active"); b.style.removeProperty("--sw"); }
+      else { if (selColors.length >= COLOR_COUNT) return; selColors.push(c.id); b.classList.add("is-active"); b.style.setProperty("--sw", c.hex); }
       refreshSwatches(); refreshGenerate();
     });
     colorRow.appendChild(b);
@@ -196,6 +198,8 @@
     colorRow.querySelectorAll(".swatch").forEach(function (x) {
       x.classList.toggle("is-disabled", selColors.indexOf(x.dataset.id) < 0 && selColors.length >= COLOR_COUNT);
     });
+    var cc = document.getElementById("colorCounter");
+    if (cc) cc.textContent = selColors.length + " / " + COLOR_COUNT;
   }
   function refreshGenerate() { generateBtn.disabled = !(selStyles.length === STYLE_COUNT && selColors.length === COLOR_COUNT); }
   generateBtn.addEventListener("click", function () { generate(); });
