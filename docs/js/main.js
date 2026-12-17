@@ -19,13 +19,23 @@
     { id: "niedlich",     label: "Niedlich" }
   ];
   var COLORS = [
-    { id: "gruen",   label: "Sponge-Grün",  hex: "#01ba8b" },
-    { id: "blau",    label: "Ozean-Blau",   hex: "#00adef" },
-    { id: "bernstein", label: "Bernstein",  hex: "#f5b301" },
-    { id: "koralle", label: "Koralle",      hex: "#ff6b5e" },
-    { id: "lavendel", label: "Lavendel",    hex: "#8b7cf6" }
+    { id: "gruen",     label: "Sponge-Grün",   hex: "#01ba8b" },
+    { id: "blau",      label: "Ozean-Blau",    hex: "#00adef" },
+    { id: "bernstein", label: "Bernstein",     hex: "#f5b301" },
+    { id: "koralle",   label: "Koralle",       hex: "#ff6b5e" },
+    { id: "lavendel",  label: "Lavendel",      hex: "#8b7cf6" },
+    { id: "mint",      label: "Mint",          hex: "#7de3a9" },
+    { id: "türkis",    label: "Türkis",        hex: "#2dd4bf" },
+    { id: "pink",      label: "Pink",          hex: "#f472b6" },
+    { id: "orange",    label: "Orange",        hex: "#fb923c" },
+    { id: "rot",       label: "Rot",           hex: "#ef4444" },
+    { id: "gelb",      label: "Sonnengelb",    hex: "#facc15" },
+    { id: "limette",   label: "Limette",       hex: "#a3e635" },
+    { id: "indigo",    label: "Indigo",        hex: "#6366f1" },
+    { id: "schwarz",   label: "Graphit",       hex: "#374151" },
+    { id: "weiss",     label: "Kreide",        hex: "#e5e7eb" }
   ];
-  var STYLE_COUNT = 3, COLOR_COUNT = 1;
+  var STYLE_COUNT = 3, COLOR_COUNT = 3;
 
   /* ---------- Seeded RNG ---------- */
   function mulberry32(a) {
@@ -89,7 +99,7 @@
         var n = opt.count(5, 9);
         for (var i = 0; i < n; i++) {
           var y0 = H * (0.25 + (i / n) * 0.7);
-          ctx.fillStyle = mix(pal.base, pal.dark, i / n);
+          ctx.fillStyle = mix(pal.cols[i % pal.cols.length], pal.dark, i / n * 0.5);
           ctx.beginPath();
           ctx.moveTo(0, H);
           for (var x = 0; x <= W; x += 12) {
@@ -157,7 +167,7 @@
       tags: ["abstrakt", "minimal", "retro", "niedlich"],
       draw: function (ctx, W, H, rng, pal, opt) {
         ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
-        var cols = opt.minimal ? [pal.base] : [pal.base, pal.dark, pal.light, mix(pal.base, "#ffffff", 0.5)];
+        var cols = opt.minimal ? [pal.base] : pal.cols.concat([mix(pal.base, "#ffffff", 0.5)]);
         var n = opt.count(4, 9);
         for (var i = 0; i < n; i++) {
           ctx.fillStyle = cols[Math.floor(rng() * cols.length)];
@@ -184,7 +194,7 @@
         ctx.lineWidth = 2;
         for (var i = 0; i < lines; i++) {
           var x = rng() * W, y = rng() * H;
-          ctx.strokeStyle = mix(pal.base, pal.dark, rng());
+          ctx.strokeStyle = mix(pal.pick(rng), pal.dark, rng() * 0.5);
           ctx.globalAlpha = 0.5 + rng() * 0.5;
           ctx.beginPath(); ctx.moveTo(x, y);
           var steps = 20 + rng() * 40;
@@ -256,7 +266,7 @@
         for (var i = 0; i < petals; i++) {
           var a = (i / petals) * Math.PI * 2 + opt.t * 0.0002;
           var len = W * (0.18 + rng() * 0.16);
-          ctx.fillStyle = i % 2 ? pal.base : mix(pal.base, pal.light, 0.5);
+          ctx.fillStyle = i % 2 ? pal.pick(rng) : mix(pal.pick(rng), pal.light, 0.5);
           ctx.beginPath();
           ctx.ellipse(cx + Math.cos(a) * len * 0.55, cy + Math.sin(a) * len * 0.55,
             len * 0.5, len * 0.28, a, 0, Math.PI * 2);
@@ -272,7 +282,7 @@
       draw: function (ctx, W, H, rng, pal, opt) {
         ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
         var shapes = opt.count(6, 14);
-        var cols = [pal.base, pal.dark, pal.light, mix(pal.base, "#000000", 0.15)];
+        var cols = pal.cols.concat([mix(pal.base, "#000000", 0.15)]);
         for (var i = 0; i < shapes; i++) {
           ctx.fillStyle = cols[Math.floor(rng() * cols.length)];
           ctx.globalAlpha = 0.6 + rng() * 0.4;
@@ -303,21 +313,21 @@
   var LEARN_KEY = "gkg-learn", GAL_KEY = "gkg-gallery";
   function loadJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
   function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function learnKey(styles, colorId, motifId) { return styles.slice().sort().join("+") + "|" + colorId + "|" + motifId; }
-  function motifWeight(motif, styles, colorId) {
+  function learnKey(styles, colorIds, motifId) { return styles.slice().sort().join("+") + "|" + colorIds.slice().sort().join("+") + "|" + motifId; }
+  function motifWeight(motif, styles, colorKey) {
     var base = 1;
     styles.forEach(function (s) { if (motif.tags.indexOf(s) >= 0) base *= 1.8; });
     var learn = loadJSON(LEARN_KEY, {});
-    var rec = learn[learnKey(styles, colorId, motif.id)];
+    var rec = learn[learnKey(styles, colorKey.split("+"), motif.id)];
     if (rec) {
       var score = 1 + 1.5 * (rec.gut || 0) + 0.3 * (rec.mittel || 0) - 0.9 * (rec.schlecht || 0);
       base *= Math.max(0.15, score);
     }
     return base;
   }
-  function pickMotif(rng, styles, colorId) {
+  function pickMotif(rng, styles, colorKey) {
     var total = 0, i, w;
-    for (i = 0; i < MOTIFS.length; i++) { w = motifWeight(MOTIFS[i], styles, colorId); MOTIFS[i]._w = w; total += w; }
+    for (i = 0; i < MOTIFS.length; i++) { w = motifWeight(MOTIFS[i], styles, colorKey); MOTIFS[i]._w = w; total += w; }
     var r = rng() * total;
     for (i = 0; i < MOTIFS.length; i++) { r -= MOTIFS[i]._w; if (r <= 0) return MOTIFS[i]; }
     return MOTIFS[MOTIFS.length - 1];
@@ -329,22 +339,26 @@
   var W = canvas.width, H = canvas.height;
   var rafId = null, currentT = 0;
 
-  function buildPalette(colorHex, styles) {
+  function buildPalette(colorHexes, styles) {
     var futuristisch = styles.indexOf("futuristisch") >= 0;
-    return {
-      base: colorHex,
-      dark: shade(colorHex, -45),
-      light: shade(colorHex, 45),
+    var cols = colorHexes.slice();
+    var pal = {
+      base: cols[0],
+      dark: shade(cols[1] || cols[0], -30),
+      light: shade(cols[2] || cols[0], 35),
+      cols: cols.concat([shade(cols[0], 45), shade(cols[1] || cols[0], 45), shade(cols[2] || cols[0], -45)]),
       bg: futuristisch ? "#0b1512" : "#faf7f2"
     };
+    pal.pick = function (rng) { return pal.cols[Math.floor(rng() * pal.cols.length)]; };
+    return pal;
   }
 
-  function render(seed, styles, colorHex, motifId, t) {
+  function render(seed, styles, colorHexes, motifId, t) {
     var rng = mulberry32(seed);
     var motif = null;
     for (var i = 0; i < MOTIFS.length; i++) if (MOTIFS[i].id === motifId) motif = MOTIFS[i];
     if (!motif) motif = pickMotif(rng, styles, COLORS.find(function (c) { return c.hex === colorHex; }).id);
-    var pal = buildPalette(colorHex, styles);
+    var pal = buildPalette(colorHexes, styles);
     var detailreich = styles.indexOf("detailreich") >= 0;
     var detailarm = styles.indexOf("detailarm") >= 0;
     var minimal = styles.indexOf("minimal") >= 0;
@@ -373,22 +387,22 @@
     return motif;
   }
 
-  function renderLoop(seed, styles, colorHex, motifId) {
+  function renderLoop(seed, styles, colorHexes, motifId) {
     if (rafId) cancelAnimationFrame(rafId);
     if (styles.indexOf("animiert") >= 0) {
       var start = performance.now();
       var tick = function (now) {
-        render(seed, styles, colorHex, motifId, now - start);
+        render(seed, styles, colorHexes, motifId, now - start);
         rafId = requestAnimationFrame(tick);
       };
       rafId = requestAnimationFrame(tick);
     } else {
-      render(seed, styles, colorHex, motifId, 0);
+      render(seed, styles, colorHexes, motifId, 0);
     }
   }
 
   /* ---------- UI State ---------- */
-  var selStyles = [], selColor = null;
+  var selStyles = [], selColors = [];
   var cur = null; // {seed, styles, colorId, motifId, rated}
 
   var styleGrid = document.getElementById("styleGrid");
@@ -423,26 +437,34 @@
     b.innerHTML = '<span style="background:' + c.hex + '"></span>';
     b.setAttribute("aria-label", c.label);
     b.addEventListener("click", function () {
-      selColor = c.id;
-      colorRow.querySelectorAll(".swatch").forEach(function (x) { x.classList.remove("is-active"); });
-      b.classList.add("is-active");
-      refreshGenerate();
+      var i = selColors.indexOf(c.id);
+      if (i >= 0) { selColors.splice(i, 1); b.classList.remove("is-active"); }
+      else {
+        if (selColors.length >= COLOR_COUNT) return;
+        selColors.push(c.id); b.classList.add("is-active");
+      }
+      refreshSwatches(); refreshGenerate();
     });
     colorRow.appendChild(b);
   });
 
-  function refreshGenerate() { generateBtn.disabled = !(selStyles.length === STYLE_COUNT && selColor); }
+    function refreshSwatches() {
+    colorRow.querySelectorAll(".swatch").forEach(function (x) {
+      x.classList.toggle("is-disabled", selColors.indexOf(x.dataset.id) < 0 && selColors.length >= COLOR_COUNT);
+    });
+  }
+  function refreshGenerate() { generateBtn.disabled = !(selStyles.length === STYLE_COUNT && selColors.length === COLOR_COUNT); }
 
   /* ---------- Generieren ---------- */
-  function colorHex(id) { var c = COLORS.find(function (x) { return x.id === id; }); return c ? c.hex : COLORS[0].hex; }
+  function colorHexes(ids) { return ids.map(function (id) { var c = COLORS.find(function (x) { return x.id === id; }); return c ? c.hex : COLORS[0].hex; }); }
 
   function generate(newSeed) {
-    if (!(selStyles.length === STYLE_COUNT && selColor)) return;
+    if (!(selStyles.length === STYLE_COUNT && selColors.length === COLOR_COUNT)) return;
     var seed = newSeed != null ? newSeed : Math.floor(Math.random() * 2147483647);
     var rng = mulberry32(seed);
-    var motif = pickMotif(rng, selStyles, selColor);
-    cur = { seed: seed, styles: selStyles.slice(), colorId: selColor, motifId: motif.id, rated: null };
-    renderLoop(seed, cur.styles, colorHex(selColor), motif.id);
+    var motif = pickMotif(rng, selStyles, selColors.join(","));
+    cur = { seed: seed, styles: selStyles.slice(), colorIds: selColors.slice(), motifId: motif.id, rated: null };
+    renderLoop(seed, cur.styles, colorHexes(selColors), motif.id);
     document.getElementById("stageEmpty").hidden = true;
     canvas.hidden = false;
     document.getElementById("stageBar").hidden = false;
@@ -451,7 +473,7 @@
     document.getElementById("seedLabel").textContent = "Seed: " + seed;
     document.getElementById("ratingThanks").hidden = true;
     document.querySelectorAll(".btn-rate").forEach(function (b) { b.classList.remove("is-rated"); });
-    var url = "?seed=" + seed + "&s=" + cur.styles.join(",") + "&c=" + selColor;
+    var url = "?seed=" + seed + "&s=" + cur.styles.join(",") + "&c=" + selColors.join(",");
     history.replaceState(null, "", url);
     saveToGallery();
   }
@@ -463,7 +485,7 @@
     if (!cur || cur.rated) return;
     cur.rated = kind;
     var learn = loadJSON(LEARN_KEY, {});
-    var k = learnKey(cur.styles, cur.colorId, cur.motifId);
+    var k = learnKey(cur.styles, cur.colorIds, cur.motifId);
     if (!learn[k]) learn[k] = { gut: 0, mittel: 0, schlecht: 0 };
     learn[k][kind]++;
     saveJSON(LEARN_KEY, learn);
@@ -484,7 +506,7 @@
     var thumb = document.createElement("canvas");
     thumb.width = 240; thumb.height = 300;
     thumb.getContext("2d").drawImage(canvas, 0, 0, 240, 300);
-    gal.unshift({ seed: cur.seed, styles: cur.styles, colorId: cur.colorId, motifId: cur.motifId, rating: cur.rated, thumb: thumb.toDataURL("image/png"), ts: Date.now() });
+    gal.unshift({ seed: cur.seed, styles: cur.styles, colorIds: cur.colorIds, motifId: cur.motifId, rating: cur.rated, thumb: thumb.toDataURL("image/png"), ts: Date.now() });
     gal = gal.slice(0, 12);
     saveJSON(GAL_KEY, gal);
     renderGallery();
@@ -506,9 +528,9 @@
         '<span class="gallery-rating ' + (g.rating || "") + '">' + (g.rating ? ({ gut: "Gut", mittel: "Mittel", schlecht: "Schlecht" })[g.rating] : "–") + "</span></div>";
       b.addEventListener("click", function () {
         selStyles = g.styles.slice();
-        selColor = g.colorId;
+        selColors = g.colorIds.slice();
         styleGrid.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("is-active", selStyles.indexOf(c.dataset.id) >= 0); });
-        colorRow.querySelectorAll(".swatch").forEach(function (c) { c.classList.toggle("is-active", c.dataset.id === selColor); });
+        colorRow.querySelectorAll(".swatch").forEach(function (c) { c.classList.toggle("is-active", selColors.indexOf(c.dataset.id) >= 0); });
         refreshChips(); refreshGenerate();
         generate(g.seed);
       });
@@ -518,7 +540,7 @@
 
   /* ---------- Teilen & Download ---------- */
   document.getElementById("shareBtn").addEventListener("click", function () {
-    var url = location.origin + location.pathname + "?seed=" + (cur ? cur.seed : "") + (cur ? "&s=" + cur.styles.join(",") + "&c=" + cur.colorId : "");
+    var url = location.origin + location.pathname + "?seed=" + (cur ? cur.seed : "") + (cur ? "&s=" + cur.styles.join(",") + "&c=" + cur.colorIds.join(",") : "");
     if (navigator.clipboard) { navigator.clipboard.writeText(url); }
     this.textContent = "Kopiert ✓";
     var btn = this;
@@ -537,13 +559,13 @@
     var p = new URLSearchParams(location.search);
     var seed = parseInt(p.get("seed"), 10);
     var s = (p.get("s") || "").split(",").filter(Boolean);
-    var c = p.get("c");
-    if (s.length && COLORS.some(function (x) { return x.id === c; })) {
+    var c = (p.get("c") || "").split(",").filter(Boolean);
+    if (s.length && c.length && c.every(function (id) { return COLORS.some(function (x) { return x.id === id; }); })) {
       selStyles = s.slice(0, STYLE_COUNT).filter(function (id) { return STYLES.some(function (st) { return st.id === id; }); });
-      selColor = c;
+      selColors = c.slice(0, COLOR_COUNT);
       styleGrid.querySelectorAll(".chip").forEach(function (ch) { ch.classList.toggle("is-active", selStyles.indexOf(ch.dataset.id) >= 0); });
-      colorRow.querySelectorAll(".swatch").forEach(function (sw) { sw.classList.toggle("is-active", sw.dataset.id === selColor); });
-      refreshChips(); refreshGenerate();
+      colorRow.querySelectorAll(".swatch").forEach(function (sw) { sw.classList.toggle("is-active", selColors.indexOf(sw.dataset.id) >= 0); });
+      refreshSwatches(); refreshChips(); refreshGenerate();
       if (!isNaN(seed)) generate(seed);
     }
     renderGallery();
