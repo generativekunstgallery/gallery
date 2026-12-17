@@ -230,7 +230,7 @@ body { background: var(--bg); color: var(--ink); }
 .tint-overlay {
   position: absolute; inset: 0;
   pointer-events: none;
-  opacity: 0.14;
+  opacity: 0.22;
   mix-blend-mode: overlay;
   background: linear-gradient(135deg, var(--t1, #01ba8b) 0%, var(--t2, #00adef) 50%, var(--t3, #f5b301) 100%);
 }

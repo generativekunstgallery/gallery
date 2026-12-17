@@ -61,8 +61,14 @@
     return w;
   }
   function pickItem(rng, styles, colorKey) {
-    var cands = POOL.filter(function (p) { return p.tags.some(function (t) { return styles.indexOf(t) >= 0; }); });
-    if (!cands.length) cands = POOL;
+    // nur Bilder, die zu den gewählten Stilen passen; beste Trefferzahl gewinnt
+    var scored = POOL.map(function (p) {
+      var m = p.tags.filter(function (t) { return styles.indexOf(t) >= 0; }).length;
+      return { p: p, m: m };
+    });
+    var maxM = Math.max.apply(null, scored.map(function (x) { return x.m; }));
+    var cands = scored.filter(function (x) { return x.m === maxM && maxM > 0; }).map(function (x) { return x.p; });
+    if (!cands.length) cands = POOL; // absoluter Fallback
     var total = 0;
     cands.forEach(function (p) { p._w = itemWeight(p, styles, colorKey); total += p._w; });
     var r = rng() * total;
@@ -75,7 +81,7 @@
   function buildVariant(seed, colorHexes) {
     var rng = mulberry32(seed ^ 0x9e3779b9);
     var avgHue = colorHexes.reduce(function (a, h) { return a + hexHue(h); }, 0) / colorHexes.length;
-    var hueShift = Math.max(-50, Math.min(50, (avgHue - 190) / 4)) + (rng() * 24 - 12);
+    var hueShift = Math.max(-85, Math.min(85, (avgHue - 190) / 2.5)) + (rng() * 16 - 8);
     return {
       hue: Math.round(hueShift),
       flip: rng() < 0.5,
