@@ -78,21 +78,23 @@
 
   /* ---------- Transformation aus Seed + Farben ---------- */
   function hexHue(hex) { var c = COLORS.find(function (x) { return x.hex === hex; }); return c ? c.hue : 200; }
-  function buildVariant(seed, colorHexes) {
+  function buildVariant(seed, colorHexes, styles) {
     var rng = mulberry32(seed ^ 0x9e3779b9);
-    var avgHue = colorHexes.reduce(function (a, h) { return a + hexHue(h); }, 0) / colorHexes.length;
-    var hueShift = Math.max(-85, Math.min(85, (avgHue - 190) / 2.5)) + (rng() * 16 - 8);
+    var targetHue = colorHexes.reduce(function (a, h) { return a + hexHue(h); }, 0) / colorHexes.length;
+    var realistic = styles.indexOf("realistisch") >= 0;
+    var sepiaAmt = realistic ? 0.3 : 0.85; // Duotone: erst sepia, dann auf Zielfarbton drehen
     return {
-      hue: Math.round(hueShift),
+      tintHue: Math.round(targetHue - 40 + (rng() * 14 - 7)),
+      sepia: sepiaAmt,
       flip: rng() < 0.5,
       zoom: 1 + rng() * 0.14,
       posX: 20 + rng() * 60,
       posY: 20 + rng() * 60,
-      sat: 0.95 + rng() * 0.2
+      sat: realistic ? 1.0 : 1.35
     };
   }
   function filterStr(v) {
-    return "hue-rotate(" + v.hue + "deg) saturate(" + v.sat.toFixed(2) + ") brightness(1.02)";
+    return "sepia(" + v.sepia + ") hue-rotate(" + v.tintHue + "deg) saturate(" + v.sat.toFixed(2) + ") brightness(1.02)";
   }
 
   /* ---------- Anzeige ---------- */
@@ -142,7 +144,7 @@
     var seed = newSeed != null ? newSeed : Math.floor(Math.random() * 2147483647);
     var rng = mulberry32(seed);
     var item = pickItem(rng, selStyles, selColors.join(","));
-    var variant = buildVariant(seed, colorHexes(selColors));
+    var variant = buildVariant(seed, colorHexes(selColors), selStyles);
     cur = { seed: seed, styles: selStyles.slice(), colorIds: selColors.slice(), item: item, variant: variant, rated: null };
     document.getElementById("stageEmpty").hidden = true;
     frame.hidden = false;

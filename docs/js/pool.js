@@ -2,7 +2,7 @@
 window.GKG_POOL = [
   { file: "assets/pool/r01.jpg", tags: ["realistisch", "detailreich"], label: "Bergpanorama Golden Hour" },
   { file: "assets/pool/r02.jpg", tags: ["realistisch", "futuristisch"], label: "Küstenstadt bei Dämmerung" },
-  { file: "assets/pool/r03.jpg", tags: ["realistisch", "detailreich", "niedlich"], label: "Regentropfen-Makro" },
+  { file: "assets/pool/r03.jpg", tags: ["realistisch", "detailreich"], label: "Regentropfen-Makro" },
   { file: "assets/pool/r04.jpg", tags: ["realistisch", "retro"], label: "Nebliger Herbstwald" },
   { file: "assets/pool/r05.jpg", tags: ["realistisch", "retro", "animiert"], label: "Altstadt im Regen" },
   { file: "assets/pool/r07.jpg", tags: ["realistisch", "futuristisch", "animiert"], label: "Neon-Nachtstadt" },
