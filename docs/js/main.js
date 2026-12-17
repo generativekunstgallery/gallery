@@ -132,7 +132,7 @@
   }
 
   function generate(newSeed) {
-    if (!(selStyles.length === STYLE_COUNT && selColors.length === COLOR_COUNT)) return;
+    if (!(selStyles.length >= 1 && selColors.length >= 1)) return;
     var seed = newSeed != null ? newSeed : Math.floor(Math.random() * 2147483647);
     var rng = mulberry32(seed);
     var item = pickItem(rng, selStyles, selColors.join(","));
@@ -201,7 +201,7 @@
     var cc = document.getElementById("colorCounter");
     if (cc) cc.textContent = selColors.length + " / " + COLOR_COUNT;
   }
-  function refreshGenerate() { generateBtn.disabled = !(selStyles.length === STYLE_COUNT && selColors.length === COLOR_COUNT); }
+  function refreshGenerate() { generateBtn.disabled = !(selStyles.length >= 1 && selColors.length >= 1); }
   generateBtn.addEventListener("click", function () { generate(); });
 
   /* ---------- Bewerten ---------- */
