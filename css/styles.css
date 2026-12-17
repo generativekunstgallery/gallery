@@ -2859,3 +2859,10 @@ html:not([data-theme="light"]) .testi-card:hover { background: #0d352a !importan
   .hero-skyline-back { height: min(95vh, 800px); }
   .hero-skyline-front { height: min(76vh, 640px); }
 }
+
+/* ============================================================
+   BA SLIDER FIX (restored) — the range input must be the topmost
+   hit target; layers/labels/KPI chips must not swallow clicks
+   ============================================================ */
+.ba-layer, .ba-kpi, .ba-divider, .ba-label { pointer-events: none; }
+.ba-slider input[type="range"] { z-index: 5; touch-action: pan-y; }
