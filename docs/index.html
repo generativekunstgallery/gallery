@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generative Kunst Gallery — KI generates, du entscheidest</title>
+  <meta name="description" content="Wähle 3 Stile und 1 Farbe — der Algorithmus entscheidet das Motiv. Bewerte das Ergebnis mit Gut, Mittel oder Schlecht." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="4" y="4" width="18" height="18" rx="4" fill="#01ba8b"/>
+          <rect x="26" y="4" width="18" height="18" rx="4" fill="#00adef"/>
+          <rect x="4" y="26" width="18" height="18" rx="4" fill="#f5b301"/>
+          <rect x="26" y="26" width="18" height="18" rx="4" fill="#ff6b5e"/>
+        </svg>
+        <span class="brand-name">Generative <em>Kunst Gallery</em></span>
+      </a>
+      <p class="header-tag">Der Algorithmus malt — du wählst nur Stil &amp; Farbe</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ============ STEuerung ============ -->
+    <section class="controls card">
+      <div class="control-block">
+        <h2>1 · Stil wählen <span class="hint">(genau 3 von 10)</span></h2>
+        <div class="chip-grid" id="styleGrid" role="group" aria-label="Stil-Modi wählen"></div>
+      </div>
+      <div class="control-block">
+        <h2>2 · Farbe wählen <span class="hint">(genau 1 von 5)</span></h2>
+        <div class="swatch-row" id="colorRow" role="group" aria-label="Farbe wählen"></div>
+      </div>
+      <div class="control-actions">
+        <button class="btn btn-primary btn-big" id="generateBtn" type="button" disabled>Neu generieren</button>
+        <p class="hint">Es gibt keinen Text-Eingabe — Motiv &amp; Idee entscheidet der Algorithmus.</p>
+      </div>
+    </section>
+
+    <!-- ============ Bühne ============ -->
+    <section class="stage card" id="stage">
+      <div class="stage-empty" id="stageEmpty">
+        <p class="stage-empty-title">Noch kein Kunstwerk</p>
+        <p>Wähle oben 3 Stile und 1 Farbe, dann klicke auf „Neu generieren“.</p>
+      </div>
+      <canvas id="artCanvas" width="1080" height="1350" hidden></canvas>
+
+      <div class="stage-bar" id="stageBar" hidden>
+        <span class="motif-label" id="motifLabel">Motiv: —</span>
+        <span class="seed-label" id="seedLabel">Seed: —</span>
+        <div class="stage-actions">
+          <button class="btn btn-ghost" id="shareBtn" type="button">Link kopieren</button>
+          <button class="btn btn-ghost" id="downloadBtn" type="button">Als PNG speichern</button>
+        </div>
+      </div>
+
+      <div class="rating" id="ratingBar" hidden>
+        <span>Wie gefällt dir das Bild?</span>
+        <button class="btn btn-rate good" id="rateGood" type="button">Gut</button>
+        <button class="btn btn-rate mid" id="rateMid" type="button">Mittel</button>
+        <button class="btn btn-rate bad" id="rateBad" type="button">Schlecht</button>
+        <span class="rating-thanks" id="ratingThanks" hidden>Danke! Der Algorithmus merkt es sich.</span>
+      </div>
+    </section>
+
+    <!-- ============ Galerie ============ -->
+    <section class="gallery-section">
+      <h2>Deine Galerie <span class="hint">(lokal gespeichert, klickbar)</span></h2>
+      <div class="gallery-grid" id="galleryGrid">
+        <p class="gallery-empty" id="galleryEmpty">Noch keine Kunstwerke generiert.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Generative Kunst Gallery — alles läuft lokal in deinem Browser. Keine Server, keine API-Keys.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

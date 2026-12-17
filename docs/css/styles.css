@@ -1,0 +1,159 @@
+/* ============================================================
+   Generative Kunst Gallery — clean, classic, flat
+   ============================================================ */
+:root {
+  --bg: #f7faf8;
+  --card: #ffffff;
+  --ink: #12211b;
+  --muted: #5b6f66;
+  --line: rgba(18, 33, 27, 0.12);
+  --accent: #01ba8b;
+  --accent-dark: #065b4b;
+  --blue: #00adef;
+  --amber: #f5b301;
+  --radius: 16px;
+  --shadow: 0 14px 40px rgba(13, 59, 46, 0.10);
+  --font-head: "Sora", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 0 1.4rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 0.9rem 1.4rem; flex-wrap: wrap;
+}
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
+.brand-mark { width: 34px; height: 34px; }
+.brand-name { font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; }
+.brand-name em { font-style: normal; color: var(--accent); }
+.header-tag { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- Cards & controls ---------- */
+main { padding: 2rem 0 3rem; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.controls { padding: 1.6rem; margin-bottom: 1.6rem; }
+.control-block { margin-bottom: 1.4rem; }
+.control-block h2 {
+  font-family: var(--font-head); font-size: 1.02rem; margin: 0 0 0.8rem;
+}
+.hint { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+
+.chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.6rem; }
+.chip {
+  font-family: var(--font-body); font-weight: 600; font-size: 0.9rem;
+  padding: 0.65rem 0.9rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  transition: all 0.18s ease; text-align: center;
+}
+.chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+.chip.is-active { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+.chip.is-disabled { opacity: 0.45; cursor: not-allowed; }
+
+.swatch-row { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.swatch {
+  width: 52px; height: 52px; border-radius: 50%; cursor: pointer;
+  border: 3px solid transparent; padding: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.swatch:hover { transform: scale(1.08); }
+.swatch.is-active { border-color: var(--ink); transform: scale(1.1); }
+.swatch span {
+  display: block; width: 100%; height: 100%; border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.control-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: var(--font-body); font-weight: 700; font-size: 0.95rem;
+  border-radius: 12px; padding: 0.7rem 1.2rem; cursor: pointer;
+  border: 1px solid transparent; transition: all 0.18s ease;
+}
+.btn-primary { background: var(--accent); color: #04241c; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-dark); color: #fff; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-big { font-size: 1.05rem; padding: 0.9rem 1.6rem; }
+.btn-ghost { background: #fff; border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+/* ---------- Stage ---------- */
+.stage { padding: 1.4rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.stage-empty { text-align: center; color: var(--muted); padding: 4rem 1rem; }
+.stage-empty-title { font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; color: var(--ink); margin: 0 0 0.4rem; }
+
+#artCanvas {
+  width: min(100%, 520px); height: auto; aspect-ratio: 4 / 5;
+  border-radius: 12px; border: 1px solid var(--line);
+  box-shadow: var(--shadow); background: #fff;
+}
+
+.stage-bar {
+  width: min(100%, 520px); display: flex; align-items: center; justify-content: space-between;
+  gap: 0.6rem; flex-wrap: wrap;
+}
+.motif-label { font-family: var(--font-head); font-weight: 700; }
+.seed-label { color: var(--muted); font-size: 0.8rem; font-family: monospace; }
+.stage-actions { display: flex; gap: 0.5rem; }
+.stage-actions .btn { font-size: 0.85rem; padding: 0.5rem 0.8rem; }
+
+.rating {
+  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  border-top: 1px solid var(--line); padding-top: 1rem; width: min(100%, 520px);
+}
+.rating > span:first-child { font-weight: 600; font-size: 0.9rem; }
+.btn-rate { border: 1px solid var(--line); background: #fff; }
+.btn-rate.good:hover, .btn-rate.good.is-rated { background: var(--accent); color: #04241c; border-color: var(--accent); }
+.btn-rate.mid:hover, .btn-rate.mid.is-rated { background: var(--amber); color: #3d2f00; border-color: var(--amber); }
+.btn-rate.bad:hover, .btn-rate.bad.is-rated { background: #ff6b5e; color: #fff; border-color: #ff6b5e; }
+.rating-thanks { color: var(--accent-dark); font-weight: 600; font-size: 0.88rem; }
+
+/* ---------- Gallery ---------- */
+.gallery-section { margin-top: 2.2rem; }
+.gallery-section h2 { font-family: var(--font-head); font-size: 1.15rem; }
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.9rem;
+}
+.gallery-empty { color: var(--muted); grid-column: 1 / -1; }
+.gallery-item {
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  background: #fff; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  padding: 0; text-align: left;
+}
+.gallery-item:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.gallery-item img { width: 100%; display: block; aspect-ratio: 4 / 5; object-fit: cover; }
+.gallery-meta { padding: 0.45rem 0.6rem; font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; gap: 0.4rem; }
+.gallery-rating { font-weight: 700; }
+.gallery-rating.good { color: var(--accent-dark); }
+.gallery-rating.mid { color: #b07d00; }
+.gallery-rating.bad { color: #d33f31; }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--line); padding: 1.4rem 0 2rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+@media (max-width: 640px) {
+  .header-tag { display: none; }
+  .controls { padding: 1.1rem; }
+}
