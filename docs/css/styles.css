@@ -207,3 +207,35 @@ body { background: var(--bg); color: var(--ink); }
 .gallery-empty { color: var(--muted); }
 
 .site-footer { border-top-color: var(--line); color: var(--muted); }
+
+/* ============================================================
+   v4 — Bild-Pool Bühne: Frame 4:5, Tint-Overlay, Ken-Burns
+   ============================================================ */
+.art-frame {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: #0d1412;
+}
+.art-frame img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.3s ease;
+}
+.tint-overlay {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background: linear-gradient(135deg, var(--t1, #01ba8b) 0%, var(--t2, #00adef) 50%, var(--t3, #f5b301) 100%);
+}
+.art-frame.kenburns img { animation: kenburns 16s ease-in-out infinite alternate; }
+@keyframes kenburns {
+  from { transform: scale(1.03) translate(0, 0); }
+  to   { transform: scale(1.16) translate(-1.5%, -2%); }
+}

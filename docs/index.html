@@ -52,7 +52,11 @@
         <p class="stage-empty-title">Noch kein Kunstwerk</p>
         <p>Wähle oben 3 Stile und 1 Farbe, dann klicke auf „Neu generieren“.</p>
       </div>
-      <canvas id="artCanvas" width="1080" height="1350" hidden></canvas>
+      <div class="art-frame" id="artFrame" hidden>
+        <img id="artImg" alt="Generiertes Kunstwerk" />
+        <div class="tint-overlay" id="tintOverlay"></div>
+      </div>
+      <canvas id="exportCanvas" width="1080" height="1350" hidden></canvas>
 
       <div class="stage-bar" id="stageBar" hidden>
         <span class="motif-label" id="motifLabel">Motiv: —</span>
@@ -88,6 +92,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=3"></script>
+  <script src="js/pool.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>
